@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitch Deck Diretoria — Sistema de Pontuação InovaEstágio | Sebrae/CE</title>
+  <style>
+    :root {
+      --sebrae-blue: #005EB8;
+      --sebrae-dark: #002B5C;
+      --sebrae-sky: #00A8E8;
+      --sebrae-light: #EBF4FF;
+      --amber: #F59E0B;
+      --emerald: #10B981;
+      --slate: #1E293B;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Inter, system-ui, sans-serif;
+      background: #0B192C;
+      color: var(--slate);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .deck-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1160px;
+      aspect-ratio: 16 / 9;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 52px 64px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; animation: fadeIn 0.28s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide.cover {
+      background: linear-gradient(135deg, #001E42 0%, #005EB8 65%, #00A8E8 100%);
+      color: #fff;
+    }
+    .tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: var(--sebrae-light);
+      color: var(--sebrae-blue);
+      width: fit-content;
+    }
+    .cover .tag {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    h1 { font-size: 3.1rem; line-height: 1.15; font-weight: 800; margin: 18px 0; }
+    h2 { font-size: 2.1rem; color: var(--sebrae-dark); margin: 10px 0 18px; line-height: 1.2; }
+    .lead { font-size: 1.22rem; opacity: 0.92; max-width: 820px; line-height: 1.5; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .box {
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .box h3 { color: var(--sebrae-blue); font-size: 1.12rem; margin-bottom: 8px; }
+    .box p { font-size: 0.95rem; color: #334155; line-height: 1.48; }
+    .highlight-strip {
+      background: var(--sebrae-light);
+      border-left: 6px solid var(--sebrae-blue);
+      padding: 16px 22px;
+      border-radius: 0 12px 12px 0;
+      font-size: 1rem;
+      color: var(--sebrae-dark);
+    }
+    .foco-step {
+      border-radius: 16px;
+      padding: 20px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .foco-step .big-letter {
+      font-size: 2.4rem;
+      font-weight: 900;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+    table.slide-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    table.slide-table th {
+      background: var(--sebrae-dark);
+      color: #fff;
+      text-align: left;
+      padding: 12px 16px;
+    }
+    table.slide-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    table.slide-table tr:nth-child(even) td { background: #F8FAFC; }
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid #E2E8F0;
+      padding-top: 14px;
+    }
+    .cover .slide-footer { border-top-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.8); }
+
+    .controls {
+      background: #06101E;
+      color: #fff;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ctrl-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .ctrl-btn:hover { background: var(--sebrae-blue); }
+    .ctrl-btn.primary { background: var(--sebrae-sky); border-color: transparent; }
+
+    @media print {
+      body { height: auto; overflow: visible; background: #fff; }
+      .controls { display: none; }
+      .deck-stage { display: block; padding: 0; }
+      .slide { display: flex !important; page-break-after: always; box-shadow: none; margin-bottom: 20px; border: 1px solid #CBD5E1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="deck-stage">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="slide cover active">
+      <div>
+        <span class="tag">SEBRAE CEARÁ • PROPOSTA DE INOVAÇÃO INTERNA</span>
+        <h1>InovaEstágio Sebrae:<br/>Sistema de Pontuação & Banco de Ideias</h1>
+        <p class="lead">
+          Transformando o olhar cotidiano dos estagiários em melhorias reais no dia a dia dos Sebratinos, com orientação técnica dos analistas e reconhecimento gamificado.
+        </p>
+      </div>
+      <div class="slide-footer">
+        <span>Projeto Inédito • Intraempreendedorismo & Eficiência Operacional</span>
+        <span>Slide 1 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: A ENGRENAGEM DO RELÓGIO -->
+    <section class="slide">
+      <div>
+        <span class="tag">1. OPORTUNIDADE ESTRATÉGICA</span>
+        <h2>⚙️ Os Estagiários são Parte da Engrenagem do Relógio</h2>
+        <div class="grid-2" style="margin-top:22px;">
+          <div class="box" style="border-left:6px solid var(--sebrae-blue);">
+            <h3>🔍 O Olhar Fresco da Operação</h3>
+            <p>Estagiários vivenciam diariamente o atendimento, planilhas, fluxos e sistemas. Por não estarem condicionados pelo hábito técnico, enxergam gargalos práticos que muitas vezes passam despercebidos.</p>
+          </div>
+          <div class="box" style="border-left:6px solid var(--amber);">
+            <h3>🧑‍💼 A Força Técnica do Analista</h3>
+            <p>O analista possui visão estratégica e domínio institucional. Quando atua como <strong>Orientador</strong> da ideia do estagiário, garante viabilidade, governança e aplicação real no Sebrae.</p>
+          </div>
+        </div>
+        <div class="highlight-strip" style="margin-top:22px;">
+          <strong>Resultado Duplo para o Sebrae:</strong> Melhorias implementadas na prática + construção contínua de um <strong>Banco de Dados de Ideias</strong> (integrado ao existente ou novo repositório oficial).
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>InovaEstágio Sebrae • Justificativa</span>
+        <span>Slide 2 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: REGRAS DE ADESÃO E SEGURANÇA -->
+    <section class="slide">
+      <div>
+        <span class="tag">2. GOVERNANÇA E TRANSPARÊNCIA</span>
+        <h2>Livre Escolha, Equipes Ágeis e Ranking Transparente</h2>
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="box">
+            <h3>🕊️ Adesão 100% Voluntária</h3>
+            <p>O sistema <strong>não possui caráter obrigatório</strong>. Participa o estagiário que se sentir à vontade para propor melhorias.</p>
+          </div>
+          <div class="box">
+            <h3>🏆 Ranking Geral (Incluindo 0 Pontos)</h3>
+            <p>Todos os estagiários aparecem no site de Ranking por ordem de pontos. Quem optar por não participar consta normalmente com <strong>0 pontos</strong>, sem qualquer penalidade.</p>
+          </div>
+          <div class="box">
+            <h3>👥 Individual ou Grupo (Máx. 3)</h3>
+            <p>As ideias podem ser desenvolvidas individualmente ou em grupos de até <strong>3 estagiários</strong>, incentivando colaboração entre setores.</p>
+          </div>
+          <div class="box">
+            <h3>🔐 Senha Individual e Intransferível</h3>
+            <p>Cada estagiário e analista acessa o portal com e-mail institucional e senha exclusiva e intransferível.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>InovaEstágio Sebrae • Regras de Participação</span>
+        <span>Slide 3 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: ORIENTAÇÃO E VITRINE POKÉMON -->
+    <section class="slide">
+      <div>
+        <span class="tag">3. CONEXÃO ESTAGIÁRIO + ANALISTA</span>
+        <h2>Dinâmica de Orientação & Vitrine "Estilo Pokémon"</h2>
+        <div class="grid-3" style="margin-top:20px;">
+          <div class="box">
+            <h3>1️⃣ Convite de Confiança</h3>
+            <p>Ao iniciar a ideia, o estagiário pode convidar seu analista de confiança. <strong>O analista não é obrigado a aceitar.</strong></p>
+          </div>
+          <div class="box">
+            <h3>2️⃣ Encaminhamento Ágil</h3>
+            <p>Se não puder assumir, o analista redireciona a outro analista, orienta o estagiário ou envia a ideia para o Banco de Ideias Aberto.</p>
+          </div>
+          <div class="box" style="background:#FFFBEB; border-color:#F59E0B;">
+            <h3 style="color:#B45309;">3️⃣ Vitrine "Ideias no Ar" ⚡</h3>
+            <p>Ideias sem orientador ficam visíveis no site para <strong>todos os analistas do Sebrae</strong> olharem e escolherem adotar (<em>"Escolho você!"</em>).</p>
+          </div>
+        </div>
+        <div class="highlight-strip" style="margin-top:22px;">
+          Nenhuma boa ideia morre por falta de agenda de um setor: toda a inteligência técnica do Sebrae pode adotar ideias promissoras na Vitrine!
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>InovaEstágio Sebrae • Mentoria e Vitrine de Ideias</span>
+        <span>Slide 4 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: FLUXO FOCO -->
+    <section class="slide">
+      <div>
+        <span class="tag">4. FIM DAS IDEIAS DE GAVETA</span>
+        <h2>Aba de Iniciação & Metodologia F.O.C.O.</h2>
+        <p style="color:var(--muted); margin-bottom:18px;">Toda proposta entra na aba <strong>Iniciação de Ideia</strong> e só é concluída quando colocada em prática no Sebrae:</p>
+        <div class="grid-4">
+          <div class="foco-step" style="background:#003366;">
+            <div>
+              <div class="big-letter">F</div>
+              <h3 style="font-size:1.1rem; margin-bottom:6px;">1. Formular</h3>
+              <p style="font-size:0.86rem; opacity:0.9;">Diagnóstico da rotina na aba de Iniciação + entrada no Banco de Ideias.</p>
+            </div>
+            <small style="margin-top:14px; opacity:0.8;">0% liberado</small>
+          </div>
+          <div class="foco-step" style="background:#005EB8;">
+            <div>
+              <div class="big-letter">O</div>
+              <h3 style="font-size:1.1rem; margin-bottom:6px;">2. Organizar</h3>
+              <p style="font-size:0.86rem; opacity:0.9;">Aceite do Analista Orientador, enquadramento na tabela base e plano de ação.</p>
+            </div>
+            <small style="margin-top:14px; opacity:0.8;">Em estruturação</small>
+          </div>
+          <div class="foco-step" style="background:#D97706;">
+            <div>
+              <div class="big-letter">C</div>
+              <h3 style="font-size:1.1rem; margin-bottom:6px;">3. Construir Piloto</h3>
+              <p style="font-size:0.86rem; opacity:0.9;">Teste prático validado como <strong>Ideia Piloto</strong> em unidade real do Sebrae.</p>
+            </div>
+            <small style="margin-top:14px; font-weight:700;">✅ Conclui Piloto (70%)</small>
+          </div>
+          <div class="foco-step" style="background:#059669;">
+            <div>
+              <div class="big-letter">O</div>
+              <h3 style="font-size:1.1rem; margin-bottom:6px;">4. Operacionalizar</h3>
+              <p style="font-size:0.86rem; opacity:0.9;">Implementada de fato no <strong>dia a dia dos Sebratinos</strong>!</p>
+            </div>
+            <small style="margin-top:14px; font-weight:700;">🏆 Conclusão Total (100%)</small>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>InovaEstágio Sebrae • Esteira de Execução F.O.C.O.</span>
+        <span>Slide 5 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TABELA PREDETERMINADA -->
+    <section class="slide">
+      <div>
+        <span class="tag">5. CRITÉRIO JUSTO E PADRONIZADO</span>
+        <h2>Tabela Predeterminada de Pontuação</h2>
+        <p style="color:var(--muted); margin-bottom:14px;">Quem decide quantos pontos dar é o <strong>Analista Orientador</strong>, sempre dentro das faixas predeterminadas abaixo:</p>
+        <table class="slide-table">
+          <thead>
+            <tr>
+              <th>Classificação da Ideia</th>
+              <th>Impacto Prático</th>
+              <th>Faixa Base (Orientador)</th>
+              <th>Em Piloto (70%)</th>
+              <th>No Dia a Dia (100%)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Nível 1 • Quick Win</strong></td>
+              <td>Checklists, templates e padronizações rápidas de setor</td>
+              <td><strong>100 a 250 pts</strong></td>
+              <td>70 – 175 pts</td>
+              <td><strong>100 – 250 pts</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Nível 2 • Setorial</strong></td>
+              <td>Redução de tempo e retrabalho em processos da unidade</td>
+              <td><strong>300 a 550 pts</strong></td>
+              <td>210 – 385 pts</td>
+              <td><strong>300 – 550 pts</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Nível 3 • Transversal</strong></td>
+              <td>Solução que integra 2 ou mais áreas/escritórios regionais</td>
+              <td><strong>600 a 900 pts</strong></td>
+              <td>420 – 630 pts</td>
+              <td><strong>600 – 900 pts</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Nível 4 • Transformadora</strong></td>
+              <td>Solução digital ou impacto direto no cliente Sebrae</td>
+              <td><strong>950 a 1.500 pts</strong></td>
+              <td>665 – 1.050 pts</td>
+              <td><strong>950 – 1.500 pts</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slide-footer">
+        <span>InovaEstágio Sebrae • Governança de Pontos</span>
+        <span>Slide 6 / 7</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CICLO, RECOMPENSAS E DEMO AO VIVO -->
+    <section class="slide">
+      <div>
+        <span class="tag">6. RECONHECIMENTO & PRÓXIMOS PASSOS</span>
+        <h2>Conferência de Pontos, Recompensas & Protótipo Pronto</h2>
+        <div class="grid-3" style="margin-top:18px;">
+          <div class="box">
+            <h3>📅 Ciclo Flexível Sebrae</h3>
+            <p>Conferência oficial realizada a cada <strong>6 meses (semestral)</strong> ou <strong>1 ano (anual)</strong>, conforme decisão estratégica da Diretoria.</p>
+          </div>
+          <div class="box">
+            <h3>🎁 Troca de Pontos</h3>
+            <p>Descontos em livrarias, restaurantes, cinemas, academias, certificações, lazer no Ceará e <strong>viagens / missões de inovação</strong>.</p>
+          </div>
+          <div class="box" style="background:var(--sebrae-light); border-color:var(--sebrae-blue);">
+            <h3>🌐 Plataforma Já Prototipada</h3>
+            <p>Login individual, Iniciação F.O.C.O., Vitrine Pokémon para Analistas, Ranking e Exportação para o Banco de Ideias!</p>
+          </div>
+        </div>
+        <div style="margin-top:26px; display:flex; gap:14px; align-items:center;">
+          <a href="../site/index.html" style="background:var(--sebrae-blue); color:#fff; padding:14px 26px; border-radius:12px; text-decoration:none; font-weight:700; font-size:1.02rem;">
+            🚀 Abrir Demonstração Funcional do Site Agora
+          </a>
+          <a href="../relatorio/Relatorio_Formal_Imprimivel_Sebrae.html" style="background:#F1F5F9; color:var(--sebrae-dark); padding:14px 22px; border-radius:12px; text-decoration:none; font-weight:700; font-size:0.95rem;">
+            📄 Ver Relatório Executivo Completo
+          </a>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Sebrae Ceará • Obrigado!</span>
+        <span>Slide 7 / 7</span>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="controls">
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button class="ctrl-btn" onclick="prevSlide()">◀ Anterior</button>
+      <span id="slide-counter" style="font-size:0.9rem; font-weight:700; min-width:90px; text-align:center;">1 / 7</span>
+      <button class="ctrl-btn primary" onclick="nextSlide()">Próximo ▶</button>
+    </div>
+    <div style="font-size:0.82rem; opacity:0.75;">Use as setas ⬅ ➡ do teclado para navegar</div>
+    <div style="display:flex; gap:8px;">
+      <a class="ctrl-btn" href="../site/index.html">🌐 Abrir Site</a>
+      <button class="ctrl-btn" onclick="window.print()">🖨️ Exportar PDF</button>
+    </div>
+  </footer>
+
+  <script>
+    let idx = 0;
+    const slides = document.querySelectorAll('.slide');
+    const counter = document.getElementById('slide-counter');
+
+    function showSlide(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+    }
+    function nextSlide() { showSlide(idx + 1); }
+    function prevSlide() { showSlide(idx - 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+  </script>
+</body>
+</html>

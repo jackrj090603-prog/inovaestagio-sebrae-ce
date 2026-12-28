@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia de Gamificação — Manual Oficial InovaEstágio | Sebrae Ceará</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sebrae: #005EB8;
+      --sebrae-bright: #1E88E5;
+      --obsidian: #14171F;
+      --gold: #F5B942;
+      --ink: #18181B;
+      --muted: #52525B;
+      --bg: #F4F5F8;
+      --line: #E4E4E7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px;
+    }
+    .toolbar {
+      max-width: 920px;
+      margin: 0 auto 22px;
+      background: var(--obsidian);
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .t-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .t-btn.primary { background: var(--sebrae-bright); border-color: transparent; }
+
+    .manual-sheet {
+      max-width: 920px;
+      margin: 0 auto 28px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.07);
+    }
+
+    /* CAPA ESTILO EDITORIAL DO GUIA */
+    .manual-cover {
+      background: linear-gradient(135deg, #00468C 0%, #005EB8 60%, #1E88E5 100%);
+      color: #FFFFFF;
+      padding: 68px 64px 54px;
+    }
+    .manual-tag {
+      display: inline-block;
+      background: #FFFFFF;
+      color: var(--obsidian);
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      padding: 6px 14px;
+      margin-top: 16px;
+    }
+    .cover-toc {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      padding: 36px 64px;
+    }
+    .toc-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dotted rgba(255,255,255,0.2);
+      font-weight: 600;
+      color: #93C5FD;
+    }
+
+    .manual-body { padding: 56px 64px; }
+    .highlight-bar {
+      display: inline-block;
+      background: #DBEAFE;
+      color: #003A75;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      margin: 26px 0 12px;
+    }
+    h2.pilar-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--obsidian);
+      margin: 42px 0 14px;
+      padding-top: 28px;
+      border-top: 2px solid var(--line);
+    }
+    p { margin-bottom: 14px; color: #27272A; }
+
+    .dark-callout {
+      background: var(--obsidian);
+      color: #F4F4F5;
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin: 20px 0;
+    }
+    .dark-callout h4 {
+      color: #60A5FA;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+    .dark-callout ul { margin-left: 20px; }
+    .dark-callout li { margin-bottom: 10px; font-size: 0.92rem; color: #E4E4E7; }
+
+    .base-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--obsidian);
+      margin: 16px 0 6px;
+    }
+    table.pts-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+    table.pts-table th {
+      background: #27272A;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 11px 16px;
+    }
+    table.pts-table td {
+      background: #F4F4F5;
+      padding: 11px 16px;
+      border-bottom: 2px solid #FFFFFF;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .manual-sheet { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span><strong>Manual Oficial de Gamificação</strong> • InovaEstágio Sebrae Ceará</span>
+    <div style="display:flex; gap:8px;">
+      <a class="t-btn" href="../site/index.html">Voltar ao Site</a>
+      <a class="t-btn" href="Relatorio_Formal_Imprimivel_Sebrae.html">Relatório Executivo</a>
+      <button class="t-btn primary" onclick="window.print()">Salvar Manual em PDF</button>
+    </div>
+  </div>
+
+  <article class="manual-sheet">
+    <header class="manual-cover">
+      <div style="font-weight:800; letter-spacing:0.1em; font-size:0.86rem; opacity:0.9;">SEBRAE CEARÁ • PROGRAMA INOVAESTÁGIO</div>
+      <h1 style="font-size:3.4rem; line-height:1.05; letter-spacing:-0.04em; margin-top:20px; font-weight:800;">Guia de<br/>Gamificação</h1>
+      <div class="manual-tag">MANUAL DO ESTAGIÁRIO & ORIENTADOR</div>
+    </header>
+
+    <section class="cover-toc">
+      <div class="toc-line"><span>Introdução • Simplicidade, Clareza & "Engajar, Ganhar e Elevar"</span><span>Seção 01</span></div>
+      <div class="toc-line"><span>1º Pilar → Explorar & Educar (InovaLab e Capacitação)</span><span>Seção 02</span></div>
+      <div class="toc-line"><span>2º Pilar → Desenvolver & Implementar (Fluxo F.O.C.O.)</span><span>Seção 03</span></div>
+      <div class="toc-line"><span>3º Pilar → Empoderar & Multiplicar (Alcance, Histórias e Miscelânea)</span><span>Seção 04</span></div>
+    </section>
+
+    <div class="manual-body">
+      <h2 style="font-size:1.9rem; font-weight:800; margin-bottom:14px;">Introdução ao Manual InovaEstágio Sebrae</h2>
+      <p>
+        Bem-vindo ao Manual de Gamificação do <strong>InovaEstágio Sebrae</strong>! Este guia apresenta a estrutura divertida, voluntária e transparente criada para reconhecer e recompensar os estagiários do Sebrae Ceará que transformam percepções cotidianas da rotina ("a engrenagem do relógio") em melhorias reais no dia a dia dos Sebratinos, com o apoio técnico de um Analista Orientador.
+      </p>
+
+      <div class="highlight-bar">Valores-Chave: Simplicidade, Clareza e Livre Escolha</div>
+      <p>
+        Nossa estrutura foi desenhada para ser simples, direta e zero burocrática. A participação <strong>não é obrigatória</strong>: joga o estagiário que se sentir à vontade. Todas as faixas de pontos, evoluções de personagem e recompensas são claramente definidas, distinguindo sempre:
+      </p>
+      <ul style="margin: 0 0 16px 22px;">
+        <li><strong>Estúdio 3D Estilo Pixar no 1º Acesso (Mínimo de 3 Fotos Suas):</strong> somente no primeiro acesso à plataforma, cada estagiário envia <strong>no mínimo 3 fotos suas</strong> para que a IA extraia seus traços reais (tom de pele, cabelo e paleta de cores) e gere automaticamente sua <strong>Character Design Sheet 3D Estilo Pixar / Animação</strong> (corpo inteiro em figurino casual com camisa polo, jaqueta ou moletom, jeans e tênis, <strong>Turnaround de 4 Evoluções</strong>, <strong>5 Expressões Faciais</strong>, <strong>Paleta de Cores</strong> e <strong>Itens do Dia a Dia</strong> como mochila, caderno de ideias e fone), além de registrar sua personalidade e a <strong>história do seu personagem</strong>. Após salvar, a ficha fica vinculada definitivamente à conta.</li>
+        <li><strong>4 Evoluções 3D &amp; Ficha Clicável no Ranking:</strong> o personagem 3D evolui visivelmente em 4 fases (<em>NV.1 Casual em 0 XP → NV.2 InovaLab em 300 XP → NV.3 Líder F.O.C.O. em 800 XP → NV.4 Campeão Sebrae em 1.400+ XP</em>). Ao clicar em qualquer estagiário no <strong>Ranking</strong>, todos visualizam a Character Design Sheet 3D completa do colega, sua história e suas missões!</li>
+        <li><strong>Pontos Totais (XP Acumulado):</strong> soma de tudo o que o estagiário conquistou (o que tem disponível agora + o que já usou). Define o Nível, a Evolução Visual do Herói e a posição no Ranking.</li>
+        <li><strong>Pontos Atuais (Moedas Livres):</strong> saldo disponível no momento para resgatar descontos, experiências e viagens na Loja de Loot, sem jamais reduzir o XP Total nem regredir a evolução do personagem.</li>
+      </ul>
+
+      <div class="highlight-bar">Engajar, Ganhar e Elevar</div>
+      <p>
+        O sistema persegue dois grandes objetivos: <strong>(1) Incentivar soluções práticas</strong> que reduzam retrabalho e melhorem o atendimento do Sebrae; e <strong>(2) Rastrear e eternizar essa inteligência coletiva</strong> em um Banco de Dados Vivo de Ideias.
+      </p>
+
+      <!-- PILAR 1 -->
+      <h2 class="pilar-title">1º Pilar → Explorar & Educar</h2>
+      <p>
+        Antes e durante a criação de soluções, incentivamos a troca horizontal de conhecimento entre estagiários e analistas, preparando talentos curiosos e engajados com a missão do Sebrae.
+      </p>
+
+      <div class="highlight-bar">Sessões InovaLab & Mentoria Colaborativa</div>
+      <p>
+        Inspiradas em laboratórios ágeis de cocriação, as <strong>Sessões InovaLab</strong> são encontros curtos e descontraídos onde estagiários e analistas orientadores discutem gargalos da rotina, destravam projetos pilotos em andamento e compartilham ferramentas úteis.
+      </p>
+      <div class="base-label">Pontos Base (Referência do Orientador)</div>
+      <table class="pts-table">
+        <thead><tr><th>Atividade Educacional / Cocriação</th><th>Faixa de Pontuação</th></tr></thead>
+        <tbody>
+          <tr><td>Organização ou facilitação de Sessão InovaLab / Oficina prática entre pares</td><td>150 a 250 pts</td></tr>
+          <tr><td>Criação de Guia / Tutorial prático (vídeo curto ou visual) adotado na rotina interna</td><td>100 a 250 pts</td></tr>
+        </tbody>
+      </table>
+
+      <!-- PILAR 2 -->
+      <h2 class="pilar-title">2º Pilar → Desenvolver & Implementar (F.O.C.O.)</h2>
+      <p>
+        Transformar percepção em ação prática no mundo real. Toda ideia entra pela aba de Iniciação e percorre o fluxo <strong>F.O.C.O.</strong> (Formular → Organizar → Construir Piloto → Operacionalizar no Dia a Dia), sendo pontuada pelo Analista Orientador somente quando colocada em prática:
+      </p>
+
+      <div class="base-label">Tabela Predeterminada Oficial (100% na Rotina | 70% em Piloto)</div>
+      <table class="pts-table">
+        <thead><tr><th>Classificação da Solução</th><th>Pontuação Base (Orientador)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Nível 1 • Quick Win:</strong> Checklists, templates e padronizações rápidas de setor</td><td><strong>100 a 250 pts</strong></td></tr>
+          <tr><td><strong>Nível 2 • Otimização Setorial:</strong> Redução comprovada de tempo ou retrabalho na unidade</td><td><strong>300 a 550 pts</strong></td></tr>
+          <tr><td><strong>Nível 3 • Solução Transversal:</strong> Integração entre 2 ou mais áreas ou escritórios regionais</td><td><strong>600 a 900 pts</strong></td></tr>
+          <tr><td><strong>Nível 4 • Inovação Transformadora:</strong> Solução digital ou impacto direto no cliente Sebrae</td><td><strong>950 a 1.500 pts</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="dark-callout">
+        <h4>Papéis em Equipe & Bônus de Execução Ágil</h4>
+        <ul>
+          <li><strong>Autor e Co-Autores (Solo ou Squad de até 3 estagiários):</strong> Participam de todas as fases do F.O.C.O., do diagnóstico à implementação prática, recebendo a pontuação oficial da proposta.</li>
+          <li><strong>Contribuinte de Apoio Operacional:</strong> Colega que auxilia pontualmente na execução de um teste piloto sem integrar a autoria principal pode receber <strong>100 pts de apoio colaborativo</strong> validados pelo orientador.</li>
+          <li><strong>Bônus Relâmpago (14 Dias):</strong> Equipes que documentarem e entregarem as evidências práticas do Piloto em até <strong>14 dias</strong> após o teste recebem <strong>+150 XP extras</strong>!</li>
+        </ul>
+      </div>
+
+      <!-- PILAR 3 -->
+      <h2 class="pilar-title">3º Pilar → Empoderar & Multiplicar</h2>
+      <p>
+        Despertar protagonismo para que soluções locais ganhem escala em todo o Sebrae Ceará (e até no Sistema Sebrae Nacional), celebrando narrativas reais de transformação e acolhendo iniciativas fora da caixa.
+      </p>
+
+      <div class="highlight-bar">Escala de Alcance & Histórias Sebratinas</div>
+      <p>
+        Soluções que extrapolam um único setor e são replicadas em outras regionais ou documentadas como <strong>Histórias de Impacto Sebratino</strong> (estudo de caso curto mostrando o antes e depois na vida dos colaboradores ou clientes) recebem bonificação de alcance:
+      </p>
+      <div class="base-label">Pontos Base Adicionais</div>
+      <table class="pts-table">
+        <thead><tr><th>Multiplicação e Impacto</th><th>Bonificação</th></tr></thead>
+        <tbody>
+          <tr><td>Alcance Local / Unidade (Padrão)</td><td>Nota Base Integral</td></tr>
+          <tr><td>Replicação Estadual (Adotada em múltiplos escritórios do Sebrae/CE)</td><td><strong>+200 pts extras</strong></td></tr>
+          <tr><td>Destaque Nacional / História de Impacto Sebratino publicada no Banco Oficial</td><td><strong>+350 pts extras</strong></td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-bar">Categoria Miscelânea ("Fora da Caixa")</div>
+      <p>
+        Nem toda grande inovação cabe em caixas predefinidas! Qualquer iniciativa multifuncional ou criativa que promova eficiência, cultura inovadora ou proximidade com os clientes do Sebrae — mesmo que não se encaixe estritamente nas categorias anteriores — pode ser submetida como <strong>Miscelânea / Fora da Caixa</strong>, garantindo flexibilidade e inclusão total.
+      </p>
+      <div class="base-label">Pontos Base</div>
+      <table class="pts-table">
+        <thead><tr><th>Tipo</th><th>Pontuação</th></tr></thead>
+        <tbody>
+          <tr><td>Iniciativa especial avaliada e homologada na prática pelo Orientador / Comitê</td><td><strong>A partir de 100 pts</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+</body>
+</html>

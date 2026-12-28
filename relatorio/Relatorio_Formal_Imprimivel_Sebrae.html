@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório de Projeto — Sistema de Pontuação & Banco de Ideias | Sebrae/CE</title>
+  <style>
+    :root {
+      --sebrae-blue: #005EB8;
+      --sebrae-dark: #003A75;
+      --sebrae-light: #EBF3FC;
+      --accent-cyan: #00A8E8;
+      --accent-gold: #F59E0B;
+      --accent-green: #10B981;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background: #F1F5F9;
+      line-height: 1.6;
+      padding: 24px;
+    }
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--sebrae-dark);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .toolbar span { font-size: 0.92rem; opacity: 0.95; }
+    .toolbar-actions { display: flex; gap: 10px; }
+    .btn {
+      background: #fff;
+      color: var(--sebrae-dark);
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: 0.2s;
+    }
+    .btn:hover { background: var(--sebrae-light); }
+    .btn-accent { background: var(--accent-cyan); color: #fff; }
+    .btn-accent:hover { background: #0284C7; }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 56px 64px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .cover-header {
+      border-left: 8px solid var(--sebrae-blue);
+      padding-left: 24px;
+      margin-bottom: 36px;
+    }
+    .badge-org {
+      display: inline-block;
+      background: var(--sebrae-light);
+      color: var(--sebrae-blue);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 2.05rem;
+      color: var(--sebrae-dark);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 34px;
+    }
+    .meta-item small {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .meta-item strong {
+      font-size: 0.92rem;
+      color: var(--sebrae-dark);
+    }
+    h2 {
+      font-size: 1.32rem;
+      color: var(--sebrae-blue);
+      border-bottom: 2px solid var(--sebrae-light);
+      padding-bottom: 6px;
+      margin: 32px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3 {
+      font-size: 1.05rem;
+      color: var(--sebrae-dark);
+      margin: 18px 0 8px;
+    }
+    p { margin-bottom: 12px; color: var(--text-main); text-align: justify; }
+    ul { margin: 8px 0 16px 22px; }
+    li { margin-bottom: 6px; }
+
+    .callout {
+      background: var(--sebrae-light);
+      border-left: 5px solid var(--sebrae-blue);
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+    }
+    .callout strong { color: var(--sebrae-dark); }
+
+    .foco-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .foco-card {
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--sebrae-blue);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+    .foco-card:nth-child(3) { border-top-color: var(--accent-gold); }
+    .foco-card:nth-child(4) { border-top-color: var(--accent-green); }
+    .foco-letter {
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--sebrae-blue);
+      color: #fff;
+      font-weight: 800;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .foco-card:nth-child(3) .foco-letter { background: var(--accent-gold); }
+    .foco-card:nth-child(4) .foco-letter { background: var(--accent-green); }
+    .foco-card h4 { font-size: 0.95rem; color: var(--sebrae-dark); margin-bottom: 6px; }
+    .foco-card p { font-size: 0.84rem; text-align: left; color: var(--text-muted); margin-bottom: 6px; }
+    .foco-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #F1F5F9;
+      color: var(--sebrae-dark);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      font-size: 0.88rem;
+    }
+    th {
+      background: var(--sebrae-dark);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #F8FAFC; }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+    .rule-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #FAFBFD;
+    }
+    .rule-box h4 { color: var(--sebrae-blue); margin-bottom: 6px; font-size: 0.96rem; }
+    .rule-box p { font-size: 0.88rem; text-align: left; margin-bottom: 0; }
+
+    .footer-sign {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; padding: 20px 24px; max-width: 100%; }
+      h2 { page-break-after: avoid; }
+      .foco-flow, .rules-grid, table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span>📄 <strong>Relatório Executivo Formal</strong> — Programa InovaEstágio Sebrae (Sistema de Pontuação & Banco de Ideias)</span>
+    <div class="toolbar-actions">
+      <a class="btn" href="../site/index.html">🌐 Abrir Protótipo do Site</a>
+      <a class="btn" href="../apresentacao/Slides_Pitch_Diretoria_Sebrae.html">📊 Abrir Slides</a>
+      <button class="btn btn-accent" onclick="window.print()">🖨️ Salvar em PDF / Imprimir</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header class="cover-header">
+      <span class="badge-org">SEBRAE CEARÁ • PROJETO DE INOVAÇÃO INTERNA</span>
+      <h1>InovaEstágio Sebrae: Sistema de Pontuação Gamificado & Banco de Ideias</h1>
+      <div class="subtitle">Protagonismo dos estagiários na identificação e implementação prática de melhorias com mentoria técnica dos analistas.</div>
+    </header>
+
+    <section class="meta-grid">
+      <div class="meta-item">
+        <small>Natureza do Projeto</small>
+        <strong>Inédito (Criação Própria)</strong>
+      </div>
+      <div class="meta-item">
+        <small>Participação</small>
+        <strong>Voluntária (Ind. ou até 3)</strong>
+      </div>
+      <div class="meta-item">
+        <small>Ciclo de Conferência</small>
+        <strong>6 Meses ou 1 Ano</strong>
+      </div>
+      <div class="meta-item">
+        <small>Critério de Conclusão</small>
+        <strong>Piloto ou Rotina Prática</strong>
+      </div>
+    </section>
+
+    <h2>1. Justificativa e Visão Estratégica ("A Engrenagem do Relógio")</h2>
+    <p>
+      Os estagiários do Sebrae atuam diariamente no coração operacional da instituição — eles são <strong>parte essencial da engrenagem do relógio</strong>. Por vivenciarem os fluxos na prática com um olhar novo e desvinculado do hábito técnico de longo prazo, percebem gargalos cotidianos, oportunidades de agilidade e melhorias de atendimento que muitas vezes passam despercebidos pelos analistas, cuja atenção está concentrada em entregas técnicas e estratégicas de alta complexidade.
+    </p>
+    <p>
+      O <strong>Sistema de Pontuação InovaEstágio Sebrae</strong> nasce para capturar esse potencial de forma estruturada: o estagiário propõe a inovação, um <strong>Analista Orientador</strong> apoia sua lapidação e aplicação real no Sebrae, a instituição ganha eficiência mais um <strong>Banco de Ideias vivo</strong> (novo ou integrado ao já existente), e o estagiário acumula pontos que podem ser trocados por descontos em parceiros, capacitações, experiências e viagens.
+    </p>
+
+    <div class="callout">
+      <strong>Diferencial do Modelo:</strong> Não é apenas uma "caixa de sugestões". A pontuação final só é destravada quando a ideia atravessa o fluxo <strong>F.O.C.O.</strong> e é colocada em prática — seja como <strong>Ideia Piloto validada</strong> ou incorporada de fato no <strong>dia a dia dos Sebratinos</strong>.
+    </div>
+
+    <h2>2. Regras de Governança e Funcionamento</h2>
+    <div class="rules-grid">
+      <div class="rule-box">
+        <h4>🔓 Adesão Voluntária e Ranking Transparente</h4>
+        <p>A participação não é obrigatória; participa quem se sentir à vontade. No site de Ranking, todos os estagiários são listados por pontuação — os que optarem por não participar aparecem normalmente com <strong>0 pontos</strong>, sem qualquer penalidade.</p>
+      </div>
+      <div class="rule-box">
+        <h4>👥 Individual ou Grupo (Máx. 3 Pessoas)</h4>
+        <p>As soluções podem ser desenvolvidas por 1 estagiário ou em equipes de até 3 estagiários (inclusive de áreas diferentes), estimulando a co-criação entre setores do Sebrae.</p>
+      </div>
+      <div class="rule-box">
+        <h4>🔐 Credencial Individual e Intransferível</h4>
+        <p>Cada estagiário e cada analista acessa o portal com seu e-mail institucional e senha pessoal intransferível, garantindo autoria, segurança e rastreabilidade.</p>
+      </div>
+      <div class="rule-box">
+        <h4>📅 Conferência Semestral ou Anual</h4>
+        <p>A conferência oficial dos pontos para troca por recompensas ocorre a cada <strong>6 meses</strong> ou <strong>1 ano</strong>, conforme parametrização definida pela Diretoria do Sebrae.</p>
+      </div>
+    </div>
+
+    <h3>2.1 Dinâmica do Analista Orientador e Vitrine "Estilo Pokémon"</h3>
+    <ul>
+      <li><strong>Indicação de Confiança sem Obrigatoriedade:</strong> Ao iniciar uma ideia, o estagiário pode convidar seu analista de confiança. O analista <strong>não é obrigado a aceitar</strong>.</li>
+      <li><strong>Encaminhamento Responsável:</strong> Caso não possa assumir, o analista deve: <em>(a)</em> direcionar a demanda a outro analista aderente, <em>(b)</em> orientar pontualmente o estagiário para ajuste, ou <em>(c)</em> liberar a proposta para o Banco de Ideias Aberto.</li>
+      <li><strong>Vitrine de Ideias no Ar ("Escolha Estilo Pokémon"):</strong> Todas as ideias sem orientador ficam disponíveis em um mural interativo no site para todos os analistas do Sebrae visualizarem. Qualquer analista que achar a proposta interessante pode clicar em <strong>"Escolher / Adotar Ideia"</strong> e tornar-se seu orientador oficial.</li>
+    </ul>
+
+    <h2>3. Aba de Iniciação e Fluxo F.O.C.O.</h2>
+    <p>Toda proposta é registrada na aba <strong>Iniciação de Ideia</strong> e avança pelas 4 etapas estruturadas do método <strong>F.O.C.O.</strong>:</p>
+
+    <div class="foco-flow">
+      <div class="foco-card">
+        <div class="foco-letter">F</div>
+        <h4>1. Formular</h4>
+        <p>Diagnóstico do problema visto pelo estagiário, proposta inicial e convite ao orientador ou envio à Vitrine.</p>
+        <span class="foco-tag">Entrada no Banco</span>
+      </div>
+      <div class="foco-card">
+        <div class="foco-letter">O</div>
+        <h4>2. Organizar</h4>
+        <p>Aceite do Analista Orientador, enquadramento na Tabela Predeterminada e desenho do plano de execução.</p>
+        <span class="foco-tag">Plano Validado</span>
+      </div>
+      <div class="foco-card">
+        <div class="foco-letter">C</div>
+        <h4>3. Construir</h4>
+        <p>Aplicação prática como <strong>Ideia Piloto</strong> em ambiente real do Sebrae com coleta de resultados.</p>
+        <span class="foco-tag">Conclusão Piloto (70%)</span>
+      </div>
+      <div class="foco-card">
+        <div class="foco-letter">O</div>
+        <h4>4. Operacionalizar</h4>
+        <p>Adoção definitiva no <strong>dia a dia dos Sebratinos</strong> com homologação do orientador.</p>
+        <span class="foco-tag">Conclusão Total (100%)</span>
+      </div>
+    </div>
+
+    <h2>4. Classificação e Tabela Predeterminada de Pontuação</h2>
+    <p>
+      Quem decide quantos pontos a ideia recebe é o <strong>Analista Orientador</strong>, utilizando obrigatoriamente a <strong>Tabela Predeterminada</strong> abaixo como base de referência (avaliando facilidade de adoção, economia de tempo/recursos, protagonismo e replicabilidade):
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Classificação da Ideia</th>
+          <th>Escopo e Impacto no Sebrae</th>
+          <th>Faixa Predeterminada (Base do Orientador)</th>
+          <th>Concluída como Piloto (70%)</th>
+          <th>No Dia a Dia Sebratino (100%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Nível 1 — Quick Win (Melhoria Rápida)</strong></td>
+          <td>Padronizações, checklists, modelos ágeis ou organização visual de rotina setorial.</td>
+          <td><strong>100 a 250 pts</strong></td>
+          <td>70 a 175 pts</td>
+          <td><strong>100 a 250 pts</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Nível 2 — Otimização Setorial</strong></td>
+          <td>Redução mensurável de tempo, retrabalho ou falhas operacionais em uma unidade.</td>
+          <td><strong>300 a 550 pts</strong></td>
+          <td>210 a 385 pts</td>
+          <td><strong>300 a 550 pts</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Nível 3 — Solução Transversal</strong></td>
+          <td>Melhoria integrada entre 2 ou mais áreas/gerências ou ferramenta compartilhada.</td>
+          <td><strong>600 a 900 pts</strong></td>
+          <td>420 a 630 pts</td>
+          <td><strong>600 a 900 pts</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Nível 4 — Inovação Transformadora</strong></td>
+          <td>Solução digital, novo processo estratégico ou impacto direto nos clientes do Sebrae.</td>
+          <td><strong>950 a 1.500 pts</strong></td>
+          <td>665 a 1.050 pts</td>
+          <td><strong>950 a 1.500 pts</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>5. Recompensas e Troca de Pontos</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Faixa Acumulada no Ciclo</th>
+          <th>Categoria de Prêmio</th>
+          <th>Exemplos de Troca</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>150 – 350 pts</strong></td>
+          <td>Descontos & Vouchers Locais</td>
+          <td>Descontos em livrarias, cinemas, restaurantes, cafeterias e cursos rápidos.</td>
+        </tr>
+        <tr>
+          <td><strong>400 – 750 pts</strong></td>
+          <td>Experiências & Desenvolvimento</td>
+          <td>Mensalidades/descontos em academias, eventos culturais, livros e kits Sebrae.</td>
+        </tr>
+        <tr>
+          <td><strong>800 – 1.400 pts</strong></td>
+          <td>Certificações & Lazer Regional</td>
+          <td>Bolsas de certificação técnica ou fins de semana em destinos turísticos do Ceará.</td>
+        </tr>
+        <tr>
+          <td><strong>1.500+ pts (Destaques)</strong></td>
+          <td>Viagens & Imersões Nacionais</td>
+          <td>Viagens nacionais ou missões patrocinadas para grandes eventos de inovação.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. Banco de Dados de Ideias (Integração ou Nova Base)</h2>
+    <p>
+      Todas as propostas cadastradas — estejam em andamento, disponíveis na Vitrine ou já operacionalizadas — formam um <strong>Banco de Dados Estruturado de Ideias</strong>. A arquitetura permite tanto <strong>unificar os registros a um banco de ideias já existente no Sebrae</strong> (via exportação padronizada CSV/JSON/API) quanto operar como o novo repositório oficial de memória e inovação interna da organização.
+    </p>
+
+    <footer class="footer-sign">
+      <span>Sebrae Ceará — Projeto Sistema de Pontuação & Banco de Ideias</span>
+      <span>Documento Executivo de Proposta • Versão 1.0</span>
+    </footer>
+  </main>
+
+</body>
+</html>
