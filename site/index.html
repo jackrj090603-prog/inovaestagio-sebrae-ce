@@ -743,90 +743,281 @@
       align-items: center; flex-wrap: wrap; gap: 14px; font-family: 'Silkscreen', monospace; font-size: 0.65rem; color: #93C5FD;
     }
 
-    /* ================= MASCOTE OFICIAL SEBRAE CEARÁ "LUMI" (CACTO MANDACARU 3D + VOZ + CHAT RPG) ================= */
-    @keyframes lumiMascotFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-9px) scale(1.015); }
+    /* ================= MASCOTE OFICIAL SEBRAE CEARÁ "LUMI" EM 3D COM ALTO-RELEVO INTERATIVO (WEBGL MESH + CSS PRESERVE-3D + VOZ IA) ================= */
+    @keyframes lumiFab3dSway {
+      0%, 100% { transform: perspective(560px) rotateX(9deg) rotateY(-12deg) translateY(0px); }
+      50% { transform: perspective(560px) rotateX(5deg) rotateY(12deg) translateY(-6px); }
     }
-    @keyframes lumiMascotTalk {
-      0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
-      25% { transform: translateY(-10px) scale(1.035, 0.98) rotate(-1.6deg); }
-      50% { transform: translateY(-3px) scale(0.99, 1.03) rotate(1.4deg); }
-      75% { transform: translateY(-11px) scale(1.03) rotate(-1deg); }
+    @keyframes lumiSheenSweep {
+      0%, 18% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      35% { opacity: 0.75; }
+      55%, 100% { transform: translateX(180%) skewX(-22deg); opacity: 0; }
+    }
+    @keyframes lumiMascotFloat3d {
+      0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-9deg); }
+      50% { transform: translateY(-9px) rotateX(2deg) rotateY(9deg); }
+    }
+    @keyframes lumiMascotTalk3d {
+      0%, 100% { transform: translateY(0px) rotateX(4deg) rotateY(-7deg) scale3d(1, 1, 1); }
+      25% { transform: translateY(-10px) rotateX(7deg) rotateY(8deg) scale3d(1.035, 0.985, 1.04); }
+      50% { transform: translateY(-3px) rotateX(1deg) rotateY(-9deg) scale3d(0.99, 1.03, 1.02); }
+      75% { transform: translateY(-11px) rotateX(6deg) rotateY(6deg) scale3d(1.03, 0.99, 1.04); }
     }
     @keyframes lumiHaloPulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.55; }
-      50% { transform: translate(-50%, -50%) scale(1.08); opacity: 0.92; }
+      0%, 100% { transform: translate(-50%, -50%) scale(0.96); opacity: 0.58; }
+      50% { transform: translate(-50%, -50%) scale(1.07); opacity: 0.95; }
+    }
+    @keyframes lumiPlinthSpin {
+      0% { transform: translateX(-50%) rotateX(74deg) rotateZ(0deg); }
+      100% { transform: translateX(-50%) rotateX(74deg) rotateZ(360deg); }
+    }
+
+    /* Medalhão 3D com Relevo na Navbar e nos Botões */
+    .lumi-nav-3d-coin {
+      position: relative;
+      width: 32px; height: 32px; border-radius: 9px;
+      background: radial-gradient(circle at 32% 28%, #38BDF8 0%, #005EB8 58%, #002F66 100%);
+      border: 1.5px solid #FFFFFF;
+      box-shadow:
+        0 3px 0 #002652,
+        0 5px 10px rgba(0, 0, 0, 0.55),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.8),
+        inset 0 -2px 4px rgba(0, 18, 44, 0.85);
+      display: inline-grid; place-items: center; flex-shrink: 0;
+      transform: perspective(260px) rotateX(8deg) rotateY(-8deg);
+      overflow: visible;
+    }
+    .lumi-nav-3d-coin img {
+      width: 34px; height: 34px; object-fit: contain; display: block;
+      margin-top: -5px;
+      filter:
+        drop-shadow(-1px 1.5px 0 #003369)
+        drop-shadow(0 3px 4px rgba(0, 0, 0, 0.65))
+        contrast(1.06) saturate(1.08);
     }
 
     body.is-fenix-open .fenix-fab, body.is-fenix-open .wa-float {
       opacity: 0; pointer-events: none; transform: translateY(12px) scale(0.95);
     }
+
+    /* Botão Flutuante 3D Esculpido em Alto-Relevo (Pedestal Colecionável 3D da Lumi!) */
     .fenix-fab {
-      position: fixed; right: 20px; bottom: 88px; z-index: 890;
+      position: fixed; right: 18px; bottom: 88px; z-index: 890;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      width: 66px; height: 68px; padding: 0; border-radius: 14px;
+      width: 84px; height: 92px; padding: 0; border-radius: 18px;
       border: 2.5px solid #FFFFFF;
-      background: radial-gradient(circle at 50% 35%, #005EB8, #041A3B 82%);
+      background:
+        radial-gradient(circle at 35% 24%, rgba(125, 211, 252, 0.62) 0%, rgba(0, 94, 184, 0.95) 52%, #031B3D 92%);
       color: #FFFFFF; cursor: pointer; overflow: visible;
-      box-shadow: 0 5px 0 #002B5C, 0 14px 30px rgba(0, 0, 0, 0.72), 0 0 24px rgba(0, 94, 184, 0.65);
-      transition: transform 0.18s ease, border-color 0.18s ease;
+      transform-style: preserve-3d;
+      animation: lumiFab3dSway 4.2s ease-in-out infinite;
+      box-shadow:
+        0 6px 0 #003772,
+        0 9px 0 #001D40,
+        0 18px 34px rgba(0, 0, 0, 0.80),
+        0 0 26px rgba(0, 94, 184, 0.72),
+        inset 0 2px 2px rgba(255, 255, 255, 0.82),
+        inset 0 -5px 10px rgba(0, 18, 44, 0.88);
+      transition: filter 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .fenix-fab:hover {
-      transform: translateY(-4px) scale(1.06); border-color: #FACC15;
-    }
-    .fenix-fab img.lumi-fab-img {
-      width: 58px; height: 58px; object-fit: contain; display: block;
-      margin-top: -8px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.55));
+    .fenix-fab::before {
+      /* Aro Interno Chanfrado em Relevo Metálico Dourado/Branco */
+      content: ""; position: absolute; inset: 4px; border-radius: 13px;
+      border: 1.5px solid rgba(250, 204, 21, 0.62);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.35);
       pointer-events: none;
     }
+    .fenix-fab:hover {
+      animation-play-state: paused;
+      transform: perspective(560px) rotateX(10deg) rotateY(0deg) translateY(-6px) scale(1.07);
+      border-color: #FACC15;
+      box-shadow:
+        0 8px 0 #92400E,
+        0 11px 0 #451A03,
+        0 22px 38px rgba(0, 0, 0, 0.85),
+        0 0 32px rgba(250, 204, 21, 0.65),
+        inset 0 2px 3px rgba(255, 255, 255, 0.9);
+    }
+    .lumi-fab-3d-stack {
+      position: relative; width: 76px; height: 80px; margin-top: -22px;
+      transform-style: preserve-3d; pointer-events: none;
+      display: grid; place-items: center;
+    }
+    .lumi-fab-3d-stack img {
+      grid-area: 1 / 1; width: 74px; height: 78px; object-fit: contain; display: block;
+      pointer-events: none;
+    }
+    .lumi-fab-3d-stack img.lumi-fab-rim-back {
+      transform: translate3d(-2px, 3px, -9px);
+      filter: brightness(0.22) sepia(1) hue-rotate(188deg) saturate(5) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.82));
+      opacity: 0.95;
+    }
+    .lumi-fab-3d-stack img.lumi-fab-rim-mid {
+      transform: translate3d(-1px, 1.5px, -4px);
+      filter: brightness(0.75) sepia(0.6) hue-rotate(175deg) saturate(3) contrast(1.3);
+      opacity: 0.92;
+    }
+    .fenix-fab img.lumi-fab-img {
+      transform: translate3d(0, 0, 7px);
+      filter:
+        drop-shadow(0 2px 0 rgba(0, 56, 117, 0.95))
+        drop-shadow(0 8px 10px rgba(0, 0, 0, 0.68))
+        contrast(1.06) saturate(1.08);
+    }
+    .lumi-fab-sheenWrap {
+      position: absolute; inset: 2px; border-radius: 14px; overflow: hidden; pointer-events: none;
+      transform: translateZ(10px);
+    }
+    .lumi-fab-sheen {
+      position: absolute; top: -20%; bottom: -20%; width: 46%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: lumiSheenSweep 4.6s ease-in-out infinite;
+    }
     .fenix-fab .lumi-fab-tag {
-      background: #005EB8; color: #FFFFFF; font-family: 'Silkscreen', monospace;
-      font-size: 0.54rem; font-weight: 700; padding: 1px 6px; border-radius: 5px;
-      margin-bottom: -7px; border: 1.5px solid #FFFFFF; letter-spacing: 0.04em;
+      position: relative;
+      transform: translateZ(16px);
+      background: linear-gradient(180deg, #FDE047 0%, #FFB800 100%);
+      color: #031229; font-family: 'Silkscreen', monospace;
+      font-size: 0.55rem; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+      margin-bottom: -9px; border: 1.5px solid #FFFFFF; letter-spacing: 0.04em;
+      box-shadow: 0 3px 0 #78350F, 0 6px 12px rgba(0, 0, 0, 0.7);
+      white-space: nowrap;
     }
 
+    /* Palco Central 3D Interativo com Malha de Relevo WebGL + Extrusão Multicamadada CSS 3D */
     .lumi-mascot-stage {
-      flex: 1; display: flex; align-items: center; justify-content: center;
-      position: relative; min-height: 250px; max-height: 430px; margin: 6px auto;
-      pointer-events: none; user-select: none;
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; min-height: 280px; max-height: 465px; margin: 2px auto;
+      perspective: 1100px;
+      pointer-events: auto; user-select: none;
     }
     .lumi-mascot-aura {
-      position: absolute; top: 52%; left: 50%; width: 310px; height: 310px; border-radius: 50%;
+      position: absolute; top: 48%; left: 50%; width: 340px; height: 340px; border-radius: 50%;
       transform: translate(-50%, -50%);
-      background: radial-gradient(circle, rgba(0, 94, 184, 0.44) 0%, rgba(74, 222, 128, 0.22) 48%, transparent 74%);
-      border: 2px dashed rgba(255, 255, 255, 0.5);
+      background:
+        radial-gradient(circle at 38% 32%, rgba(125, 211, 252, 0.34) 0%, rgba(0, 94, 184, 0.48) 42%, rgba(34, 197, 94, 0.18) 62%, transparent 76%);
+      border: 2px dashed rgba(255, 255, 255, 0.52);
+      box-shadow: inset 0 0 42px rgba(56, 189, 248, 0.28), 0 0 44px rgba(0, 94, 184, 0.45);
       animation: lumiHaloPulse 3.2s ease-in-out infinite;
+      pointer-events: none;
     }
-    .lumi-mascot-pedestal {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      width: 220px; height: 34px; border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 94, 184, 0.55) 0%, rgba(56, 189, 248, 0.22) 55%, transparent 78%);
-      border: 1.5px solid rgba(125, 211, 252, 0.65);
-      box-shadow: 0 0 24px rgba(0, 94, 184, 0.55);
+    .lumi-3d-viewport {
+      position: relative; z-index: 4;
+      width: min(410px, 88vw); height: min(390px, 43vh);
+      display: flex; align-items: center; justify-content: center;
+      transform-style: preserve-3d;
+      cursor: grab;
+      touch-action: none;
     }
+    .lumi-3d-viewport:active { cursor: grabbing; }
+
+    /* Canvas WebGL de Malha 3D com Mapa de Profundidade & Iluminação de Relevo Normal-Map */
+    .lumi-webgl-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: block; opacity: 0; pointer-events: none;
+      transition: opacity 0.32s ease;
+      filter:
+        drop-shadow(0 20px 26px rgba(0, 0, 0, 0.78))
+        drop-shadow(0 0 22px rgba(56, 189, 248, 0.34));
+    }
+    .lumi-mascot-stage.is-webgl-ready .lumi-webgl-canvas {
+      opacity: 1;
+    }
+    .lumi-mascot-stage.is-webgl-ready .lumi-css3d-rig {
+      opacity: 0; pointer-events: none;
+    }
+
+    /* Rig CSS Preserve-3D de 9 Camadas Extrudadas em Relevo (Instantâneo & Fallback Offline) */
+    .lumi-css3d-rig {
+      position: relative; width: 100%; height: 100%;
+      display: grid; place-items: center;
+      transform-style: preserve-3d;
+      animation: lumiMascotFloat3d 3.8s ease-in-out infinite;
+      transition: opacity 0.28s ease;
+    }
+    .lumi-mascot-stage.is-speaking .lumi-css3d-rig {
+      animation: lumiMascotTalk3d 0.64s ease-in-out infinite;
+    }
+    .lumi-relief-slice {
+      grid-area: 1 / 1;
+      height: min(365px, 41vh); width: auto; max-width: 86vw;
+      object-fit: contain; display: block; pointer-events: none;
+    }
+    .lumi-relief-slice--s1 { transform: translateZ(-22px); filter: brightness(0.16) sepia(1) hue-rotate(188deg) saturate(5) drop-shadow(0 20px 24px rgba(0,0,0,0.85)); }
+    .lumi-relief-slice--s2 { transform: translateZ(-17px); filter: brightness(0.24) sepia(1) hue-rotate(188deg) saturate(5); }
+    .lumi-relief-slice--s3 { transform: translateZ(-12px); filter: brightness(0.35) sepia(1) hue-rotate(184deg) saturate(4.5); }
+    .lumi-relief-slice--s4 { transform: translateZ(-7px);  filter: brightness(0.55) sepia(0.8) hue-rotate(178deg) saturate(3.5); }
+    .lumi-relief-slice--s5 { transform: translateZ(-3px);  filter: brightness(0.82) contrast(1.18); }
+
     .lumi-mascot-figure {
+      grid-area: 1 / 1;
       position: relative; z-index: 3;
-      height: min(370px, 43vh); width: auto; max-width: 90vw;
+      height: min(365px, 41vh); width: auto; max-width: 86vw;
       object-fit: contain; display: block;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.30));
-      animation: lumiMascotFloat 3.4s ease-in-out infinite;
+      transform: translateZ(4px);
+      filter:
+        drop-shadow(0 2px 0 rgba(0, 62, 128, 0.92))
+        drop-shadow(0 14px 22px rgba(0, 0, 0, 0.65))
+        contrast(1.06) saturate(1.06);
     }
-    .lumi-mascot-stage.is-speaking .lumi-mascot-figure {
-      animation: lumiMascotTalk 0.62s ease-in-out infinite;
-      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 30px rgba(74, 222, 128, 0.65));
+
+    /* Pedestal Cilíndrico 3D Chanfrado com Anéis Holográficos do Sebrae */
+    .lumi-mascot-pedestal {
+      position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%) rotateX(72deg);
+      width: 248px; height: 92px; border-radius: 50%;
+      background:
+        radial-gradient(ellipse at center, rgba(56, 189, 248, 0.55) 0%, rgba(0, 94, 184, 0.78) 46%, rgba(3, 18, 41, 0.95) 76%);
+      border: 3px solid #FFFFFF;
+      box-shadow:
+        0 10px 0 #003875,
+        0 18px 0 #021836,
+        0 28px 40px rgba(0, 0, 0, 0.85),
+        0 0 34px rgba(0, 94, 184, 0.78),
+        inset 0 0 22px rgba(255, 255, 255, 0.48);
+      pointer-events: none;
+    }
+    .lumi-pedestal-ring {
+      position: absolute; bottom: 30px; left: 50%;
+      width: 286px; height: 286px; margin-bottom: -96px; border-radius: 50%;
+      border: 2px dashed rgba(250, 204, 21, 0.68);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.32);
+      animation: lumiPlinthSpin 16s linear infinite;
+      pointer-events: none;
+    }
+
+    /* Barra Interativa de Controle de Relevo & Rotação 3D */
+    .lumi-3d-toolbar {
+      position: relative; z-index: 6;
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center;
+      margin-top: -4px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(3, 20, 46, 0.88);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+      font-family: 'Silkscreen', monospace; font-size: 0.56rem; color: #BAE6FD;
+    }
+    .lumi-3d-mini-btn {
+      background: rgba(0, 94, 184, 0.55); border: 1px solid rgba(255, 255, 255, 0.5);
+      color: #FFFFFF; font-family: 'Silkscreen', monospace; font-size: 0.55rem; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .lumi-3d-mini-btn:hover, .lumi-3d-mini-btn.is-active {
+      background: #FACC15; border-color: #FFFFFF; color: #031229;
+    }
+
+    .lumi-mascot-stage.is-speaking .lumi-webgl-canvas {
+      filter: drop-shadow(0 20px 28px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 32px rgba(74, 222, 128, 0.72));
     }
     .lumi-mascot-stage.is-speaking .lumi-mascot-aura {
       border-color: #4ADE80;
-      background: radial-gradient(circle, rgba(74, 222, 128, 0.46) 0%, rgba(0, 94, 184, 0.30) 48%, transparent 74%);
+      background: radial-gradient(circle, rgba(74, 222, 128, 0.48) 0%, rgba(0, 94, 184, 0.34) 48%, transparent 74%);
     }
     .lumi-mascot-stage.is-listening .lumi-mascot-aura {
       border-color: #FB7185;
-      background: radial-gradient(circle, rgba(244, 63, 94, 0.42) 0%, rgba(250, 204, 21, 0.16) 50%, transparent 74%);
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.44) 0%, rgba(250, 204, 21, 0.18) 50%, transparent 74%);
     }
     .lumi-mascot-stage.is-thinking .lumi-mascot-aura {
       border-color: #FACC15;
-      background: radial-gradient(circle, rgba(250, 204, 21, 0.45) 0%, rgba(0, 94, 184, 0.25) 50%, transparent 74%);
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.48) 0%, rgba(0, 94, 184, 0.28) 50%, transparent 74%);
     }
 
     .wa-float {
@@ -3804,9 +3995,11 @@
       </nav>
 
       <div class="vtx-nav-actions">
-        <button type="button" class="vtx-nav-cta-link" data-action="open-fenix" style="padding:5px 12px 5px 7px;">
-          <img src="assets/mascote_lumi_head.png" alt="Mascote Lumi Sebrae Ceará" style="width:28px; height:28px; object-fit:contain; display:block;" />
-          <span>Mascote Lumi IA</span>
+        <button type="button" class="vtx-nav-cta-link" data-action="open-fenix" style="padding:4px 12px 4px 6px;">
+          <span class="lumi-nav-3d-coin" aria-hidden="true">
+            <img src="assets/mascote_lumi_head.png" alt="Mascote Lumi 3D Sebrae Ceará" />
+          </span>
+          <span>Mascote Lumi 3D</span>
         </button>
         <button type="button" class="vtx-btn vtx-btn-primary" style="min-height:40px; padding:0 16px; font-size:0.72rem;" data-action="focus-login">
           PRESS START
@@ -3867,7 +4060,10 @@
               <span class="vtx-btn-ico"><svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor"/></svg></span>
             </button>
             <button type="button" class="vtx-btn vtx-btn-ghost" data-action="open-fenix">
-              <span>FALAR COM NPC LUMI (VOZ IA)</span>
+              <span class="lumi-nav-3d-coin" style="width:28px; height:28px;" aria-hidden="true">
+                <img src="assets/mascote_lumi_head.png" alt="" style="width:30px; height:30px;" />
+              </span>
+              <span>MASCOTE LUMI 3D (VOZ IA)</span>
               <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
             </button>
           </div>
@@ -6039,14 +6235,19 @@
   </div>
 
   <!-- =====================================================================
-       BOTÕES FLUTUANTES + MASCOTE OFICIAL SEBRAE CEARÁ "LUMI" (CACTO MANDACARU 3D + VOZ + CHAT!)
+       BOTÕES FLUTUANTES + MASCOTE OFICIAL SEBRAE CEARÁ "LUMI" EM 3D COM RELEVO + VOZ + CHAT!
        ===================================================================== -->
-  <button type="button" id="fenix-fab" class="fenix-fab" data-action="open-fenix" aria-label="Abrir Mascote Lumi Sebrae Ceará" title="Falar por voz ou texto com a Mascote Lumi do Sebrae Ceará!">
-    <img src="assets/mascote_lumi_head.png" alt="Mascote Lumi Sebrae Ceará" class="lumi-fab-img" />
-    <span class="lumi-fab-tag">LUMI</span>
+  <button type="button" id="fenix-fab" class="fenix-fab" data-action="open-fenix" aria-label="Abrir Mascote Lumi 3D Sebrae Ceará" title="Falar por voz ou texto com a Mascote Lumi 3D em Alto-Relevo!">
+    <span class="lumi-fab-sheenWrap" aria-hidden="true"><span class="lumi-fab-sheen"></span></span>
+    <span class="lumi-fab-3d-stack" aria-hidden="true">
+      <img src="assets/mascote_lumi.png" alt="" class="lumi-fab-rim-back" />
+      <img src="assets/mascote_lumi.png" alt="" class="lumi-fab-rim-mid" />
+      <img src="assets/mascote_lumi.png" alt="Mascote Lumi 3D Sebrae Ceará" class="lumi-fab-img" />
+    </span>
+    <span class="lumi-fab-tag">LUMI 3D</span>
   </button>
 
-  <button type="button" id="vtx-quick-float" class="wa-float" data-action="open-fenix-quick" aria-label="Perguntas Rápidas Sebrae" title="Perguntas Rápidas com a Mascote Lumi">
+  <button type="button" id="vtx-quick-float" class="wa-float" data-action="open-fenix-quick" aria-label="Perguntas Rápidas Sebrae" title="Perguntas Rápidas com a Mascote Lumi 3D">
     <span class="wa-float-dot" aria-hidden="true"></span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
@@ -6058,10 +6259,12 @@
   <div id="fenix-modal" class="fenix-modal hidden" role="dialog" aria-modal="true" aria-labelledby="fenixTitle">
     <header class="fenix-modal__top">
       <div class="fenix-brand">
-        <img src="assets/mascote_lumi_head.png" alt="Lumi" style="width:30px; height:30px; object-fit:contain; display:block;" />
+        <span class="lumi-nav-3d-coin" aria-hidden="true">
+          <img src="assets/mascote_lumi_head.png" alt="Lumi 3D" />
+        </span>
         <span class="fenix-brand__dot" aria-hidden="true"></span>
-        <span class="fenix-brand__name" id="fenixTitle">LUMI</span>
-        <span class="fenix-brand__tag">MASCOTE &amp; MENTORA SEBRAE CEARÁ</span>
+        <span class="fenix-brand__name" id="fenixTitle">LUMI 3D</span>
+        <span class="fenix-brand__tag">MASCOTE 3D EM RELEVO • SEBRAE CEARÁ</span>
       </div>
 
       <button type="button" id="fenixCloseBtn" class="fenix-close" data-action="close-fenix" aria-label="Fechar Mascote Lumi" title="Fechar (Esc)">
@@ -6072,11 +6275,30 @@
       </button>
     </header>
 
-    <!-- PALCO CENTRAL DA MASCOTE OFICIAL SEBRAE CEARÁ (CACTO MANDACARU 3D ANIMADO + AURA DE VOZ!) -->
+    <!-- PALCO CENTRAL 3D EM ALTO-RELEVO DA MASCOTE OFICIAL SEBRAE CEARÁ (MALHA 3D WEBGL + ILUMINAÇÃO NORMAL-MAP + ARRASTE P/ GIRAR!) -->
     <div id="lumiMascotStage" class="lumi-mascot-stage">
       <div class="lumi-mascot-aura" aria-hidden="true"></div>
+      <div class="lumi-pedestal-ring" aria-hidden="true"></div>
       <div class="lumi-mascot-pedestal" aria-hidden="true"></div>
-      <img id="lumiMascotFigure" src="assets/mascote_lumi.png" alt="Lumi — Mascote Oficial Sebrae Ceará" class="lumi-mascot-figure" />
+
+      <div id="lumi3dViewport" class="lumi-3d-viewport" title="Arraste com o mouse ou dedo para girar a Lumi em 3D e ver o relevo!">
+        <canvas id="lumi3dWebglCanvas" class="lumi-webgl-canvas" width="640" height="680"></canvas>
+
+        <div id="lumiCss3dRig" class="lumi-css3d-rig">
+          <img src="assets/mascote_lumi.png" alt="" class="lumi-relief-slice lumi-relief-slice--s1" aria-hidden="true" />
+          <img src="assets/mascote_lumi.png" alt="" class="lumi-relief-slice lumi-relief-slice--s2" aria-hidden="true" />
+          <img src="assets/mascote_lumi.png" alt="" class="lumi-relief-slice lumi-relief-slice--s3" aria-hidden="true" />
+          <img src="assets/mascote_lumi.png" alt="" class="lumi-relief-slice lumi-relief-slice--s4" aria-hidden="true" />
+          <img src="assets/mascote_lumi.png" alt="" class="lumi-relief-slice lumi-relief-slice--s5" aria-hidden="true" />
+          <img id="lumiMascotFigure" src="assets/mascote_lumi.png" alt="Lumi 3D — Mascote Oficial Sebrae Ceará em Alto-Relevo" class="lumi-mascot-figure" />
+        </div>
+      </div>
+
+      <div class="lumi-3d-toolbar">
+        <span>RELEVO 3D • ARRASTE P/ GIRAR</span>
+        <button type="button" id="lumiBtnToggleRelief" class="lumi-3d-mini-btn is-active">Alto-Relevo +</button>
+        <button type="button" id="lumiBtnToggleSpin" class="lumi-3d-mini-btn is-active">Giro 3D</button>
+      </div>
     </div>
 
     <div class="fenix-modal__hud">
@@ -10665,7 +10887,382 @@
         window.requestAnimationFrame(renderFrame);
       })();
 
-      // 4. Mascote Oficial "Lumi" (Sebrae Ceará) — Inteligência Contextual Ao Vivo + Voz + Chat
+      // 4. Motor 3D de Alto-Relevo da Mascote Oficial "Lumi" (WebGL Displaced Relief Mesh + Normal-Map Specular + CSS 3D Extrusion)
+      var lumi3dState = {
+        webglReady: false,
+        highRelief: true,
+        autoSpin: true,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        userYaw: 0,
+        userPitch: 0,
+        curYaw: 0,
+        curPitch: 0
+      };
+
+      (function initLumi3DReliefEngine() {
+        var stageEl = document.getElementById('lumiMascotStage');
+        var viewportEl = document.getElementById('lumi3dViewport');
+        var cv3d = document.getElementById('lumi3dWebglCanvas');
+        var cssRig = document.getElementById('lumiCss3dRig');
+        var btnRelief = document.getElementById('lumiBtnToggleRelief');
+        var btnSpin = document.getElementById('lumiBtnToggleSpin');
+        if (!stageEl || !viewportEl) return;
+
+        if (btnRelief && btnRelief.addEventListener) {
+          btnRelief.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            lumi3dState.highRelief = !lumi3dState.highRelief;
+            btnRelief.classList.toggle('is-active', lumi3dState.highRelief);
+            btnRelief.textContent = lumi3dState.highRelief ? 'Alto-Relevo +' : 'Relevo Suave';
+          });
+        }
+        if (btnSpin && btnSpin.addEventListener) {
+          btnSpin.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            lumi3dState.autoSpin = !lumi3dState.autoSpin;
+            btnSpin.classList.toggle('is-active', lumi3dState.autoSpin);
+            if (!lumi3dState.autoSpin) {
+              lumi3dState.userYaw = 0;
+              lumi3dState.userPitch = 0;
+            }
+          });
+        }
+
+        // Arraste interativo com mouse ou toque para girar a Lumi em 3D e inspecionar o relevo!
+        function onPtrDown(x, y) {
+          lumi3dState.dragging = true;
+          lumi3dState.lastX = x;
+          lumi3dState.lastY = y;
+        }
+        function onPtrMove(x, y) {
+          if (!lumi3dState.dragging) return;
+          var dx = x - lumi3dState.lastX;
+          var dy = y - lumi3dState.lastY;
+          lumi3dState.lastX = x;
+          lumi3dState.lastY = y;
+          lumi3dState.userYaw = Math.max(-0.72, Math.min(0.72, lumi3dState.userYaw + dx * 0.0085));
+          lumi3dState.userPitch = Math.max(-0.36, Math.min(0.36, lumi3dState.userPitch + dy * 0.0065));
+        }
+        function onPtrUp() {
+          lumi3dState.dragging = false;
+        }
+
+        if (viewportEl.addEventListener) {
+          viewportEl.addEventListener('mousedown', function (e) { onPtrDown(e.clientX, e.clientY); });
+          viewportEl.addEventListener('touchstart', function (e) {
+            if (e.touches && e.touches[0]) onPtrDown(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+        }
+        if (typeof window !== 'undefined' && window.addEventListener) {
+          window.addEventListener('mousemove', function (e) { onPtrMove(e.clientX, e.clientY); }, { passive: true });
+          window.addEventListener('mouseup', onPtrUp);
+          window.addEventListener('touchmove', function (e) {
+            if (lumi3dState.dragging && e.touches && e.touches[0]) onPtrMove(e.touches[0].clientX, e.touches[0].clientY);
+          }, { passive: true });
+          window.addEventListener('touchend', onPtrUp);
+        }
+
+        if (!cv3d || !cv3d.getContext || typeof window.requestAnimationFrame !== 'function' || typeof Image !== 'function') return;
+
+        var gl = null;
+        try {
+          gl = cv3d.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false }) ||
+               cv3d.getContext('experimental-webgl', { alpha: true, antialias: true, premultipliedAlpha: false });
+        } catch (e) { gl = null; }
+        if (!gl || typeof gl.createShader !== 'function') return;
+
+        var vsSrc = [
+          'attribute vec2 aUv;',
+          'uniform sampler2D uDepthTex;',
+          'uniform float uReliefScale;',
+          'uniform float uRotY;',
+          'uniform float uRotX;',
+          'uniform float uTime;',
+          'uniform float uSpeak;',
+          'varying vec2 vUv;',
+          'varying float vHeight;',
+          'varying vec3 vPos3d;',
+          'void main() {',
+          '  vUv = aUv;',
+          '  vec4 dTex = texture2D(uDepthTex, aUv);',
+          '  float h = dTex.r;',
+          '  float mask = dTex.a;',
+          '  vHeight = h;',
+          '  float px = (aUv.x - 0.5) * 1.66;',
+          '  float py = (0.5 - aUv.y) * 1.78;',
+          '  float pz = (mask > 0.05) ? (h * uReliefScale) : -0.11;',
+          '  float breathe = sin(uTime * 2.5) * 0.018 * h;',
+          '  pz += breathe;',
+          '  if (aUv.x < 0.34 && aUv.y > 0.30 && aUv.y < 0.60 && mask > 0.05) {',
+          '    float armW = (0.34 - aUv.x) * 2.6;',
+          '    py += sin(uTime * 3.4) * 0.022 * armW;',
+          '    pz += cos(uTime * 3.4) * 0.026 * armW;',
+          '  }',
+          '  if (uSpeak > 0.05 && mask > 0.05) {',
+          '    float talkPulse = sin(uTime * 15.0) * 0.026 * uSpeak;',
+          '    py += abs(sin(uTime * 9.5)) * 0.028 * uSpeak;',
+          '    if (aUv.y > 0.25 && aUv.y < 0.46) pz += talkPulse * 1.35;',
+          '  }',
+          '  float cy = cos(uRotY), sy = sin(uRotY);',
+          '  float cx = cos(uRotX), sx = sin(uRotX);',
+          '  float x1 = px * cy + pz * sy;',
+          '  float z1 = -px * sy + pz * cy;',
+          '  float y2 = py * cx - z1 * sx;',
+          '  float z2 = py * sx + z1 * cx;',
+          '  vPos3d = vec3(x1, y2, z2);',
+          '  float fov = 2.55;',
+          '  float persp = fov / max(0.65, fov - z2);',
+          '  gl_Position = vec4(x1 * persp, y2 * persp, clamp(-z2 * 0.35, -0.95, 0.95), 1.0);',
+          '}'
+        ].join('\n');
+
+        var fsSrc = [
+          'precision mediump float;',
+          'uniform sampler2D uColorTex;',
+          'uniform sampler2D uDepthTex;',
+          'uniform float uNormalBoost;',
+          'uniform float uRotY;',
+          'uniform float uRotX;',
+          'uniform vec2 uLightXY;',
+          'uniform float uTime;',
+          'uniform float uMode;',
+          'varying vec2 vUv;',
+          'varying float vHeight;',
+          'varying vec3 vPos3d;',
+          'void main() {',
+          '  vec4 col = texture2D(uColorTex, vUv);',
+          '  vec4 dep = texture2D(uDepthTex, vUv);',
+          '  if (col.a < 0.14 && dep.a < 0.14) discard;',
+          '  if (vUv.y > 0.966 && dep.r < 0.07) discard;',
+          '  float eps = 1.0 / 512.0;',
+          '  float hL = texture2D(uDepthTex, vUv - vec2(eps, 0.0)).r;',
+          '  float hR = texture2D(uDepthTex, vUv + vec2(eps, 0.0)).r;',
+          '  float hT = texture2D(uDepthTex, vUv - vec2(0.0, eps)).r;',
+          '  float hB = texture2D(uDepthTex, vUv + vec2(0.0, eps)).r;',
+          '  vec3 nLoc = normalize(vec3((hL - hR) * uNormalBoost, (hB - hT) * uNormalBoost, 1.0));',
+          '  float cy = cos(uRotY), sy = sin(uRotY);',
+          '  float cx = cos(uRotX), sx = sin(uRotX);',
+          '  vec3 n1 = vec3(nLoc.x * cy + nLoc.z * sy, nLoc.y, -nLoc.x * sy + nLoc.z * cy);',
+          '  vec3 N = normalize(vec3(n1.x, n1.y * cx - n1.z * sx, n1.y * sx + n1.z * cx));',
+          '  vec3 V = vec3(0.0, 0.0, 1.0);',
+          '  vec3 L1 = normalize(vec3(uLightXY.x * 0.85 + sin(uTime * 1.4) * 0.32, uLightXY.y * 0.75 + 0.38, 0.92));',
+          '  vec3 L2 = normalize(vec3(0.68, 0.55, 0.48));',
+          '  vec3 L3 = normalize(vec3(-0.55, -0.72, 0.42));',
+          '  float diff1 = max(dot(N, L1), 0.0);',
+          '  float diff2 = max(dot(N, L2), 0.0);',
+          '  float diff3 = max(dot(N, L3), 0.0);',
+          '  vec3 H1 = normalize(L1 + V);',
+          '  vec3 H2 = normalize(L2 + V);',
+          '  float spec1 = pow(max(dot(N, H1), 0.0), 26.0) * (0.26 + vHeight * 0.30);',
+          '  float spec2 = pow(max(dot(N, H2), 0.0), 18.0) * 0.16;',
+          '  float fresnel = pow(1.0 - clamp(N.z, 0.0, 1.0), 2.35);',
+          '  float ao = mix(0.76, 1.10, vHeight);',
+          '  float bevelEdge = smoothstep(0.86, 0.16, dep.a);',
+          '  vec3 baseRgb = col.rgb;',
+          '  vec3 bevelCol = mix(vec3(0.0, 0.37, 0.72), vec3(0.98, 0.76, 0.12), clamp(N.y * 0.5 + 0.5, 0.0, 1.0));',
+          '  baseRgb = mix(baseRgb, bevelCol, bevelEdge * 0.68);',
+          '  vec3 rimTint = vec3(0.24, 0.76, 0.99);',
+          '  if (uMode > 2.5) rimTint = vec3(0.29, 0.87, 0.50);',
+          '  else if (uMode > 1.5) rimTint = vec3(0.98, 0.80, 0.08);',
+          '  else if (uMode > 0.5) rimTint = vec3(0.98, 0.35, 0.48);',
+          '  vec3 lit = baseRgb * ao * (0.64 + diff1 * 0.48 + diff2 * 0.16);',
+          '  lit += vec3(0.05, 0.24, 0.48) * diff3 * 0.28;',
+          '  lit += vec3(1.0, 0.97, 0.88) * spec1 + vec3(1.0, 0.84, 0.35) * spec2;',
+          '  lit += rimTint * fresnel * 0.42;',
+          '  float outAlpha = clamp(max(col.a, dep.a * 0.95), 0.0, 1.0);',
+          '  gl_FragColor = vec4(clamp(lit, 0.0, 1.0), outAlpha);',
+          '}'
+        ].join('\n');
+
+        function compileSh(type, src) {
+          var sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            gl.deleteShader(sh);
+            return null;
+          }
+          return sh;
+        }
+
+        var vs = compileSh(gl.VERTEX_SHADER, vsSrc);
+        var fs = compileSh(gl.FRAGMENT_SHADER, fsSrc);
+        if (!vs || !fs) return;
+
+        var prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+        // Malha densa 124 x 144 para escultura 3D suave com relevo nítido na camisa SEBRAE, olhos, costelas do cacto e flor!
+        var cols = 124, rows = 144;
+        var uvs = new Float32Array((cols + 1) * (rows + 1) * 2);
+        var pIdx = 0;
+        for (var r = 0; r <= rows; r++) {
+          var v = r / rows;
+          for (var c = 0; c <= cols; c++) {
+            uvs[pIdx++] = c / cols;
+            uvs[pIdx++] = v;
+          }
+        }
+        var indices = new Uint16Array(cols * rows * 6);
+        var iIdx = 0;
+        for (var r2 = 0; r2 < rows; r2++) {
+          for (var c2 = 0; c2 < cols; c2++) {
+            var tl = r2 * (cols + 1) + c2;
+            var tr = tl + 1;
+            var bl = tl + (cols + 1);
+            var br = bl + 1;
+            indices[iIdx++] = tl;
+            indices[iIdx++] = bl;
+            indices[iIdx++] = tr;
+            indices[iIdx++] = tr;
+            indices[iIdx++] = bl;
+            indices[iIdx++] = br;
+          }
+        }
+
+        var uvBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, uvs, gl.STATIC_DRAW);
+
+        var idxBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
+
+        var aUvLoc = gl.getAttribLocation(prog, 'aUv');
+        var uColorLoc = gl.getUniformLocation(prog, 'uColorTex');
+        var uDepthLoc = gl.getUniformLocation(prog, 'uDepthTex');
+        var uReliefLoc = gl.getUniformLocation(prog, 'uReliefScale');
+        var uNormLoc = gl.getUniformLocation(prog, 'uNormalBoost');
+        var uRotYLoc = gl.getUniformLocation(prog, 'uRotY');
+        var uRotXLoc = gl.getUniformLocation(prog, 'uRotX');
+        var uLightLoc = gl.getUniformLocation(prog, 'uLightXY');
+        var uTimeLoc = gl.getUniformLocation(prog, 'uTime');
+        var uSpeakLoc = gl.getUniformLocation(prog, 'uSpeak');
+        var uModeLoc = gl.getUniformLocation(prog, 'uMode');
+
+        var texColor = null, texDepth = null;
+        var imgColor = new Image();
+        var imgDepth = new Image();
+        if (typeof window.location !== 'undefined' && String(window.location.protocol).indexOf('http') === 0) {
+          imgColor.crossOrigin = 'anonymous';
+          imgDepth.crossOrigin = 'anonymous';
+        }
+        var loadedCnt = 0;
+
+        function makeGlTex(imgEl) {
+          var t = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, t);
+          gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgEl);
+          return t;
+        }
+
+        function onAssetLoaded() {
+          loadedCnt++;
+          if (loadedCnt < 2) return;
+          try {
+            texColor = makeGlTex(imgColor);
+            texDepth = makeGlTex(imgDepth);
+            lumi3dState.webglReady = true;
+            stageEl.classList.add('is-webgl-ready');
+          } catch (texErr) {
+            // Em protocolo local file:// o navegador usa automaticamente o Rig CSS Preserve-3D de 9 camadas extrudadas!
+            lumi3dState.webglReady = false;
+          }
+        }
+
+        imgColor.onload = onAssetLoaded;
+        imgDepth.onload = onAssetLoaded;
+        imgColor.src = 'assets/mascote_lumi.png';
+        imgDepth.src = 'assets/mascote_lumi_depth.png';
+
+        var tStart = Date.now();
+        function drawLumi3dFrame() {
+          var sec = (Date.now() - tStart) * 0.001;
+          var autoYaw = lumi3dState.autoSpin ? (Math.sin(sec * 1.15) * 0.28) : 0;
+          var autoPitch = lumi3dState.autoSpin ? (Math.cos(sec * 0.85) * 0.06 - 0.04) : -0.03;
+
+          var targetYaw = lumi3dState.userYaw + autoYaw + (vtxWorld.mouseX || 0) * 0.18;
+          var targetPitch = lumi3dState.userPitch + autoPitch + (vtxWorld.mouseY || 0) * 0.10;
+          targetYaw = Math.max(-0.74, Math.min(0.74, targetYaw));
+          targetPitch = Math.max(-0.38, Math.min(0.38, targetPitch));
+
+          lumi3dState.curYaw += (targetYaw - lumi3dState.curYaw) * 0.12;
+          lumi3dState.curPitch += (targetPitch - lumi3dState.curPitch) * 0.12;
+
+          // Se estiver no fallback CSS 3D (ou enquanto carrega), aplica a rotação 3D real também nas 9 camadas extrudadas!
+          if (!lumi3dState.webglReady && cssRig && vtxWorld.fenixOpen) {
+            var degY = (lumi3dState.curYaw * 57.2958).toFixed(2);
+            var degX = (-lumi3dState.curPitch * 57.2958).toFixed(2);
+            cssRig.style.animation = 'none';
+            cssRig.style.transform = 'translateY(' + (Math.sin(sec * 2.2) * -6).toFixed(1) + 'px) rotateX(' + degX + 'deg) rotateY(' + degY + 'deg)';
+          }
+
+          if (lumi3dState.webglReady && vtxWorld.fenixOpen) {
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            var dispW = Math.max(320, Math.round((viewportEl.clientWidth || 380) * dpr));
+            var dispH = Math.max(320, Math.round((viewportEl.clientHeight || 380) * dpr));
+            if (cv3d.width !== dispW || cv3d.height !== dispH) {
+              cv3d.width = dispW;
+              cv3d.height = dispH;
+            }
+
+            gl.viewport(0, 0, cv3d.width, cv3d.height);
+            gl.clearColor(0, 0, 0, 0);
+            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+            gl.enable(gl.DEPTH_TEST);
+            gl.depthFunc(gl.LEQUAL);
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+            gl.useProgram(prog);
+            gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+            gl.enableVertexAttribArray(aUvLoc);
+            gl.vertexAttribPointer(aUvLoc, 2, gl.FLOAT, false, 0, 0);
+            gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+
+            gl.activeTexture(gl.TEXTURE0);
+            gl.bindTexture(gl.TEXTURE_2D, texColor);
+            gl.uniform1i(uColorLoc, 0);
+
+            gl.activeTexture(gl.TEXTURE1);
+            gl.bindTexture(gl.TEXTURE_2D, texDepth);
+            gl.uniform1i(uDepthLoc, 1);
+
+            gl.uniform1f(uReliefLoc, lumi3dState.highRelief ? 0.52 : 0.30);
+            gl.uniform1f(uNormLoc, lumi3dState.highRelief ? 28.0 : 16.0);
+            gl.uniform1f(uRotYLoc, lumi3dState.curYaw);
+            gl.uniform1f(uRotXLoc, lumi3dState.curPitch);
+            gl.uniform2f(uLightLoc, -(vtxWorld.mouseX || 0), -(vtxWorld.mouseY || 0));
+            gl.uniform1f(uTimeLoc, sec);
+
+            var modeNum = 0.0;
+            var speakVal = 0.0;
+            if (vtxWorld.fenixMode === 'listening') modeNum = 1.0;
+            else if (vtxWorld.fenixMode === 'thinking') modeNum = 2.0;
+            else if (vtxWorld.fenixMode === 'speaking') { modeNum = 3.0; speakVal = 1.0; }
+            gl.uniform1f(uModeLoc, modeNum);
+            gl.uniform1f(uSpeakLoc, speakVal);
+
+            gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+          }
+
+          window.requestAnimationFrame(drawLumi3dFrame);
+        }
+
+        window.requestAnimationFrame(drawLumi3dFrame);
+      })();
+
+      // 5. Mascote Oficial "Lumi" (Sebrae Ceará) — Inteligência Contextual Ao Vivo + Voz + Chat
       function setFenixUiState(mode, statusMsg) {
         vtxWorld.fenixMode = mode;
         var stBox = document.getElementById('fenixStatus');
@@ -10682,7 +11279,9 @@
           micBtn.className = 'fenix-btn-mic' + (mode !== 'idle' ? (' is-' + mode) : '');
         }
         if (mascotStage) {
-          mascotStage.className = 'lumi-mascot-stage' + (mode !== 'idle' ? (' is-' + mode) : '');
+          mascotStage.className = 'lumi-mascot-stage' +
+            (lumi3dState.webglReady ? ' is-webgl-ready' : '') +
+            (mode !== 'idle' ? (' is-' + mode) : '');
         }
       }
 
