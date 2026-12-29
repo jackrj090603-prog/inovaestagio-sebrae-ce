@@ -2578,7 +2578,6 @@
       object-fit: cover;
       object-position: center;
       display: block;
-      image-rendering: pixelated;
     }
     .vg-lv-headline {
       font-family: 'Press Start 2P', 'Silkscreen', monospace;
@@ -3156,7 +3155,6 @@
       width: auto;
       max-height: 342px;
       margin-bottom: 24px;
-      image-rendering: pixelated;
       filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 18px rgba(56, 189, 248, 0.36));
     }
     .character-pedestal.evo-tier-3 img#rpg-stage-img {
@@ -3717,26 +3715,26 @@
     }
     .arcade-class-strip {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 9px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
       margin-bottom: 16px;
     }
     @media (max-width: 1120px) {
       .arcade-class-strip { grid-template-columns: repeat(4, 1fr); }
     }
     @media (max-width: 600px) {
-      .arcade-class-strip { grid-template-columns: repeat(2, 1fr); }
+      .arcade-class-strip { grid-template-columns: repeat(3, 1fr); }
     }
     .arcade-class-card {
       background: linear-gradient(180deg, #0A2B5E 0%, #04152E 100%);
       border: 2px solid rgba(125, 211, 252, 0.45);
       border-radius: 12px;
-      padding: 8px 6px;
+      padding: 7px 5px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       color: #E0F2FE;
       transition: all 0.16s ease;
     }
@@ -3753,11 +3751,10 @@
       box-shadow: 0 0 22px rgba(255, 184, 0, 0.38);
     }
     .arcade-class-card img {
-      width: 52px;
-      height: 52px;
-      border-radius: 8px;
+      width: 54px;
+      height: 54px;
+      border-radius: 9px;
       border: 1.5px solid rgba(255, 255, 255, 0.28);
-      image-rendering: pixelated;
       display: block;
     }
     .arcade-class-card span {
@@ -4700,56 +4697,56 @@
       <!-- GABINETE INTERATIVO 3 COLUNAS: 4 SETAS < > À ESQUERDA | BONECO AO VIVO NO CASTELO CENTRAL | 4 SETAS < > À DIREITA -->
       <div class="arcade-cabinet-3col">
 
-        <!-- COLUNA ESQUERDA: CABELO, CHAPÉU/ELMO, ROSTO/OLHOS & PELE -->
+        <!-- COLUNA ESQUERDA: CABELO/BARBA, CHAPÉU/ELMO, ROSTO/OLHOS & PELE -->
         <div class="arcade-arrows-stack">
           <div class="arcade-slot-box">
-            <div class="arcade-slot-lbl"><span>CABELO</span><span id="arc-idx-hairStyle" style="color:#FACC15;">1/10</span></div>
+            <div class="arcade-slot-lbl"><span>CABELO / BARBA</span><span id="arc-idx-hairStyle" style="color:#FACC15;">1/10</span></div>
             <div class="arcade-arrow-ctrl">
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="hairStyles" data-prop="hairStyle" data-dir="-1" aria-label="Cabelo anterior">&lt;</button>
-              <div class="arcade-slot-val" id="arc-val-hairStyle">Topete RPG</div>
+              <div class="arcade-slot-val" id="arc-val-hairStyle">Corte Aventureiro</div>
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="hairStyles" data-prop="hairStyle" data-dir="1" aria-label="Próximo cabelo">&gt;</button>
             </div>
             <div id="cb-colors-hair" class="arcade-mini-dots"></div>
           </div>
 
           <div class="arcade-slot-box arcade-slot-box--purple">
-            <div class="arcade-slot-lbl"><span style="color:#FFFFFF;">CHAPÉU / ELMO</span><span id="arc-idx-headgear" style="color:#FACC15;">1/10</span></div>
+            <div class="arcade-slot-lbl"><span style="color:#FFFFFF;">CHAPÉU / CAPUZ / ELMO</span><span id="arc-idx-headgear" style="color:#FACC15;">1/12</span></div>
             <div class="arcade-arrow-ctrl">
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="headgears" data-prop="headgear" data-dir="-1" aria-label="Elmo anterior">&lt;</button>
-              <div class="arcade-slot-val" id="arc-val-headgear">Sem Chapéu</div>
+              <div class="arcade-slot-val" id="arc-val-headgear">Faixa de Batalha</div>
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="headgears" data-prop="headgear" data-dir="1" aria-label="Próximo elmo">&gt;</button>
             </div>
           </div>
 
           <div class="arcade-slot-box arcade-slot-box--green">
-            <div class="arcade-slot-lbl"><span style="color:#86EFAC;">OLHOS / ROSTO</span><span id="arc-idx-faceDetail" style="color:#FACC15;">1/8</span></div>
+            <div class="arcade-slot-lbl"><span style="color:#86EFAC;">EXPRESSÃO / ROSTO</span><span id="arc-idx-faceDetail" style="color:#FACC15;">1/10</span></div>
             <div class="arcade-arrow-ctrl">
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="faceDetails" data-prop="faceDetail" data-dir="-1" aria-label="Rosto anterior">&lt;</button>
-              <div class="arcade-slot-val" id="arc-val-faceDetail">Determinado</div>
+              <div class="arcade-slot-val" id="arc-val-faceDetail">Sorriso Confiante</div>
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="faceDetails" data-prop="faceDetail" data-dir="1" aria-label="Próximo rosto">&gt;</button>
             </div>
           </div>
 
           <div class="arcade-slot-box arcade-slot-box--amber">
-            <div class="arcade-slot-lbl"><span style="color:#FDE047;">TOM DE PELE</span><span id="arc-idx-skin" style="color:#FACC15;">2/8</span></div>
+            <div class="arcade-slot-lbl"><span style="color:#FDE047;">TOM DE PELE / RAÇA</span><span id="arc-idx-skin" style="color:#FACC15;">1/10</span></div>
             <div class="arcade-arrow-ctrl">
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="skins" data-prop="skin" data-dir="-1" aria-label="Pele anterior">&lt;</button>
-              <div class="arcade-slot-val" id="arc-val-skin">Clara Dourada</div>
+              <div class="arcade-slot-val" id="arc-val-skin">Clara Rosada</div>
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="skins" data-prop="skin" data-dir="1" aria-label="Próxima pele">&gt;</button>
             </div>
             <div id="cb-colors-skin" class="arcade-mini-dots"></div>
           </div>
         </div>
 
-        <!-- PALCO CENTRAL: CASTELO AO LUAR + HERÓI PIXEL-ART AO VIVO + 4 EVOLUÇÕES CLICÁVEIS -->
+        <!-- PALCO CENTRAL: CASTELO AO LUAR + HERÓI CHIBI 2D AO VIVO + 4 EVOLUÇÕES CLICÁVEIS -->
         <div class="vg-hero-world-card" style="display:flex; flex-direction:column; justify-content:space-between; padding:14px 16px;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
             <div>
-              <span class="evo-tier-pill" id="fa-cand-class" style="font-size:0.62rem; padding:3px 10px;">AVENTUREIRO PIXEL-RPG</span>
+              <span class="evo-tier-pill" id="fa-cand-class" style="font-size:0.62rem; padding:3px 10px;">AVENTUREIRO CHIBI 2D RPG</span>
               <h3 style="font-family:'Silkscreen','Orbitron',sans-serif; font-size:1.22rem; color:#FFF; margin-top:5px;" id="fa-cand-name">HERÓI</h3>
             </div>
             <div style="text-align:right;">
-              <span style="font-family:'Silkscreen',monospace; font-size:0.62rem; color:#4ADE80; display:block;" id="fa-ai-origin-tag">16-BIT PIXEL-RPG</span>
+              <span style="font-family:'Silkscreen',monospace; font-size:0.62rem; color:#4ADE80; display:block;" id="fa-ai-origin-tag">CHIBI 2D RPG</span>
               <span style="font-family:'Silkscreen',monospace; font-size:0.68rem; color:#FACC15;" id="fa-cand-stage-title">LEVEL 1 (0+ XP)</span>
             </div>
           </div>
@@ -4757,13 +4754,13 @@
           <div id="fa-pixar-sheet-preview"></div>
         </div>
 
-        <!-- COLUNA DIREITA: TRAJE/ARMADURA, MOCHILA/CAPA, ARMA LUMINOSA & PET PIXEL -->
+        <!-- COLUNA DIREITA: TRAJE/ARMADURA, MOCHILA/CAPA, ARMA/ARTEFATO & PET CHIBI -->
         <div class="arcade-arrows-stack">
           <div class="arcade-slot-box arcade-slot-box--pink">
-            <div class="arcade-slot-lbl"><span style="color:#7DD3FC;">TRAJE / ARMADURA</span><span id="arc-idx-outfit" style="color:#FACC15;">1/8</span></div>
+            <div class="arcade-slot-lbl"><span style="color:#7DD3FC;">TRAJE / ARMADURA</span><span id="arc-idx-outfit" style="color:#FACC15;">1/10</span></div>
             <div class="arcade-arrow-ctrl">
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="outfits" data-prop="outfit" data-dir="-1" aria-label="Traje anterior">&lt;</button>
-              <div class="arcade-slot-val" id="arc-val-outfit">Jaqueta RPG</div>
+              <div class="arcade-slot-val" id="arc-val-outfit">Armadura de Couro</div>
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="outfits" data-prop="outfit" data-dir="1" aria-label="Próximo traje">&gt;</button>
             </div>
             <div id="cb-colors-c1" class="arcade-mini-dots"></div>
@@ -4780,10 +4777,10 @@
           </div>
 
           <div class="arcade-slot-box arcade-slot-box--amber">
-            <div class="arcade-slot-lbl"><span style="color:#FDE047;">ARMA LUMINOSA</span><span id="arc-idx-weapon" style="color:#FACC15;">1/10</span></div>
+            <div class="arcade-slot-lbl"><span style="color:#FDE047;">ARMA / INSTRUMENTO</span><span id="arc-idx-weapon" style="color:#FACC15;">1/12</span></div>
             <div class="arcade-arrow-ctrl">
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="weapons" data-prop="weapon" data-dir="-1" aria-label="Arma anterior">&lt;</button>
-              <div class="arcade-slot-val" id="arc-val-weapon">Espada de Mana</div>
+              <div class="arcade-slot-val" id="arc-val-weapon">Espada Larga</div>
               <button type="button" class="arcade-arrow-btn" data-action="cb-cycle-part" data-list="weapons" data-prop="weapon" data-dir="1" aria-label="Próxima arma">&gt;</button>
             </div>
           </div>
@@ -6405,7 +6402,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = 'sebrae_inovaestagio_rpg_v15';
+      var STORAGE_KEY = 'sebrae_inovaestagio_rpg_v16';
 
       var state = null;
       var activeUser = null;
@@ -6415,7 +6412,7 @@
       var currentPose = 'pose-idle';
       var faCandidateStage = 1;
       var faPreviewPose = 'full';
-      var cbDraft = null; // Rascunho ao vivo do Criador de Herói Pixel-RPG (1º Acesso)
+      var cbDraft = null; // Rascunho ao vivo do Criador de Herói Chibi 2D RPG (1º Acesso)
       var profileModalUid = null;
       var profileModalStage = 0;
       var toastTimer = null;
@@ -6423,127 +6420,141 @@
       var LOADED_IMG_MAP = {};
       var HERO_ART_CACHE = {};
 
-      // ================= CATÁLOGO COMPLETO DO CRIADOR DE HERÓI PIXEL-RPG (ESTILO "STUDY LIKE A VIDEO GAME" — VÁRIAS OPÇÕES!) =================
+      // ================= CATÁLOGO MODULAR COMPLETO — 12 ARQUÉTIPOS & PEÇAS CHIBI 2D RPG ILUSTRADAS =================
       var BUILDER_CATALOG = {
         presets: [
-          { id: 'adventurer', label: 'Aventureiro Cidadela (Padrão)', cfg: { hairStyle: 'hero_tousled', hairColor: '#1E1B2E', headgear: 'none', faceDetail: 'hero_eyes', outfit: 'adventurer_jacket', c1: '#1D4ED8', c2: '#0284C7', backItem: 'backpack', weapon: 'mana_sword', pet: 'none' } },
-          { id: 'mage', label: 'Mago Arcano', cfg: { hairStyle: 'wavy_mage', hairColor: '#E2E8F0', headgear: 'wizard_hat', faceDetail: 'mana_eyes', outfit: 'mage_robe', c1: '#7E22CE', c2: '#CA8A04', backItem: 'floating_tome', weapon: 'crystal_staff', pet: 'wise_owl' } },
-          { id: 'paladin', label: 'Paladino Real', cfg: { hairStyle: 'spiky_jrpg', hairColor: '#EAB308', headgear: 'crown_gold', faceDetail: 'hero_eyes', outfit: 'paladin_plate', c1: '#0284C7', c2: '#CA8A04', backItem: 'cape_hero', weapon: 'sword_shield', pet: 'solar_phoenix' } },
-          { id: 'cyber', label: 'Hacker InovaLab', cfg: { hairStyle: 'cyber_mohawk', hairColor: '#0284C7', headgear: 'headset_neon', faceDetail: 'cyber_visor', outfit: 'cyber_coat', c1: '#1E293B', c2: '#0284C7', backItem: 'jetpack_tech', weapon: 'holo_tablet', pet: 'sebrae_drone' } },
-          { id: 'ranger', label: 'Ranger Regional', cfg: { hairStyle: 'ponytail_hero', hairColor: '#7C4D2B', headgear: 'hood_ranger', faceDetail: 'blush_freckles', outfit: 'leather_armor', c1: '#15803D', c2: '#B45309', backItem: 'quiver_arrows', weapon: 'star_bow', pet: 'fire_fox' } },
-          { id: 'ninja', label: 'Shinobi Sprint 14d', cfg: { hairStyle: 'samurai_bun', hairColor: '#1E1B2E', headgear: 'bandana_guild', faceDetail: 'ninja_mask', outfit: 'ninja_suit', c1: '#1E293B', c2: '#B91C1C', backItem: 'cape_hero', weapon: 'dual_daggers', pet: 'mage_cat' } },
-          { id: 'forger', label: 'Forjador de Pilotos', cfg: { hairStyle: 'curly_afro', hairColor: '#4A2E1B', headgear: 'goggles_top', faceDetail: 'happy_smile', outfit: 'leather_armor', c1: '#B45309', c2: '#CA8A04', backItem: 'backpack', weapon: 'forge_hammer', pet: 'baby_dragon' } },
-          { id: 'valkyrie', label: 'Valquíria Estelar', cfg: { hairStyle: 'long_elven', hairColor: '#EC4899', headgear: 'knight_helm', faceDetail: 'mana_eyes', outfit: 'paladin_plate', c1: '#BE185D', c2: '#0284C7', backItem: 'mana_wings', weapon: 'star_spear', pet: 'blue_slime' } }
+          { id: 'adventurer', label: 'Guerreira Aventureira (Padrão)', cfg: { skin: '#FCE0C8', hairStyle: 'medium_bob', hairColor: '#7A4B31', headgear: 'bandana_guild', faceDetail: 'confident_grin', outfit: 'leather_armor', c1: '#7C4D34', c2: '#B91C1C', backItem: 'backpack', weapon: 'iron_sword', pet: 'none' } },
+          { id: 'lancer', label: 'Cavaleiro de Justa', cfg: { skin: '#FCE0C8', hairStyle: 'hero_tousled', hairColor: '#F5D061', headgear: 'none', faceDetail: 'battle_cry', outfit: 'iron_plate', c1: '#646A73', c2: '#9A5B37', backItem: 'none', weapon: 'lance_shield', pet: 'none' } },
+          { id: 'mage', label: 'Maga Piromante', cfg: { skin: '#FCE0C8', hairStyle: 'long_wavy', hairColor: '#D96B43', headgear: 'witch_hat', faceDetail: 'confident_grin', outfit: 'mage_robe', c1: '#A84B3A', c2: '#D97706', backItem: 'none', weapon: 'flame_wand', pet: 'fire_fox' } },
+          { id: 'warlock', label: 'Mago Encapuzado', cfg: { skin: '#EAD2C0', hairStyle: 'bald_clean', hairColor: '#3A3532', headgear: 'dark_cowl', faceDetail: 'arcane_glow', outfit: 'dark_robe', c1: '#4A4644', c2: '#15803D', backItem: 'floating_tome', weapon: 'emerald_staff', pet: 'none' } },
+          { id: 'ranger', label: 'Arqueira Élfica', cfg: { skin: '#A4B472', hairStyle: 'elf_swept', hairColor: '#4D5D3B', headgear: 'hood_ranger', faceDetail: 'sharp_focus', outfit: 'ranger_tunic', c1: '#84965B', c2: '#784E32', backItem: 'quiver_arrows', weapon: 'ranger_bow', pet: 'wise_owl' } },
+          { id: 'archmage', label: 'Arquimago Ancião', cfg: { skin: '#F5C59F', hairStyle: 'wizard_beard', hairColor: '#647A96', headgear: 'wizard_hat', faceDetail: 'sharp_focus', outfit: 'mage_robe', c1: '#47658C', c2: '#0284C7', backItem: 'cape_hero', weapon: 'mana_orb', pet: 'none' } },
+          { id: 'footman', label: 'Soldado de Ferro', cfg: { skin: '#F5C59F', hairStyle: 'bald_clean', hairColor: '#4A2E1B', headgear: 'soldier_helm', faceDetail: 'side_glance', outfit: 'iron_plate', c1: '#787572', c2: '#005EB8', backItem: 'shield_back', weapon: 'iron_sword', pet: 'none' } },
+          { id: 'paladin', label: 'Guardião Real', cfg: { skin: '#F5C59F', hairStyle: 'bald_clean', hairColor: '#4A2E1B', headgear: 'knight_helm', faceDetail: 'grit_teeth', outfit: 'guardian_plate', c1: '#7C828D', c2: '#005EB8', backItem: 'cape_hero', weapon: 'halberd_spear', pet: 'solar_phoenix' } },
+          { id: 'bard', label: 'Bardo Trovador', cfg: { skin: '#FCE0C8', hairStyle: 'hero_tousled', hairColor: '#B4532A', headgear: 'bard_feather_hat', faceDetail: 'confident_grin', outfit: 'bard_vest', c1: '#784E32', c2: '#D97706', backItem: 'backpack', weapon: 'bard_lute', pet: 'mage_cat' } },
+          { id: 'tiefling', label: 'Diabrete Guerreiro', cfg: { skin: '#C85A48', hairStyle: 'bald_clean', hairColor: '#2B211E', headgear: 'demon_horns', faceDetail: 'fanged_imp', outfit: 'imp_harness', c1: '#4A3731', c2: '#B91C1C', backItem: 'none', weapon: 'dark_greatsword', pet: 'baby_dragon' } },
+          { id: 'cleric', label: 'Clériga da Luz', cfg: { skin: '#FCE0C8', hairStyle: 'cleric_locks', hairColor: '#EAB308', headgear: 'cleric_hood', faceDetail: 'serene_smile', outfit: 'cleric_vestment', c1: '#EFE6D5', c2: '#EAB308', backItem: 'mana_wings', weapon: 'sun_scepter', pet: 'none' } },
+          { id: 'forger', label: 'Mestre Ferreiro', cfg: { skin: '#E3A77B', hairStyle: 'dwarf_beard', hairColor: '#9A5833', headgear: 'dwarf_cap', faceDetail: 'hearty_laugh', outfit: 'forge_brigandine', c1: '#5C5752', c2: '#B45309', backItem: 'backpack', weapon: 'forge_hammer', pet: 'blue_slime' } }
         ],
         hairStyles: [
-          { id: 'hero_tousled', label: 'Topete Aventureiro RPG' },
-          { id: 'spiky_jrpg', label: 'Espetado JRPG / Anime' },
-          { id: 'wavy_mage', label: 'Ondulado Jovem' },
-          { id: 'curly_afro', label: 'Cacheado Volumoso' },
+          { id: 'medium_bob', label: 'Corte Médio Aventureiro' },
+          { id: 'hero_tousled', label: 'Topete Despojado RPG' },
+          { id: 'long_wavy', label: 'Longo Ondulado de Maga' },
+          { id: 'cleric_locks', label: 'Mechas Douradas da Luz' },
+          { id: 'elf_swept', label: 'Longo Élfico de Caçador' },
+          { id: 'wizard_beard', label: 'Barba Longa de Arquimago' },
+          { id: 'dwarf_beard', label: 'Barba Cheia de Ferreiro' },
           { id: 'ponytail_hero', label: 'Rabo de Cavalo Guerreiro' },
-          { id: 'long_elven', label: 'Longo Élfico Solto' },
-          { id: 'twin_tails', label: 'Duplo Gamer (Twin-Tails)' },
-          { id: 'braids_afro', label: 'Tranças / Dreads RPG' },
-          { id: 'samurai_bun', label: 'Coque Samurai' },
-          { id: 'cyber_mohawk', label: 'Moicano Cyber' }
+          { id: 'spiky_jrpg', label: 'Espetado Heróico' },
+          { id: 'bald_clean', label: 'Elmo Limpo / Sem Cabelo' }
         ],
         hairColors: [
-          { id: '#1E1B2E', label: 'Preto Noite RPG' },
-          { id: '#4A2E1B', label: 'Castanho Escuro' },
-          { id: '#7C4D2B', label: 'Castanho Mel' },
-          { id: '#C2410C', label: 'Ruivo Fogo' },
-          { id: '#EAB308', label: 'Loiro Solar' },
+          { id: '#7A4B31', label: 'Castanho Aventureiro' },
+          { id: '#F5D061', label: 'Loiro Cavaleiro' },
+          { id: '#D96B43', label: 'Ruivo Piromante' },
+          { id: '#647A96', label: 'Azul-Grisalho Arquimago' },
+          { id: '#9A5833', label: 'Castanho Ferreiro' },
+          { id: '#EAB308', label: 'Dourado Clériga' },
+          { id: '#4D5D3B', label: 'Musgo Élfico' },
+          { id: '#261F1D', label: 'Preto Nanquim' },
           { id: '#E2E8F0', label: 'Prata Lendário' },
-          { id: '#0284C7', label: 'Azul Mana' },
-          { id: '#9333EA', label: 'Roxo Arcano' },
-          { id: '#EC4899', label: 'Rosa Arcade' },
-          { id: '#10B981', label: 'Verde Esmeralda' }
+          { id: '#005EB8', label: 'Azul Sebrae' }
         ],
         skins: [
-          { id: '#FCD5B5', label: 'Clara Suave' },
-          { id: '#F3BC94', label: 'Clara Quente' },
-          { id: '#E0A375', label: 'Bronze Solar' },
-          { id: '#C48355', label: 'Morena Dourada' },
+          { id: '#FCE0C8', label: 'Clara Rosada' },
+          { id: '#F5C59F', label: 'Clara Quente' },
+          { id: '#E3A77B', label: 'Bronze Solar' },
+          { id: '#C68659', label: 'Morena Dourada' },
           { id: '#9E6037', label: 'Morena Cacau' },
-          { id: '#6E3F21', label: 'Negra Escura' },
-          { id: '#4A2813', label: 'Ébano Profundo' },
+          { id: '#6E3F21', label: 'Negra Profunda' },
+          { id: '#EAD2C0', label: 'Pálida Arcana' },
+          { id: '#A4B472', label: 'Élfica / Goblin Oliva' },
+          { id: '#C85A48', label: 'Rubra Diabrete' },
           { id: '#C7D2FE', label: 'Élfica Lunar' }
         ],
         headgears: [
+          { id: 'bandana_guild', label: 'Faixa de Batalha na Testa' },
           { id: 'none', label: 'Sem Chapéu (Cabelo Livre)' },
-          { id: 'cap_gamer', label: 'Boné Gamer Virado' },
-          { id: 'hood_ranger', label: 'Capuz de Aventureiro' },
-          { id: 'wizard_hat', label: 'Chapéu de Mago Arcano' },
-          { id: 'knight_helm', label: 'Elmo Alado de Cavaleiro' },
-          { id: 'crown_gold', label: 'Coroa / Tiara Dourada' },
-          { id: 'headset_neon', label: 'Headset Gamer Neon' },
-          { id: 'bandana_guild', label: 'Bandana de Batalha' },
-          { id: 'goggles_top', label: 'Óculos de Forja na Testa' },
-          { id: 'dragon_horns', label: 'Chifres Dracônicos' }
+          { id: 'witch_hat', label: 'Chapéu de Maga Aba Larga' },
+          { id: 'wizard_hat', label: 'Chapéu Pontudo de Arquimago' },
+          { id: 'dark_cowl', label: 'Capuz Sombrio Encapuzado' },
+          { id: 'hood_ranger', label: 'Capuz Élfico de Arqueira' },
+          { id: 'cleric_hood', label: 'Capuz Sagrado Branco & Ouro' },
+          { id: 'soldier_helm', label: 'Elmo Redondo de Soldado' },
+          { id: 'knight_helm', label: 'Elmo Real com Protetor Nasal' },
+          { id: 'bard_feather_hat', label: 'Chapéu de Bardo com Pluma' },
+          { id: 'dwarf_cap', label: 'Casquete Rebitado de Ferreiro' },
+          { id: 'demon_horns', label: 'Chifres Curvos de Diabrete' }
         ],
         faceDetails: [
-          { id: 'hero_eyes', label: 'Olhar Determinado RPG' },
-          { id: 'happy_smile', label: 'Sorriso Confiante' },
-          { id: 'mana_eyes', label: 'Olhos Brilhantes de Mana' },
-          { id: 'glasses_pixel', label: 'Óculos Pixel Tech' },
-          { id: 'cyber_visor', label: 'Visor Holográfico Neon' },
-          { id: 'battle_scar', label: 'Cicatriz de Herói' },
-          { id: 'ninja_mask', label: 'Máscara Shinobi' },
-          { id: 'blush_freckles', label: 'Sardas de Aventureiro' }
+          { id: 'confident_grin', label: 'Sorriso Aventureiro Confiante' },
+          { id: 'battle_cry', label: 'Grito de Guerra Destemido' },
+          { id: 'arcane_glow', label: 'Olhos Brilhantes sob Sombra' },
+          { id: 'sharp_focus', label: 'Olhar Focado de Caçador' },
+          { id: 'side_glance', label: 'Olhar Cauteloso de Soldado' },
+          { id: 'grit_teeth', label: 'Dentes Cerrados de Guardião' },
+          { id: 'fanged_imp', label: 'Sorriso Travesso com Presas' },
+          { id: 'serene_smile', label: 'Sorriso Sereno da Luz' },
+          { id: 'hearty_laugh', label: 'Risada Alegre de Ferreiro' },
+          { id: 'battle_scar', label: 'Cicatriz Heróica de Raid' }
         ],
         outfits: [
-          { id: 'adventurer_jacket', label: 'Jaqueta Aventureiro + Cinto' },
-          { id: 'leather_armor', label: 'Armadura Leve de Guilda' },
-          { id: 'paladin_plate', label: 'Armadura Real de Paladino' },
-          { id: 'mage_robe', label: 'Manto / Túnica de Mago' },
-          { id: 'hoodie_gamer', label: 'Moletom Gamer Sebrae' },
-          { id: 'ninja_suit', label: 'Traje Shinobi Furtivo' },
-          { id: 'cyber_coat', label: 'Casaco Cyber-InovaLab' },
-          { id: 'royal_tunic', label: 'Túnica Explorador Real' }
+          { id: 'leather_armor', label: 'Armadura de Couro Aventureira' },
+          { id: 'iron_plate', label: 'Couraça & Ombreiras de Ferro' },
+          { id: 'guardian_plate', label: 'Armadura Real com Cachecol' },
+          { id: 'mage_robe', label: 'Túnica Longa de Mago(a)' },
+          { id: 'dark_robe', label: 'Manto Sombrio de Bruxo' },
+          { id: 'ranger_tunic', label: 'Túnica & Manto de Arqueira' },
+          { id: 'cleric_vestment', label: 'Veste Sagrada Cruz Dourada' },
+          { id: 'bard_vest', label: 'Colete & Traje de Bardo' },
+          { id: 'forge_brigandine', label: 'Brigantina Pesada de Forja' },
+          { id: 'imp_harness', label: 'Arnês Tribal de Diabrete' }
         ],
         backItems: [
-          { id: 'backpack', label: 'Mochila de Aventureiro' },
+          { id: 'backpack', label: 'Mochila de Couro RPG' },
           { id: 'cape_hero', label: 'Capa Heróica Esvoaçante' },
-          { id: 'shield_back', label: 'Escudo Real nas Costas' },
+          { id: 'shield_back', label: 'Escudo Redondo nas Costas' },
           { id: 'quiver_arrows', label: 'Aljava com Flechas' },
-          { id: 'mana_wings', label: 'Asas Pixel de Mana' },
-          { id: 'jetpack_tech', label: 'Jetpack InovaLab' },
-          { id: 'floating_tome', label: 'Grimório Flutuante' },
+          { id: 'floating_tome', label: 'Grimório Arcano Flutuante' },
+          { id: 'mana_wings', label: 'Asas Celestiais de Luz' },
+          { id: 'banner_guild', label: 'Flâmula Real Sebrae' },
           { id: 'none', label: 'Sem Acessório nas Costas' }
         ],
         weapons: [
-          { id: 'mana_sword', label: 'Espada Brilhante de Mana' },
-          { id: 'flame_blade', label: 'Espada Flamejante Solar' },
-          { id: 'crystal_staff', label: 'Cajado de Cristal Arcano' },
-          { id: 'sword_shield', label: 'Espada & Escudo de Ouro' },
-          { id: 'star_bow', label: 'Arco Élfico Luminoso' },
-          { id: 'forge_hammer', label: 'Martelo de Forja Épico' },
-          { id: 'dual_daggers', label: 'Adagas Relâmpago' },
-          { id: 'holo_tablet', label: 'Tablet / Codex Holográfico' },
-          { id: 'star_spear', label: 'Lança Estelar' },
-          { id: 'magic_wand', label: 'Varinha de Inovação' }
+          { id: 'iron_sword', label: 'Espada Larga de Aço' },
+          { id: 'lance_shield', label: 'Lança de Justa & Escudo' },
+          { id: 'flame_wand', label: 'Tocha / Cetro de Fogo' },
+          { id: 'emerald_staff', label: 'Cajado Cristal Esmeralda' },
+          { id: 'ranger_bow', label: 'Arco Curvo & Flecha' },
+          { id: 'mana_orb', label: 'Orbe de Mana Levitando' },
+          { id: 'halberd_spear', label: 'Alabarda / Lança Real' },
+          { id: 'bard_lute', label: 'Alaúde Musical de Bardo' },
+          { id: 'dark_greatsword', label: 'Espada Negra Forjada' },
+          { id: 'sun_scepter', label: 'Cetro Solar Dourado' },
+          { id: 'forge_hammer', label: 'Martelo Pesado de Ferreiro' },
+          { id: 'sword_shield', label: 'Espada & Escudo Real Sebrae' }
         ],
         pets: [
           { id: 'none', label: 'Sem Mascote (Solo)' },
-          { id: 'baby_dragon', label: 'Dragãozinho Pixel' },
-          { id: 'wise_owl', label: 'Coruja Sábia' },
-          { id: 'sebrae_drone', label: 'Drone Holo Sebrae' },
-          { id: 'fire_fox', label: 'Raposa de Fogo' },
-          { id: 'blue_slime', label: 'Slime Amigável' },
+          { id: 'baby_dragon', label: 'Dragãozinho Chibi' },
+          { id: 'wise_owl', label: 'Corujinha Sábia' },
+          { id: 'fire_fox', label: 'Raposinha de Fogo' },
+          { id: 'blue_slime', label: 'Slime Cristal Azul' },
           { id: 'mage_cat', label: 'Gatinho Mago' },
-          { id: 'solar_phoenix', label: 'Fênix Solar' }
+          { id: 'solar_phoenix', label: 'Fênix Dourada' },
+          { id: 'sebrae_drone', label: 'Orbe Mascote Sebrae' }
         ],
         colors: [
-          { id: '#1D4ED8', label: 'Azul Aventureiro' },
-          { id: '#0284C7', label: 'Ciano Sebrae' },
-          { id: '#7E22CE', label: 'Roxo Arcano' },
-          { id: '#B91C1C', label: 'Vermelho Rubi' },
-          { id: '#15803D', label: 'Verde Floresta' },
-          { id: '#B45309', label: 'Couro / Âmbar' },
-          { id: '#1E293B', label: 'Grafite Sombrio' },
-          { id: '#BE185D', label: 'Magenta Arcade' },
-          { id: '#0F766E', label: 'Teal Jangada' },
-          { id: '#CA8A04', label: 'Ouro Real' }
+          { id: '#7C4D34', label: 'Couro Aventureiro' },
+          { id: '#787572', label: 'Aço Forjado' },
+          { id: '#A84B3A', label: 'Terracota Piromante' },
+          { id: '#47658C', label: 'Azul Arquimago' },
+          { id: '#84965B', label: 'Verde Oliva Élfico' },
+          { id: '#4A4644', label: 'Carvão Sombrio' },
+          { id: '#EFE6D5', label: 'Marfim Clériga' },
+          { id: '#005EB8', label: 'Azul Royal Sebrae' },
+          { id: '#15803D', label: 'Esmeralda Cacto' },
+          { id: '#EAB308', label: 'Ouro Solar' }
         ]
       };
 
@@ -6553,7 +6564,7 @@
           personality: 'Curioso, leal ao Squad, rápido para enxergar atalhos e destemido contra retrabalhos.',
           likes: 'Prototipar melhorias, música no fone, missões em equipe e café.',
           dislikes: 'Planilhas duplicadas, burocracia parada e filas lentas.',
-          lore: 'Com mochila de ideias nas costas e espada de inovação acesa, explora cada setor do Sebrae Ceará transformando gargalos invisíveis em conquistas reais para os Sebratinos.',
+          lore: 'Com mochila de ideias nas costas e espada de inovação em punho, explora cada setor do Sebrae Ceará transformando gargalos invisíveis em conquistas reais para os Sebratinos.',
           motto: '"Se um processo pode subir de nível hoje, a missão começa agora!"'
         },
         {
@@ -6565,11 +6576,11 @@
           motto: '"Quem vive a engrenagem do relógio enxerga a próxima magia primeiro!"'
         },
         {
-          title: 'Paladino(a) Regional & Guardião(ã) dos Clientes',
+          title: 'Guardião(ã) Regional & Defensor(a) dos Clientes',
           personality: 'Empático, determinado, comunicativo e mão na massa.',
           likes: 'Atendimento ágil aos empreendedores, co-op em Party e impacto estadual.',
           dislikes: 'Pedidos perdidos e comunicação truncada entre unidades.',
-          lore: 'Forjado nas batalhas diárias das unidades do Sebrae Ceará. Cada piloto validado faz sua armadura e sua lâmina evoluírem rumo à forma suprema da temporada!',
+          lore: 'Forjado nas batalhas diárias das unidades do Sebrae Ceará. Cada piloto validado faz sua armadura e sua arma evoluírem rumo à forma suprema da temporada!',
           motto: '"Ideia épica é ideia rodando no dia a dia dos Sebratinos!"'
         }
       ];
@@ -6597,10 +6608,10 @@
       }
 
       function hexToRgb(hex) {
-        var h = String(hex || '#F3BC94').replace('#', '');
+        var h = String(hex || '#FCE0C8').replace('#', '');
         if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
         var num = parseInt(h, 16);
-        if (isNaN(num)) return [243, 188, 148];
+        if (isNaN(num)) return [252, 224, 200];
         return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
       }
 
@@ -6625,477 +6636,738 @@
           personality: 'Curioso, observador, leal ao Squad e pronto para destravar processos.',
           likes: 'Tecnologia, protótipos rápidos, música e resolver problemas reais.',
           dislikes: 'Retrabalho manual, filas demoradas e burocracia desnecessária.',
-          lore: 'Aventureiro protagonista na rotina do Sebrae Ceará! Com mochila nas costas e lâmina de inovação acesa, transforma oportunidades práticas em vitórias reais no dia a dia dos Sebratinos.',
+          lore: 'Aventureiro protagonista na rotina do Sebrae Ceará! Com equipamentos de guilda e lâmina de inovação pronta, transforma oportunidades práticas em vitórias reais no dia a dia dos Sebratinos.',
           motto: '"Cada melhoria colocada em prática faz todo o time subir de nível!"',
           emblemLetter: getInitialLetter(first),
           preset: 'adventurer',
-          skin: '#F3BC94',
-          hairColor: '#1E1B2E',
-          hairStyle: 'hero_tousled',
-          headgear: 'none',
-          faceDetail: 'hero_eyes',
-          outfit: 'adventurer_jacket',
+          skin: '#FCE0C8',
+          hairColor: '#7A4B31',
+          hairStyle: 'medium_bob',
+          headgear: 'bandana_guild',
+          faceDetail: 'confident_grin',
+          outfit: 'leather_armor',
           backItem: 'backpack',
-          weapon: 'mana_sword',
+          weapon: 'iron_sword',
           pet: 'none',
-          c1: '#1D4ED8',
-          c2: '#0284C7'
+          c1: '#7C4D34',
+          c2: '#B91C1C'
         };
       }
 
-      // ================= MOTOR SVG PIXEL-ART 16/32-BIT AUTÊNTICO (ESTILO "STUDY LIKE A VIDEO GAME"!) =================
+      // ================= MOTOR VETORIAL CHIBI 2D HAND-DRAWN CEL-SHADED RPG (12 CLASSES & PEÇAS MODULARES!) =================
       function buildPixelRpgSvg(rawCfg, stage, viewMode) {
         var cfg = Object.assign(createDefaultDraft('HERÓI'), rawCfg || {});
         var st = Math.max(1, Math.min(4, stage || 1));
         var mode = viewMode || 'full'; // 'full' | 'portrait' | 'citadel'
         var out = [];
-        var px = function (x, y, w, h, fill, op) {
-          out.push('<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '"' + (op ? ' opacity="' + op + '"' : '') + '/>');
-        };
+        var push = function (s) { out.push(s); };
 
-        var OL = '#0A0716';
-        var sk = cfg.skin || '#F3BC94';
-        var skHi = shadeHex(sk, 1.18);
-        var skSh = shadeHex(sk, 0.80);
+        // Normaliza IDs legados caso algum perfil salvo antigo exista
+        var hairMap = { wavy_mage: 'long_wavy', curly_afro: 'hero_tousled', long_elven: 'elf_swept', twin_tails: 'cleric_locks', braids_afro: 'medium_bob', samurai_bun: 'ponytail_hero', cyber_mohawk: 'spiky_jrpg' };
+        var headMap = { cap_gamer: 'bard_feather_hat', crown_gold: 'cleric_hood', headset_neon: 'bandana_guild', goggles_top: 'dwarf_cap', dragon_horns: 'demon_horns' };
+        var faceMap = { hero_eyes: 'confident_grin', happy_smile: 'confident_grin', mana_eyes: 'arcane_glow', glasses_pixel: 'side_glance', cyber_visor: 'arcane_glow', ninja_mask: 'grit_teeth', blush_freckles: 'serene_smile' };
+        var outfitMap = { adventurer_jacket: 'leather_armor', paladin_plate: 'guardian_plate', hoodie_gamer: 'bard_vest', ninja_suit: 'dark_robe', cyber_coat: 'forge_brigandine', royal_tunic: 'cleric_vestment' };
+        var weaponMap = { mana_sword: 'iron_sword', flame_blade: 'flame_wand', crystal_staff: 'emerald_staff', star_bow: 'ranger_bow', dual_daggers: 'dark_greatsword', holo_tablet: 'mana_orb', star_spear: 'halberd_spear', magic_wand: 'sun_scepter' };
+        var backMap = { jetpack_tech: 'banner_guild' };
 
-        var hr = cfg.hairColor || '#1E1B2E';
-        var hrHi = hr === '#1E1B2E' ? '#4C4670' : shadeHex(hr, 1.30);
-        var hrSh = shadeHex(hr, 0.68);
+        var hair = hairMap[cfg.hairStyle] || cfg.hairStyle || 'medium_bob';
+        var head = headMap[cfg.headgear] || cfg.headgear || 'none';
+        var face = faceMap[cfg.faceDetail] || cfg.faceDetail || 'confident_grin';
+        var outfit = outfitMap[cfg.outfit] || cfg.outfit || 'leather_armor';
+        var weapon = weaponMap[cfg.weapon] || cfg.weapon || 'iron_sword';
+        var back = backMap[cfg.backItem] || cfg.backItem || 'none';
+        var pet = cfg.pet || 'none';
 
-        var c1 = cfg.c1 || '#1D4ED8';
-        var c1Hi = shadeHex(c1, 1.24);
-        var c1Sh = shadeHex(c1, 0.70);
+        var OL = '#231A16';
+        var SW = '4.1';
+        var baseStroke = ' stroke="' + OL + '" stroke-width="' + SW + '" stroke-linecap="round" stroke-linejoin="round"';
+        var thinStroke = ' stroke="' + OL + '" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"';
 
-        var c2 = cfg.c2 || '#0284C7';
-        var c2Hi = shadeHex(c2, 1.26);
-        var c2Sh = shadeHex(c2, 0.70);
+        var sk = cfg.skin || '#FCE0C8';
+        var skHi = shadeHex(sk, 1.15);
+        var skSh = shadeHex(sk, 0.84);
 
-        var trimCol = st === 4 ? '#FACC15' : (st === 3 ? '#38BDF8' : (st === 2 ? '#A855F7' : c2Hi));
+        var hr = cfg.hairColor || '#7A4B31';
+        var hrHi = hr === '#261F1D' ? '#574C46' : shadeHex(hr, 1.24);
+        var hrSh = shadeHex(hr, 0.74);
 
-        // Fundo especial quando for retrato estilo caixa LVL 25 (canto superior esquerdo!)
+        var c1 = cfg.c1 || '#7C4D34';
+        var c1Hi = shadeHex(c1, 1.20);
+        var c1Sh = shadeHex(c1, 0.74);
+
+        var c2 = cfg.c2 || '#B91C1C';
+        var c2Hi = shadeHex(c2, 1.22);
+        var c2Sh = shadeHex(c2, 0.74);
+
+        var skUp = String(sk).toUpperCase();
+        var hasPointedEars = (skUp === '#A4B472' || skUp === '#C85A48' || skUp === '#C7D2FE' || head === 'demon_horns');
+        var hasImpTail = (skUp === '#C85A48' || outfit === 'imp_harness');
+        var isRobe = (outfit === 'mage_robe' || outfit === 'dark_robe' || outfit === 'cleric_vestment');
+
+        var evoAccent = st === 4 ? '#FACC15' : (st === 3 ? '#38BDF8' : (st === 2 ? '#4ADE80' : c2Hi));
+
+        // Fundo suave estilo retrato de ficha RPG quando em modo 'portrait'
         if (mode === 'portrait') {
-          px(10, 4, 28, 28, '#10142E');
-          px(10, 4, 28, 10, '#171C42');
-          px(13, 7, 1, 1, '#FEF08A');
-          px(34, 8, 1, 1, '#38BDF8');
-          px(15, 25, 1, 1, '#C084FC');
+          push('<rect x="30" y="6" width="120" height="122" rx="18" fill="#13294B"/>');
+          push('<circle cx="90" cy="68" r="46" fill="#1E3F73" opacity="0.72"/>');
+          if (st >= 3) {
+            push('<circle cx="90" cy="68" r="49" fill="none" stroke="' + evoAccent + '" stroke-width="2.4" stroke-dasharray="6 5" opacity="0.75"/>');
+          }
         }
 
-        // Sombra no chão & Aura Evolutiva Pixelada (apenas corpo inteiro / cidadela)
+        // Sombra no chão & Aura Evolutiva Chibi 2D (Stage 2, 3 e 4!)
         if (mode !== 'portrait') {
-          px(15, 48, 18, 2, '#060410', '0.65');
-          px(13, 47, 22, 1, '#060410', '0.35');
+          push('<ellipse cx="90" cy="184" rx="44" ry="8.5" fill="#060D1A" opacity="0.48"/>');
           if (st >= 2) {
-            var auraC = st === 4 ? '#FACC15' : (st === 3 ? '#38BDF8' : '#A855F7');
-            px(12, 46, 24, 1, auraC, '0.55');
-            px(10, 36, 1, 2, auraC, '0.8');
-            px(37, 34, 1, 2, auraC, '0.8');
+            push('<ellipse cx="90" cy="183" rx="52" ry="11" fill="none" stroke="' + evoAccent + '" stroke-width="2.6" stroke-dasharray="8 6" opacity="0.78"/>');
           }
           if (st >= 3) {
-            var a3 = st === 4 ? '#FDE047' : '#38BDF8';
-            px(9, 22, 1, 3, a3, '0.85');
-            px(38, 20, 1, 3, a3, '0.85');
-            px(12, 11, 1, 2, a3, '0.75');
-            px(35, 10, 1, 2, a3, '0.75');
+            push('<circle cx="90" cy="96" r="66" fill="none" stroke="' + evoAccent + '" stroke-width="2.2" stroke-dasharray="5 8" opacity="0.58"/>');
+            push('<polygon points="24,66 27,73 34,76 27,79 24,86 21,79 14,76 21,73" fill="' + evoAccent + '" opacity="0.88"/>');
+            push('<polygon points="156,58 158.5,64 165,66.5 158.5,69 156,75 153.5,69 147,66.5 153.5,64" fill="#FEF08A" opacity="0.9"/>');
           }
           if (st === 4) {
-            // Asas de Luz / Estrelas Míticas Nv.4 Suprema
-            px(7, 18, 2, 1, '#FACC15'); px(6, 20, 2, 2, '#FEF08A'); px(8, 23, 2, 2, '#F59E0B');
-            px(39, 18, 2, 1, '#FACC15'); px(40, 20, 2, 2, '#FEF08A'); px(38, 23, 2, 2, '#F59E0B');
+            // Asas Celestiais Douradas Nv.4 Suprema
+            push('<path d="M58,112 C28,92 14,104 20,124 C10,128 16,144 34,142 C26,152 40,158 58,146 Z" fill="#FEF08A"' + thinStroke + '/>');
+            push('<path d="M122,112 C152,92 166,104 160,124 C170,128 164,144 146,142 C154,152 140,158 122,146 Z" fill="#FEF08A"' + thinStroke + '/>');
           }
         }
 
-        // ==================== POSE ESPECIAL "VISTA CIDADELA" (COSTAS / 3-QUARTOS IGUAL AO HERÓI NO PENHASCO DA IMAGEM!) ====================
+        // ==================== POSE "VISTA CIDADELA" (CHIBI 2D DE COSTAS OLHANDO PARA OS CASTELOS!) ====================
         if (mode === 'citadel') {
-          // Capa ou Asas vistas de costas (se equipado)
-          if (cfg.backItem === 'mana_wings' || st === 4) {
-            px(9, 22, 5, 11, '#38BDF8', '0.75'); px(10, 24, 3, 7, '#E0F2FE', '0.85');
-            px(34, 22, 5, 11, '#38BDF8', '0.75'); px(35, 24, 3, 7, '#E0F2FE', '0.85');
-          }
-          // Pernas e Botas de Aventureiro
-          px(18, 37, 5, 8, OL); px(25, 37, 5, 8, OL);
-          px(19, 37, 3, 7, '#1E3A5F'); px(26, 37, 3, 7, '#1E3A5F');
-          px(17, 44, 6, 4, OL); px(25, 44, 6, 4, OL);
-          px(18, 45, 4, 2, '#5C3A21'); px(26, 45, 4, 2, '#5C3A21');
-
-          // Espada / Arma erguida na mão direita apontando para os castelos!
-          px(33, 28, 3, 3, sk);
-          px(33, 26, 5, 2, '#FACC15');
-          for (var bs = 0; bs < 12; bs++) {
-            var bx = 35 + Math.floor(bs * 0.75);
-            var by = 24 - bs;
-            px(bx, by, 3, 2, cfg.weapon === 'flame_blade' ? '#F97316' : '#38BDF8');
-            px(bx + 1, by, 1, 1, '#FFFFFF');
-          }
-
-          // Tronco visto de costas + Jaqueta
-          px(15, 24, 18, 14, OL);
-          px(16, 25, 16, 12, c1);
-          px(16, 25, 3, 10, c1Sh); px(29, 25, 3, 10, c1Hi);
-          if (st >= 2) {
-            px(14, 24, 4, 3, trimCol); px(30, 24, 4, 3, trimCol);
-          }
-
-          // Item das Costas em destaque total (Mochila Azul Aventureiro idêntica à referência, ou Capa / Escudo!)
-          if (cfg.backItem === 'cape_hero') {
-            px(15, 25, 18, 18, OL);
-            px(16, 25, 16, 17, c2);
-            px(18, 26, 4, 14, c2Hi);
-            px(27, 27, 3, 13, c2Sh);
-          } else if (cfg.backItem === 'shield_back') {
-            px(18, 25, 12, 13, OL);
-            px(19, 26, 10, 11, c2);
-            px(23, 27, 2, 9, '#FACC15');
-            px(20, 30, 8, 2, '#FACC15');
-          } else if (cfg.backItem !== 'none') {
-            // Mochila Pixel Aventureiro clássica nas costas!
-            px(17, 25, 14, 12, OL);
-            px(18, 26, 12, 10, c2);
-            px(19, 26, 10, 4, c2Hi);
-            px(19, 31, 10, 4, c2Sh);
-            px(22, 29, 4, 2, '#FACC15');
-          }
-
-          // Cabeça e Cabelo volumoso visto de costas olhando para a Cidadela!
-          px(16, 9, 16, 15, OL);
-          px(15, 11, 18, 11, hr);
-          px(17, 10, 14, 5, hrHi);
-          px(16, 18, 16, 5, hrSh);
-          px(14, 13, 2, 3, hr); px(32, 12, 2, 3, hrHi);
-          px(15, 17, 1, 2, sk); px(32, 17, 1, 2, sk);
-          if (cfg.headgear === 'wizard_hat') {
-            px(13, 10, 22, 2, OL); px(14, 9, 20, 2, '#4C1D95'); px(18, 4, 12, 5, '#6D28D9'); px(21, 2, 6, 3, '#7C3AED');
-          } else if (cfg.headgear === 'crown_gold' || st === 4) {
-            px(18, 6, 12, 3, '#FACC15'); px(18, 5, 2, 1, '#FEF08A'); px(23, 4, 2, 2, '#FEF08A'); px(28, 5, 2, 1, '#FEF08A');
-          }
-
-          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52" shape-rendering="crispEdges">' + out.join('') + '</svg>';
-        }
-
-        // ==================== CAMADA TRASEIRA: ITEM DAS COSTAS & CABELO LONGO ====================
-        if (mode !== 'portrait') {
-          if (cfg.backItem === 'cape_hero') {
-            px(13, 25, 22, 19, OL);
-            px(14, 25, 20, 18, c2);
-            px(14, 26, 3, 16, c2Hi);
-            px(31, 26, 3, 16, c2Sh);
-          } else if (cfg.backItem === 'mana_wings') {
-            px(7, 20, 8, 13, '#0284C7'); px(8, 21, 6, 10, '#38BDF8'); px(9, 22, 4, 7, '#E0F2FE');
-            px(33, 20, 8, 13, '#0284C7'); px(34, 21, 6, 10, '#38BDF8'); px(35, 22, 4, 7, '#E0F2FE');
-          } else if (cfg.backItem === 'backpack') {
-            px(14, 25, 3, 10, OL); px(31, 25, 3, 10, OL);
-            px(15, 26, 2, 8, c2); px(31, 26, 2, 8, c2);
-          } else if (cfg.backItem === 'shield_back') {
-            px(13, 23, 4, 12, '#FACC15'); px(14, 24, 3, 10, c2);
-          } else if (cfg.backItem === 'quiver_arrows') {
-            px(13, 18, 4, 9, '#78350F'); px(12, 15, 2, 3, '#FDE047'); px(15, 16, 2, 2, '#38BDF8');
-          } else if (cfg.backItem === 'jetpack_tech') {
-            px(13, 25, 3, 9, '#64748B'); px(32, 25, 3, 9, '#64748B');
-            px(13, 34, 2, 3, '#38BDF8'); px(33, 34, 2, 3, '#38BDF8');
-          } else if (cfg.backItem === 'floating_tome') {
-            px(6, 16, 7, 6, '#4C1D95'); px(7, 17, 5, 4, '#FEF3C7'); px(9, 17, 1, 4, '#FACC15');
-          }
-        }
-
-        if (cfg.hairStyle === 'long_elven' || cfg.hairStyle === 'braids_afro') {
-          px(15, 15, 18, 13, OL);
-          px(16, 16, 16, 11, hrSh);
-        } else if (cfg.hairStyle === 'ponytail_hero') {
-          px(30, 12, 6, 4, OL); px(32, 14, 5, 8, OL);
-          px(31, 13, 4, 3, hr); px(33, 15, 3, 6, hrHi);
-        } else if (cfg.hairStyle === 'twin_tails') {
-          px(11, 14, 4, 10, OL); px(33, 14, 4, 10, OL);
-          px(12, 15, 2, 8, hr); px(34, 15, 2, 8, hr);
-        }
-
-        // ==================== PERNAS, CALÇA & BOTAS PIXEL (CORPO INTEIRO) ====================
-        if (mode !== 'portrait') {
-          if (cfg.outfit === 'mage_robe') {
-            px(16, 36, 16, 10, OL);
-            px(17, 36, 14, 9, c1);
-            px(22, 36, 4, 9, c2);
-            px(17, 44, 14, 1, trimCol);
+          // Arma erguida à direita apontando para a cidadela
+          push('<g transform="translate(132,102) rotate(-24)">');
+          if (weapon === 'flame_wand') {
+            push('<rect x="-4" y="-14" width="8" height="48" rx="4" fill="#7C4D31"' + thinStroke + '/>');
+            push('<path d="M0,-44 C13,-30 14,-12 0,-8 C-14,-12 -13,-30 0,-44 Z" fill="#F97316"' + thinStroke + '/>');
+            push('<path d="M0,-33 C7,-24 7,-14 0,-12 C-7,-14 -7,-24 0,-33 Z" fill="#FEF08A"/>');
+          } else if (weapon === 'forge_hammer') {
+            push('<rect x="-4" y="-22" width="8" height="58" rx="4" fill="#6E472B"' + thinStroke + '/>');
+            push('<rect x="-20" y="-42" width="40" height="24" rx="5" fill="#94A3B8"' + baseStroke + '/>');
           } else {
-            px(18, 37, 5, 8, OL); px(25, 37, 5, 8, OL);
-            px(19, 37, 3, 7, '#1E3A5F'); px(26, 37, 3, 7, '#1E3A5F');
-            px(19, 37, 1, 6, '#3B6496'); px(26, 37, 1, 6, '#3B6496');
+            push('<rect x="-4" y="8" width="8" height="18" rx="3" fill="#6E472B"' + thinStroke + '/>');
+            push('<rect x="-13" y="3" width="26" height="7" rx="3" fill="#D99B26"' + thinStroke + '/>');
+            push('<path d="M-7,3 L-8,-46 L0,-58 L8,-46 L7,3 Z" fill="#DCE3EC"' + baseStroke + '/>');
+            push('<line x1="0" y1="0" x2="0" y2="-45" stroke="#94A3B8" stroke-width="2.5"/>');
           }
-          // Botas Pixel RPG
-          px(17, 44, 6, 4, OL); px(25, 44, 6, 4, OL);
-          var bootCol = cfg.outfit === 'paladin_plate' ? '#94A3B8' : '#5C3A21';
-          var bootHi = cfg.outfit === 'paladin_plate' ? '#E2E8F0' : '#8B5A2B';
-          px(18, 45, 4, 2, bootCol); px(26, 45, 4, 2, bootCol);
-          px(18, 45, 2, 1, bootHi); px(26, 45, 2, 1, bootHi);
-        }
+          push('</g>');
 
-        // ==================== TRONCO, TRAJES RPG & OMBREIRAS EVOLUTIVAS ====================
-        var torsoH = mode === 'portrait' ? 8 : 13;
-        px(16, 24, 16, torsoH, OL);
-        px(17, 25, 14, torsoH - 1, c1);
-        px(17, 25, 2, torsoH - 2, c1Hi);
-        px(29, 25, 2, torsoH - 2, c1Sh);
+          // Botas e Pernas Chibi vistas de costas
+          push('<path d="M68,144 L63,177 C63,182 77,183 79,177 L83,146 Z" fill="#5A3925"' + baseStroke + '/>');
+          push('<path d="M112,144 L117,177 C117,182 103,183 101,177 L97,146 Z" fill="#5A3925"' + baseStroke + '/>');
 
-        if (cfg.outfit === 'adventurer_jacket' || cfg.outfit === 'cyber_coat') {
-          // Camiseta interna + jaqueta aberta + cinto com fivela dourada!
-          px(21, 25, 6, torsoH - 2, '#1E293B');
-          px(20, 25, 1, torsoH - 2, c1Hi);
-          px(27, 25, 1, torsoH - 2, c1Hi);
-          if (cfg.outfit === 'cyber_coat') px(23, 27, 2, 2, '#38BDF8');
-          if (cfg.backItem === 'backpack') {
-            px(18, 25, 2, 7, '#78350F'); px(28, 25, 2, 7, '#78350F');
-          }
-        } else if (cfg.outfit === 'paladin_plate') {
-          px(18, 25, 12, torsoH - 2, '#CBD5E1');
-          px(19, 26, 10, 4, '#F8FAFC');
-          px(22, 26, 4, 6, c1);
-          px(23, 27, 2, 4, '#FACC15');
-        } else if (cfg.outfit === 'leather_armor') {
-          px(18, 25, 12, torsoH - 2, '#78350F');
-          px(19, 26, 3, 8, c1); px(26, 26, 3, 8, c1);
-          px(18, 26, 12, 2, '#B45309');
-        } else if (cfg.outfit === 'mage_robe') {
-          px(21, 25, 6, torsoH - 1, c2);
-          px(20, 25, 1, torsoH - 1, '#FACC15');
-          px(27, 25, 1, torsoH - 1, '#FACC15');
-        } else if (cfg.outfit === 'ninja_suit') {
-          px(17, 25, 14, torsoH - 2, '#111827');
-          px(19, 26, 2, 7, c2); px(21, 28, 2, 5, c2); px(23, 30, 3, 3, c2);
-        } else if (cfg.outfit === 'hoodie_gamer') {
-          px(21, 26, 1, 5, '#F8FAFC'); px(26, 26, 1, 5, '#F8FAFC');
-          if (mode !== 'portrait') px(20, 31, 8, 4, c1Sh);
-        } else {
-          // royal_tunic
-          px(22, 25, 4, torsoH - 2, c2);
-        }
-
-        if (mode !== 'portrait') {
-          // Cinto RPG + Fivela de Ouro
-          px(17, 34, 14, 2, '#3B2314');
-          px(22, 34, 4, 2, '#FACC15');
-          // Braços & Mãos Pixel
-          px(13, 25, 4, 9, OL); px(31, 25, 4, 9, OL);
-          px(14, 26, 2, 6, c1); px(32, 26, 2, 6, c1);
-          px(14, 32, 2, 2, sk); px(32, 32, 2, 2, sk);
-        }
-
-        // Ombreiras Evolutivas (Stage 2, 3 e 4!)
-        if (st >= 2) {
-          px(13, 23, 5, 4, OL); px(30, 23, 5, 4, OL);
-          px(14, 24, 3, 2, trimCol); px(31, 24, 3, 2, trimCol);
-        }
-
-        // ==================== CABEÇA, ROSTO, OLHOS EXPRESSIVOS & CABELO PIXEL ====================
-        // Contorno da cabeça e orelhas
-        px(15, 16, 2, 4, OL); px(31, 16, 2, 4, OL);
-        px(16, 17, 1, 2, skSh); px(31, 17, 1, 2, skSh);
-        px(16, 10, 16, 15, OL);
-        px(17, 11, 14, 13, sk);
-        px(18, 11, 12, 2, skHi);
-        px(18, 22, 12, 2, skSh);
-
-        // Blush / Sardas / Cicatriz
-        if (cfg.faceDetail === 'blush_freckles') {
-          px(18, 19, 2, 1, '#F472B6', '0.65'); px(28, 19, 2, 1, '#F472B6', '0.65');
-          px(20, 18, 1, 1, '#A16207'); px(27, 18, 1, 1, '#A16207');
-        } else if (cfg.faceDetail === 'battle_scar') {
-          px(27, 15, 1, 5, '#BE123C', '0.75');
-        } else {
-          px(18, 19, 2, 1, '#FB7185', '0.35'); px(28, 19, 2, 1, '#FB7185', '0.35');
-        }
-
-        // Olhos Pixel JRPG (com brilho 1px branco!)
-        var eyeGlow = cfg.faceDetail === 'mana_eyes' ? '#38BDF8' : '#1E1B4B';
-        var eyeLow = cfg.faceDetail === 'mana_eyes' ? '#E0F2FE' : '#3B82F6';
-        px(19, 16, 3, 3, eyeGlow); px(26, 16, 3, 3, eyeGlow);
-        px(20, 18, 2, 1, eyeLow); px(27, 18, 2, 1, eyeLow);
-        px(19, 16, 1, 1, '#FFFFFF'); px(26, 16, 1, 1, '#FFFFFF');
-        // Sobrancelhas
-        px(19, 14, 3, 1, hrSh); px(26, 14, 3, 1, hrSh);
-
-        // Boca / Máscara / Visor / Óculos
-        if (cfg.faceDetail === 'ninja_mask') {
-          px(17, 19, 14, 5, '#111827');
-          px(18, 19, 12, 1, c2Hi);
-        } else if (cfg.faceDetail === 'happy_smile') {
-          px(22, 20, 4, 2, '#7C2D12');
-          px(22, 20, 4, 1, '#FFFFFF');
-        } else {
-          px(22, 21, 4, 1, '#9A3412');
-          px(25, 20, 1, 1, '#9A3412');
-        }
-
-        if (cfg.faceDetail === 'cyber_visor') {
-          px(17, 15, 14, 4, '#0284C7');
-          px(18, 16, 12, 2, '#38BDF8');
-          px(19, 16, 4, 1, '#E0F2FE');
-        } else if (cfg.faceDetail === 'glasses_pixel') {
-          px(18, 15, 5, 5, OL); px(25, 15, 5, 5, OL); px(23, 17, 2, 1, OL);
-          px(19, 16, 3, 3, '#E0F2FE', '0.35'); px(26, 16, 3, 3, '#E0F2FE', '0.35');
-          px(19, 16, 1, 1, '#FFFFFF'); px(26, 16, 1, 1, '#FFFFFF');
-        }
-
-        // Cabelo Frontal Pixel-RPG (10 Estilos!)
-        if (cfg.hairStyle === 'spiky_jrpg') {
-          px(15, 7, 18, 7, OL); px(18, 5, 3, 3, OL); px(23, 4, 4, 4, OL); px(29, 6, 3, 3, OL);
-          px(16, 8, 16, 5, hr); px(19, 6, 2, 3, hrHi); px(24, 5, 3, 4, hrHi); px(29, 7, 2, 3, hrHi);
-          px(16, 12, 2, 5, hr); px(30, 12, 2, 5, hr); px(21, 12, 3, 2, hr);
-        } else if (cfg.hairStyle === 'curly_afro') {
-          px(13, 6, 22, 10, OL); px(15, 5, 18, 3, OL);
-          px(14, 7, 20, 8, hr); px(16, 6, 16, 4, hrHi);
-          px(14, 13, 3, 5, hrSh); px(31, 13, 3, 5, hrSh);
-        } else if (cfg.hairStyle === 'cyber_mohawk') {
-          px(21, 3, 6, 10, OL);
-          px(22, 4, 4, 9, hr); px(23, 4, 2, 5, hrHi);
-          px(17, 10, 4, 3, hrSh); px(27, 10, 4, 3, hrSh);
-        } else if (cfg.hairStyle === 'samurai_bun') {
-          px(21, 4, 6, 5, OL); px(22, 5, 4, 3, hrHi);
-          px(16, 8, 16, 6, OL); px(17, 9, 14, 4, hr);
-          px(16, 12, 2, 5, hr); px(30, 12, 2, 5, hr);
-        } else if (cfg.hairStyle === 'wavy_mage') {
-          px(15, 7, 18, 7, OL);
-          px(16, 8, 16, 5, hr); px(18, 8, 12, 2, hrHi);
-          px(16, 12, 4, 5, hr); px(28, 12, 4, 5, hr); px(22, 12, 4, 2, hrHi);
-        } else {
-          // hero_tousled (igual à imagem!) & long_elven / ponytail_hero / twin_tails / braids_afro front bangs
-          px(15, 7, 18, 7, OL); px(17, 6, 14, 2, OL);
-          px(16, 8, 16, 5, hr);
-          px(18, 7, 5, 3, hrHi); px(25, 7, 5, 2, hrHi);
-          px(16, 12, 2, 5, hr); px(30, 12, 2, 5, hr);
-          px(19, 12, 2, 2, hr); px(24, 12, 3, 2, hr);
-        }
-
-        // ==================== CHAPÉU / ELMO / ACESSÓRIO DE CABEÇA (10 OPÇÕES!) ====================
-        if (cfg.headgear === 'wizard_hat') {
-          px(11, 10, 26, 3, OL); px(12, 11, 24, 1, c1);
-          px(16, 5, 16, 6, OL); px(17, 6, 14, 5, c1);
-          px(19, 2, 10, 4, OL); px(20, 3, 8, 3, c1Hi);
-          px(17, 9, 14, 2, '#FACC15');
-        } else if (cfg.headgear === 'cap_gamer') {
-          px(15, 7, 18, 5, OL); px(16, 8, 16, 3, c1);
-          px(12, 10, 6, 2, c2Hi); px(22, 8, 3, 2, '#FACC15');
-        } else if (cfg.headgear === 'hood_ranger') {
-          px(14, 6, 20, 7, c1); px(14, 11, 3, 12, c1Sh); px(31, 11, 3, 12, c1Sh);
-          px(16, 7, 16, 2, c1Hi);
-        } else if (cfg.headgear === 'knight_helm') {
-          px(15, 6, 18, 8, OL); px(16, 7, 16, 6, '#CBD5E1');
-          px(12, 7, 3, 4, '#F8FAFC'); px(33, 7, 3, 4, '#F8FAFC');
-          px(23, 6, 2, 7, '#FACC15');
-        } else if (cfg.headgear === 'crown_gold') {
-          px(17, 5, 14, 4, OL);
-          px(18, 6, 12, 3, '#FACC15');
-          px(18, 5, 2, 2, '#FEF08A'); px(23, 4, 2, 3, '#FEF08A'); px(28, 5, 2, 2, '#FEF08A');
-          px(23, 7, 2, 1, '#38BDF8');
-        } else if (cfg.headgear === 'headset_neon') {
-          px(16, 6, 16, 2, '#38BDF8');
-          px(13, 14, 3, 6, '#0284C7'); px(32, 14, 3, 6, '#0284C7');
-          px(14, 15, 1, 4, '#7DD3FC'); px(33, 15, 1, 4, '#7DD3FC');
-        } else if (cfg.headgear === 'bandana_guild') {
-          px(16, 10, 16, 3, c2);
-          px(22, 10, 4, 2, '#FACC15');
-          px(32, 11, 4, 2, c2); px(34, 13, 3, 2, c2Sh);
-        } else if (cfg.headgear === 'goggles_top') {
-          px(16, 9, 16, 3, '#78350F');
-          px(18, 8, 5, 4, '#FACC15'); px(25, 8, 5, 4, '#FACC15');
-          px(19, 9, 3, 2, '#38BDF8'); px(26, 9, 3, 2, '#38BDF8');
-        } else if (cfg.headgear === 'dragon_horns') {
-          px(14, 4, 3, 5, '#F97316'); px(13, 2, 2, 3, '#FACC15');
-          px(31, 4, 3, 5, '#F97316'); px(33, 2, 2, 3, '#FACC15');
-        }
-
-        // Halo / Coroa Flutuante Suprema no Estágio 4!
-        if (st === 4 && cfg.headgear !== 'crown_gold') {
-          px(19, 2, 10, 2, '#FACC15');
-          px(21, 1, 6, 1, '#FEF08A');
-        }
-
-        // ==================== ARMA / ARTEFATO LUMINOSO NA MÃO & MASCOTE PIXEL (CORPO INTEIRO) ====================
-        if (mode !== 'portrait') {
-          var w = cfg.weapon || 'mana_sword';
-          if (w === 'mana_sword' || w === 'flame_blade' || w === 'sword_shield') {
-            var bMain = w === 'flame_blade' ? '#F97316' : '#38BDF8';
-            var bCore = w === 'flame_blade' ? '#FEF08A' : '#E0F2FE';
-            // Punho & Guarda de Ouro + Lâmina Diagonal Luminosa!
-            px(33, 31, 2, 4, '#78350F');
-            px(32, 29, 6, 2, '#FACC15');
-            for (var s = 0; s < 10; s++) {
-              var sx = 34 + Math.floor(s * 0.7);
-              var sy = 27 - s * 1.4;
-              var iy = Math.round(sy);
-              px(sx, iy, 3, 3, OL);
-              px(sx + 1, iy, 2, 2, bMain);
-              px(sx + 1, iy, 1, 1, bCore);
-            }
-            if (w === 'sword_shield') {
-              px(9, 26, 7, 10, OL);
-              px(10, 27, 5, 8, c1);
-              px(12, 28, 1, 6, '#FACC15');
-              px(10, 30, 5, 1, '#FACC15');
-            }
-          } else if (w === 'crystal_staff') {
-            px(35, 16, 2, 31, '#78350F');
-            px(33, 11, 6, 6, OL);
-            px(34, 12, 4, 4, '#A855F7');
-            px(35, 12, 2, 2, '#F5D0FE');
-          } else if (w === 'star_bow') {
-            px(35, 17, 2, 18, '#FACC15');
-            px(37, 19, 2, 14, '#B45309');
-            px(34, 18, 1, 16, '#7DD3FC');
-          } else if (w === 'forge_hammer') {
-            px(35, 21, 2, 22, '#78350F');
-            px(31, 15, 10, 7, OL);
-            px(32, 16, 8, 5, '#94A3B8');
-            px(32, 16, 2, 5, '#FACC15'); px(38, 16, 2, 5, '#FACC15');
-          } else if (w === 'dual_daggers') {
-            px(8, 28, 5, 2, '#38BDF8'); px(7, 27, 3, 2, '#E0F2FE');
-            px(35, 28, 5, 2, '#38BDF8'); px(38, 27, 3, 2, '#E0F2FE');
-          } else if (w === 'holo_tablet') {
-            px(34, 24, 8, 9, OL);
-            px(35, 25, 6, 7, '#0284C7');
-            px(36, 26, 4, 2, '#E0F2FE'); px(36, 29, 3, 1, '#4ADE80');
-          } else if (w === 'star_spear') {
-            px(36, 14, 2, 33, '#94A3B8');
-            px(34, 9, 6, 6, '#38BDF8');
-            px(36, 7, 2, 6, '#FEF08A');
+          // Tronco / Túnica de costas
+          if (isRobe) {
+            push('<path d="M64,104 L116,104 L126,170 C106,176 74,176 54,170 Z" fill="' + c1 + '"' + baseStroke + '/>');
           } else {
-            // magic_wand
-            px(34, 24, 2, 10, '#92400E');
-            px(33, 20, 4, 4, '#FACC15');
-            px(34, 21, 2, 2, '#FEF9C3');
+            push('<path d="M64,104 L116,104 L120,152 C102,157 78,157 60,152 Z" fill="' + c1 + '"' + baseStroke + '/>');
+          }
+          // Braços Chibi de costas
+          push('<path d="M64,108 C50,114 46,130 52,140 C57,145 64,140 66,131 Z" fill="' + c1Sh + '"' + baseStroke + '/>');
+          push('<path d="M116,108 C130,110 138,118 134,129 C129,135 121,132 115,125 Z" fill="' + c1 + '"' + baseStroke + '/>');
+
+          // Item das costas em destaque (Capa, Mochila, Escudo ou Aljava)
+          if (back === 'cape_hero' || outfit === 'guardian_plate') {
+            push('<path d="M62,106 L118,106 L128,172 C104,180 76,180 52,172 Z" fill="' + c2 + '"' + baseStroke + '/>');
+            push('<path d="M74,110 L70,168" stroke="' + c2Hi + '" stroke-width="3" opacity="0.6"/>');
+          } else if (back === 'shield_back') {
+            push('<circle cx="90" cy="134" r="24" fill="#8B5A36"' + baseStroke + '/>');
+            push('<circle cx="90" cy="134" r="17" fill="' + c2 + '"' + thinStroke + '/>');
+            push('<circle cx="90" cy="134" r="6" fill="#CBD5E1"' + thinStroke + '/>');
+          } else if (back !== 'none') {
+            push('<rect x="67" y="110" width="46" height="38" rx="12" fill="#8B5A36"' + baseStroke + '/>');
+            push('<path d="M69,124 C82,130 98,130 111,124 L111,116 C111,112 69,112 69,116 Z" fill="#A46D44"' + thinStroke + '/>');
+            push('<rect x="85" y="123" width="10" height="9" rx="2.5" fill="#EAB308"' + thinStroke + '/>');
           }
 
-          // Mascote / Pet Pixel ao lado esquerdo (x = 3..11, y = 37..46)
-          var pet = cfg.pet || 'none';
+          // Orelhas vistas de costas
+          if (hasPointedEars) {
+            push('<path d="M58,68 L35,60 L48,82 L59,82 Z" fill="' + sk + '"' + baseStroke + '/>');
+            push('<path d="M122,68 L145,60 L132,82 L121,82 Z" fill="' + sk + '"' + baseStroke + '/>');
+          } else {
+            push('<circle cx="55" cy="75" r="8" fill="' + sk + '"' + baseStroke + '/>');
+            push('<circle cx="125" cy="75" r="8" fill="' + sk + '"' + baseStroke + '/>');
+          }
+
+          // Cabeça / Cabelo / Chapéu vistos de costas
+          push('<path d="M56,64 C56,38 70,32 90,32 C110,32 124,38 124,64 C124,90 114,104 90,104 C66,104 56,90 56,64 Z" fill="' + (hair === 'bald_clean' ? sk : hr) + '"' + baseStroke + '/>');
+          if (hair !== 'bald_clean') {
+            push('<path d="M66,46 C78,38 102,38 114,46" fill="none" stroke="' + hrHi + '" stroke-width="5" stroke-linecap="round" opacity="0.65"/>');
+          }
+          if (head === 'witch_hat' || head === 'wizard_hat') {
+            var hColB = head === 'witch_hat' ? '#7C4D36' : '#47658C';
+            push('<path d="M64,52 L88,12 L108,18 L114,52 Z" fill="' + hColB + '"' + baseStroke + '/>');
+            push('<ellipse cx="90" cy="54" rx="48" ry="13" fill="' + hColB + '"' + baseStroke + '/>');
+          } else if (head === 'soldier_helm' || head === 'knight_helm' || head === 'dwarf_cap') {
+            var mColB = head === 'dwarf_cap' ? '#57534E' : '#94A3B8';
+            push('<path d="M54,68 C54,36 68,28 90,28 C112,28 126,36 126,68 L122,86 C104,92 76,92 58,86 Z" fill="' + mColB + '"' + baseStroke + '/>');
+            push('<line x1="90" y1="30" x2="90" y2="88" stroke="' + OL + '" stroke-width="3.2"/>');
+          } else if (head === 'dark_cowl' || head === 'hood_ranger' || head === 'cleric_hood') {
+            var cColB = head === 'cleric_hood' ? '#EFE6D5' : (head === 'hood_ranger' ? '#84965B' : '#4A4644');
+            push('<path d="M52,72 C50,36 68,26 90,26 C114,26 130,38 128,72 L122,104 C102,110 78,110 58,104 Z" fill="' + cColB + '"' + baseStroke + '/>');
+          } else if (head === 'bard_feather_hat') {
+            push('<ellipse cx="90" cy="54" rx="44" ry="13" fill="#784E32"' + baseStroke + '/>');
+            push('<path d="M62,52 C64,30 116,30 118,52 Z" fill="#8C5B3C"' + baseStroke + '/>');
+            push('<path d="M110,48 C124,28 136,20 142,22 C140,34 128,46 114,52 Z" fill="#F5E6D3"' + thinStroke + '/>');
+          } else if (head === 'demon_horns') {
+            push('<path d="M64,46 C50,36 46,20 56,14 C56,24 62,32 72,38 Z" fill="#443835"' + baseStroke + '/>');
+            push('<path d="M116,46 C130,36 134,20 124,14 C124,24 118,32 108,38 Z" fill="#443835"' + baseStroke + '/>');
+          }
+          if (st === 4) {
+            push('<polygon points="74,20 80,10 90,17 100,10 106,20 103,26 77,26" fill="#FACC15"' + thinStroke + '/>');
+          }
+
+          return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 200" shape-rendering="geometricPrecision">' + out.join('') + '</svg>';
+        }
+
+        // ==================== 1. CAMADA TRASEIRA: CAPAS, MOCHILA, CAUDA DE DIABRETE & CABELO LONGO ====================
+        if (mode !== 'portrait') {
+          if (back === 'cape_hero' || outfit === 'guardian_plate') {
+            var capeFill = outfit === 'guardian_plate' ? '#3B5998' : c2;
+            var capeShade = shadeHex(capeFill, 0.75);
+            push('<path d="M60,105 L120,105 L134,172 C108,180 72,180 46,172 Z" fill="' + capeFill + '"' + baseStroke + '/>');
+            push('<path d="M60,105 L72,105 L62,173 L46,172 Z" fill="' + capeShade + '" opacity="0.55"/>');
+          } else if (back === 'mana_wings') {
+            push('<path d="M62,114 C34,94 18,104 24,124 C16,130 24,145 42,142 C36,152 48,156 64,144 Z" fill="#E0F2FE"' + thinStroke + '/>');
+            push('<path d="M118,114 C146,94 162,104 156,124 C164,130 156,145 138,142 C144,152 132,156 116,144 Z" fill="#E0F2FE"' + thinStroke + '/>');
+          } else if (back === 'backpack') {
+            push('<rect x="52" y="108" width="16" height="34" rx="7" fill="#8B5A36"' + baseStroke + '/>');
+            push('<rect x="112" y="108" width="16" height="34" rx="7" fill="#8B5A36"' + baseStroke + '/>');
+          } else if (back === 'quiver_arrows') {
+            push('<g transform="translate(56,96) rotate(-22)">');
+            push('<rect x="-8" y="0" width="16" height="36" rx="5" fill="#7C4D31"' + thinStroke + '/>');
+            push('<line x1="-3" y1="-14" x2="-3" y2="2" stroke="#5C3A21" stroke-width="3"/>');
+            push('<polygon points="-7,-14 -3,-21 1,-14" fill="#E2E8F0"' + thinStroke + '/>');
+            push('<line x1="4" y1="-11" x2="4" y2="2" stroke="#5C3A21" stroke-width="3"/>');
+            push('<polygon points="0,-11 4,-18 8,-11" fill="#FDE047"' + thinStroke + '/>');
+            push('</g>');
+          } else if (back === 'shield_back') {
+            push('<circle cx="58" cy="126" r="20" fill="#7C4D31"' + baseStroke + '/>');
+            push('<circle cx="58" cy="126" r="13" fill="#94A3B8"' + thinStroke + '/>');
+          } else if (back === 'floating_tome') {
+            push('<g transform="translate(28,88) rotate(-12)">');
+            push('<rect x="-13" y="-16" width="26" height="32" rx="4" fill="#4C1D95"' + thinStroke + '/>');
+            push('<rect x="-9" y="-12" width="18" height="24" rx="2" fill="#FEF3C7"/>');
+            push('<circle cx="0" cy="0" r="4.5" fill="#38BDF8"/>');
+            push('</g>');
+          } else if (back === 'banner_guild') {
+            push('<line x1="50" y1="54" x2="50" y2="166" stroke="#6E472B" stroke-width="4.5" stroke-linecap="round"/>');
+            push('<path d="M50,58 L22,64 L30,76 L22,88 L50,92 Z" fill="#005EB8"' + thinStroke + '/>');
+            push('<circle cx="38" cy="75" r="4" fill="#FACC15"/>');
+          }
+
+          if (hasImpTail) {
+            push('<path d="M108,152 C128,156 138,166 144,156" fill="none" stroke="' + OL + '" stroke-width="8" stroke-linecap="round"/>');
+            push('<path d="M108,152 C128,156 138,166 144,156" fill="none" stroke="' + skSh + '" stroke-width="4" stroke-linecap="round"/>');
+            push('<polygon points="142,150 152,153 145,163" fill="' + skSh + '"' + thinStroke + '/>');
+          }
+        }
+
+        // Camada traseira de cabelos volumosos / longos (visível atrás do pescoço e orelhas!)
+        if (head !== 'dark_cowl' && head !== 'soldier_helm' && head !== 'knight_helm') {
+          if (hair === 'long_wavy') {
+            push('<path d="M50,64 C40,82 42,110 54,120 C66,124 114,124 126,120 C138,110 140,82 130,64 Z" fill="' + hr + '"' + baseStroke + '/>');
+            push('<path d="M54,94 C52,106 58,115 66,118 L114,118 C122,115 128,106 126,94 Z" fill="' + hrSh + '" opacity="0.55"/>');
+          } else if (hair === 'medium_bob') {
+            push('<path d="M50,60 C42,74 44,96 55,103 L125,103 C136,96 138,74 130,60 Z" fill="' + hr + '"' + baseStroke + '/>');
+          } else if (hair === 'elf_swept') {
+            push('<path d="M48,66 C40,82 44,102 58,107 L122,107 C136,102 140,82 132,66 Z" fill="' + hrSh + '"' + baseStroke + '/>');
+          } else if (hair === 'ponytail_hero') {
+            push('<path d="M114,50 C136,46 146,66 138,88 C132,98 122,94 120,82 Z" fill="' + hr + '"' + baseStroke + '/>');
+          }
+        }
+
+        // ==================== 2. PERNAS, BOTAS & TRONCO CHIBI 2D (BELTED TUNIC / ARMOR / ROBE) ====================
+        if (mode !== 'portrait') {
+          if (isRobe) {
+            // Pontas das botas espiando sob a túnica longa (idêntico à Maga, Bruxo, Arquimago e Clériga!)
+            var rBoot = outfit === 'cleric_vestment' ? '#8C6239' : '#4A3222';
+            push('<ellipse cx="73" cy="179" rx="11" ry="6.5" fill="' + rBoot + '"' + baseStroke + '/>');
+            push('<ellipse cx="107" cy="179" rx="11" ry="6.5" fill="' + rBoot + '"' + baseStroke + '/>');
+
+            // Saia / Manto longo em A com dobras cel-shaded
+            push('<path d="M65,103 L115,103 L127,175 C106,181 74,181 53,175 Z" fill="' + c1 + '"' + baseStroke + '/>');
+            push('<path d="M65,105 L76,105 L66,176 L53,175 Z" fill="' + c1Sh + '" opacity="0.48"/>');
+
+            if (outfit === 'cleric_vestment') {
+              // Tabardo sagrado com cruz dourada e faixas verticais (Row 3 Col 3!)
+              push('<path d="M77,138 L73,177 M103,138 L107,177" stroke="#EAB308" stroke-width="5" stroke-linecap="round"/>');
+              push('<path d="M77,138 L73,177 M103,138 L107,177" stroke="' + OL + '" stroke-width="1.8" stroke-linecap="round" opacity="0.45"/>');
+              push('<path d="M58,104 C74,114 106,114 122,104 L126,118 C106,126 74,126 54,118 Z" fill="#EAB308"' + baseStroke + '/>');
+              push('<path d="M87,114 H93 V121 H100 V127 H93 V136 H87 V127 H80 V121 H87 Z" fill="#FACC15"' + thinStroke + '/>');
+            } else if (outfit === 'mage_robe') {
+              // Abertura frontal e faixa da Maga / Arquimago (Row 1 Col 2 & Row 2 Col 1!)
+              push('<path d="M84,139 L74,177 L106,177 L96,139 Z" fill="' + c1Sh + '"' + thinStroke + '/>');
+              push('<path d="M85,140 L77,175 M95,140 L103,175" stroke="' + c2Hi + '" stroke-width="4" stroke-linecap="round"/>');
+              push('<path d="M68,104 C80,117 100,117 112,104" fill="none" stroke="' + c1Hi + '" stroke-width="4" stroke-linecap="round"/>');
+            } else {
+              // dark_robe (Bruxo Encapuzado Row 1 Col 3!)
+              push('<line x1="90" y1="140" x2="90" y2="177" stroke="' + OL + '" stroke-width="3.4"/>');
+              push('<path d="M60,104 C76,120 104,120 120,104 L124,118 C104,128 76,128 56,118 Z" fill="' + c1Hi + '"' + baseStroke + '/>');
+            }
+
+            // Cinto de couro com fivela arredondada dourada
+            var beltColR = outfit === 'cleric_vestment' ? '#EAB308' : '#5C3A24';
+            push('<rect x="63" y="135" width="54" height="9" rx="4" fill="' + beltColR + '"' + thinStroke + '/>');
+            push('<rect x="83" y="133" width="14" height="13" rx="3.5" fill="#EAB308"' + thinStroke + '/>');
+            push('<rect x="87" y="136.5" width="6" height="6" rx="1.5" fill="' + beltColR + '"/>');
+          } else if (outfit === 'imp_harness') {
+            // Corpo Diabrete Guerreiro (Row 3 Col 2): pernas arqueadas, tanga de batalha, torso musculoso Chibi!
+            push('<path d="M75,143 C62,152 58,168 62,179 C66,183 75,182 77,175 C76,164 80,155 86,148 Z" fill="' + sk + '"' + baseStroke + '/>');
+            push('<path d="M105,143 C118,152 122,168 118,179 C114,183 105,182 103,175 C104,164 100,155 94,148 Z" fill="' + sk + '"' + baseStroke + '/>');
+            push('<path d="M66,104 L114,104 L112,146 C98,151 82,151 68,146 Z" fill="' + sk + '"' + baseStroke + '/>');
+            push('<path d="M78,122 Q84,126 88,122 M92,122 Q96,126 102,122" fill="none" stroke="' + OL + '" stroke-width="2.6" stroke-linecap="round"/>');
+            push('<path d="M67,140 L113,140 L107,154 L96,149 L90,160 L84,149 L73,154 Z" fill="#3B2A26"' + baseStroke + '/>');
+          } else {
+            // Postura heróica de pernas abertas + Botas Chibi curvadas (Guerreira, Lanceiro, Soldado, Guardião, Arqueira, Bardo, Ferreiro!)
+            var isMetalArmor = (outfit === 'iron_plate' || outfit === 'guardian_plate');
+            var pantCol = isMetalArmor ? '#475569' : '#4A372B';
+            var bootMain = isMetalArmor ? '#94A3B8' : '#6E4429';
+            var bootTop = isMetalArmor ? '#CBD5E1' : '#8B5A36';
+
+            // Calças
+            push('<path d="M73,142 L64,168 L79,171 L87,146 Z" fill="' + pantCol + '"' + baseStroke + '/>');
+            push('<path d="M107,142 L116,168 L101,171 L93,146 Z" fill="' + pantCol + '"' + baseStroke + '/>');
+
+            // Botas Chibi com cano dobrado
+            push('<path d="M63,162 L79,165 L77,181 C70,184 56,183 55,177 C55,172 60,168 63,162 Z" fill="' + bootMain + '"' + baseStroke + '/>');
+            push('<path d="M117,162 L101,165 L103,181 C110,184 124,183 125,177 C125,172 120,168 117,162 Z" fill="' + bootMain + '"' + baseStroke + '/>');
+            push('<path d="M61,161 L80,164 L79,170 L60,167 Z" fill="' + bootTop + '"' + thinStroke + '/>');
+            push('<path d="M119,161 L100,164 L101,170 L120,167 Z" fill="' + bootTop + '"' + thinStroke + '/>');
+
+            // Tronco + Abas inferiores da túnica / faldão de armadura
+            push('<path d="M65,104 L115,104 L120,152 L98,154 L90,145 L82,154 L60,152 Z" fill="' + c1 + '"' + baseStroke + '/>');
+            push('<path d="M65,106 L76,106 L71,151 L60,151 Z" fill="' + c1Sh + '" opacity="0.45"/>');
+
+            if (outfit === 'iron_plate' || outfit === 'guardian_plate') {
+              var plateCol = outfit === 'guardian_plate' ? '#94A3B8' : '#787572';
+              var plateHi = shadeHex(plateCol, 1.24);
+              push('<path d="M66,105 L114,105 L112,138 C98,144 82,144 68,138 Z" fill="' + plateCol + '"' + baseStroke + '/>');
+              push('<path d="M72,110 L84,110 L80,134 L70,132 Z" fill="' + plateHi + '" opacity="0.55"/>');
+              if (outfit === 'guardian_plate') {
+                // Cachecol / Gola Azul Real do Guardião (Row 2 Col 4!)
+                push('<path d="M63,102 C78,116 102,116 117,102 L112,118 C98,125 82,125 68,118 Z" fill="' + c2 + '"' + baseStroke + '/>');
+              }
+            } else if (outfit === 'ranger_tunic') {
+              // Manto de ombro em V da Arqueira Élfica (Row 1 Col 4!)
+              push('<path d="M61,103 C78,118 102,118 119,103 L115,123 L90,130 L65,123 Z" fill="' + c1Hi + '"' + baseStroke + '/>');
+              push('<line x1="70" y1="112" x2="108" y2="138" stroke="#5C3A24" stroke-width="3.6"/>');
+            } else if (outfit === 'bard_vest') {
+              // Colete de Bardo + lenço no pescoço (Row 3 Col 1!)
+              push('<path d="M78,104 L90,122 L102,104 Z" fill="#D6B892"' + thinStroke + '/>');
+              push('<path d="M68,103 C82,113 98,113 112,103 L104,114 L90,111 L76,114 Z" fill="' + c2 + '"' + thinStroke + '/>');
+            } else if (outfit === 'leather_armor') {
+              // Gola em V e costura peitoral da Guerreira Aventureira (Row 2 Col 3!)
+              push('<polygon points="81,104 90,117 99,104" fill="#4A2E1E"' + thinStroke + '/>');
+              push('<line x1="90" y1="117" x2="90" y2="136" stroke="' + OL + '" stroke-width="2.8"/>');
+            }
+
+            // Ombreiras Chibi (Ferro, Guardião Real com borda ouro, ou Evolução Nv.2+!)
+            if (outfit === 'iron_plate' || outfit === 'guardian_plate' || st >= 2) {
+              var pFill = outfit === 'guardian_plate' ? '#CBD5E1' : (outfit === 'iron_plate' ? '#94A3B8' : c1Hi);
+              var pRim = (outfit === 'guardian_plate' || st >= 3) ? '#EAB308' : pFill;
+              push('<path d="M48,115 C47,101 58,96 69,103 L66,120 C58,122 50,120 48,115 Z" fill="' + pFill + '"' + baseStroke + '/>');
+              push('<path d="M132,115 C133,101 122,96 111,103 L114,120 C122,122 130,120 132,115 Z" fill="' + pFill + '"' + baseStroke + '/>');
+              if (pRim === '#EAB308') {
+                push('<path d="M50,116 C56,120 62,120 66,118" fill="none" stroke="#EAB308" stroke-width="3.2" stroke-linecap="round"/>');
+                push('<path d="M130,116 C124,120 118,120 114,118" fill="none" stroke="#EAB308" stroke-width="3.2" stroke-linecap="round"/>');
+              }
+            }
+
+            // Cinto de couro grosso + fivela dourada clássica
+            push('<rect x="63" y="136" width="54" height="9" rx="4" fill="#4A2E1E"' + thinStroke + '/>');
+            push('<rect x="83" y="134" width="14" height="13" rx="3.5" fill="#EAB308"' + thinStroke + '/>');
+            push('<rect x="87" y="137.5" width="6" height="6" rx="1.5" fill="#4A2E1E"/>');
+          }
+
+          // Braços & Mãos Chibi (exceto quando o Alaúde do Bardo posiciona os dois braços abraçando o instrumento)
+          if (weapon !== 'bard_lute') {
+            var sleeveCol = outfit === 'imp_harness' ? sk : (outfit === 'bard_vest' ? '#C8A987' : c1);
+            var gloveCol = (outfit === 'iron_plate' || outfit === 'guardian_plate') ? '#787572'
+              : ((outfit === 'leather_armor' || outfit === 'forge_brigandine' || outfit === 'imp_harness') ? '#543828' : sk);
+            push('<path d="M63,109 C49,114 44,127 49,138 L61,137 C62,128 64,120 67,114 Z" fill="' + sleeveCol + '"' + baseStroke + '/>');
+            push('<path d="M117,109 C131,114 136,127 131,138 L119,137 C118,128 116,120 113,114 Z" fill="' + sleeveCol + '"' + baseStroke + '/>');
+            push('<circle cx="53" cy="138" r="8.5" fill="' + gloveCol + '"' + baseStroke + '/>');
+            push('<circle cx="127" cy="138" r="8.5" fill="' + gloveCol + '"' + baseStroke + '/>');
+          }
+        } else {
+          // Retrato busto ('portrait'): ombros e gola do traje visíveis na base do retrato!
+          push('<path d="M58,101 L122,101 L128,126 L52,126 Z" fill="' + (outfit === 'imp_harness' ? sk : c1) + '"' + baseStroke + '/>');
+          if (outfit === 'guardian_plate') {
+            push('<path d="M64,101 C78,113 102,113 116,101 L112,115 L68,115 Z" fill="' + c2 + '"' + thinStroke + '/>');
+          } else if (outfit === 'cleric_vestment') {
+            push('<path d="M62,101 C78,112 102,112 118,101 L120,114 L60,114 Z" fill="#EAB308"' + thinStroke + '/>');
+          }
+        }
+
+        // ==================== 3. CABEÇA CHIBI 2D, ORELHAS, EXPRESSÕES FACIAIS, BARBAS & CHAPÉUS ====================
+        // Orelhas (Pontudas Élficas/Diabrete ou Redondas Chibi)
+        if (head !== 'dark_cowl' && head !== 'soldier_helm' && head !== 'knight_helm' && head !== 'cleric_hood') {
+          if (hasPointedEars) {
+            push('<path d="M59,67 L34,59 L47,83 L59,83 Z" fill="' + sk + '"' + baseStroke + '/>');
+            push('<path d="M42,65 L54,75" stroke="' + skSh + '" stroke-width="2.6" stroke-linecap="round"/>');
+            push('<path d="M121,67 L146,59 L133,83 L121,83 Z" fill="' + sk + '"' + baseStroke + '/>');
+            push('<path d="M138,65 L126,75" stroke="' + skSh + '" stroke-width="2.6" stroke-linecap="round"/>');
+          } else {
+            push('<circle cx="55" cy="76" r="8.2" fill="' + sk + '"' + baseStroke + '/>');
+            push('<circle cx="55" cy="76" r="3.5" fill="' + skSh + '"/>');
+            push('<circle cx="125" cy="76" r="8.2" fill="' + sk + '"' + baseStroke + '/>');
+            push('<circle cx="125" cy="76" r="3.5" fill="' + skSh + '"/>');
+          }
+        }
+
+        // Formato principal da cabeça Chibi com bochechas arredondadas + cel-shading no queixo
+        push('<path d="M57,63 C57,39 69,33 90,33 C111,33 123,39 123,63 C123,89 114,104 90,104 C66,104 57,89 57,63 Z" fill="' + sk + '"' + baseStroke + '/>');
+        push('<path d="M61,81 C65,97 76,102 90,102 C104,102 115,97 119,81 C111,94 101,97 90,97 C79,97 69,94 61,81 Z" fill="' + skSh + '" opacity="0.65"/>');
+
+        // Sombra dramática superior do Capuz Sombrio (Mago Encapuzado Row 1 Col 3!)
+        if (head === 'dark_cowl' || face === 'arcane_glow') {
+          push('<path d="M59,58 C64,43 116,43 121,58 L121,76 C104,82 76,82 59,76 Z" fill="#3B2F2C" opacity="0.48"/>');
+        }
+
+        // Blush suave nas bochechas (para expressões amigáveis)
+        if (face === 'confident_grin' || face === 'serene_smile' || face === 'hearty_laugh') {
+          push('<ellipse cx="67" cy="84" rx="5.5" ry="3.2" fill="#F28B82" opacity="0.42"/>');
+          push('<ellipse cx="113" cy="84" rx="5.5" ry="3.2" fill="#F28B82" opacity="0.42"/>');
+        }
+        if (face === 'battle_scar') {
+          push('<path d="M104,67 L111,85 M103,74 L111,72" stroke="#B91C1C" stroke-width="2.6" stroke-linecap="round"/>');
+        }
+
+        // OLHOS & SOBRANCELHAS CHIBI (10 Expressões!)
+        if (face === 'hearty_laugh') {
+          // Olhos fechados sorridentes ^ ^ do Mestre Ferreiro (Row 3 Col 4!)
+          push('<path d="M69,74 Q76,65 83,74" fill="none" stroke="' + OL + '" stroke-width="4.2" stroke-linecap="round"/>');
+          push('<path d="M97,74 Q104,65 111,74" fill="none" stroke="' + OL + '" stroke-width="4.2" stroke-linecap="round"/>');
+          push('<path d="M68,62 Q76,58 83,61" fill="none" stroke="' + hrSh + '" stroke-width="3.6" stroke-linecap="round"/>');
+          push('<path d="M97,61 Q104,58 112,62" fill="none" stroke="' + hrSh + '" stroke-width="3.6" stroke-linecap="round"/>');
+        } else if (face === 'arcane_glow') {
+          // Olhos brancos arcanos brilhantes (Row 1 Col 3!)
+          push('<path d="M68,70 L83,73 C83,80 69,80 68,70 Z" fill="#FFFFFF"' + thinStroke + '/>');
+          push('<path d="M112,70 L97,73 C97,80 111,80 112,70 Z" fill="#FFFFFF"' + thinStroke + '/>');
+          push('<line x1="67" y1="67" x2="84" y2="71" stroke="' + OL + '" stroke-width="3.8" stroke-linecap="round"/>');
+          push('<line x1="113" y1="67" x2="96" y2="71" stroke="' + OL + '" stroke-width="3.8" stroke-linecap="round"/>');
+        } else if (face === 'side_glance') {
+          // Olhar lateral cauteloso do Soldado de Ferro (Row 2 Col 2!)
+          push('<ellipse cx="75" cy="74" rx="7.2" ry="7.8" fill="#FFFFFF"' + thinStroke + '/>');
+          push('<ellipse cx="105" cy="74" rx="7.2" ry="7.8" fill="#FFFFFF"' + thinStroke + '/>');
+          push('<circle cx="78" cy="74" r="4.2" fill="' + OL + '"/>');
+          push('<circle cx="108" cy="74" r="4.2" fill="' + OL + '"/>');
+          push('<circle cx="76.5" cy="72" r="1.4" fill="#FFFFFF"/>');
+          push('<circle cx="106.5" cy="72" r="1.4" fill="#FFFFFF"/>');
+        } else if (face === 'battle_cry' || face === 'grit_teeth') {
+          // Olhos ferozes de batalha com esclera branca e pupila intensa (Row 1 Col 1 & Row 2 Col 4!)
+          push('<ellipse cx="75" cy="73" rx="6.2" ry="7.8" fill="#FFFFFF"' + thinStroke + '/>');
+          push('<ellipse cx="105" cy="73" rx="6.2" ry="7.8" fill="#FFFFFF"' + thinStroke + '/>');
+          push('<circle cx="76" cy="74" r="3.6" fill="' + OL + '"/>');
+          push('<circle cx="104" cy="74" r="3.6" fill="' + OL + '"/>');
+          push('<line x1="66" y1="61" x2="84" y2="66" stroke="' + OL + '" stroke-width="4" stroke-linecap="round"/>');
+          push('<line x1="114" y1="61" x2="96" y2="66" stroke="' + OL + '" stroke-width="4" stroke-linecap="round"/>');
+        } else {
+          // Olhos Chibi ovais escuros clássicos com brilho branco vivo (Aventureira, Maga, Arqueira, Arquimago, Bardo, Diabrete, Clériga!)
+          push('<ellipse cx="75" cy="74" rx="5.3" ry="8.2" fill="' + OL + '"/>');
+          push('<ellipse cx="105" cy="74" rx="5.3" ry="8.2" fill="' + OL + '"/>');
+          push('<circle cx="73.3" cy="70.2" r="2.3" fill="#FFFFFF"/>');
+          push('<circle cx="103.3" cy="70.2" r="2.3" fill="#FFFFFF"/>');
+          push('<circle cx="76.8" cy="77.5" r="1.1" fill="#FFFFFF" opacity="0.8"/>');
+          push('<circle cx="106.8" cy="77.5" r="1.1" fill="#FFFFFF" opacity="0.8"/>');
+
+          if (face === 'sharp_focus' || face === 'fanged_imp') {
+            push('<line x1="66" y1="61" x2="83" y2="66" stroke="' + OL + '" stroke-width="3.8" stroke-linecap="round"/>');
+            push('<line x1="114" y1="61" x2="97" y2="66" stroke="' + OL + '" stroke-width="3.8" stroke-linecap="round"/>');
+          } else if (face === 'serene_smile') {
+            push('<path d="M68,63 Q75,59 82,62" fill="none" stroke="' + OL + '" stroke-width="3.2" stroke-linecap="round"/>');
+            push('<path d="M98,62 Q105,59 112,63" fill="none" stroke="' + OL + '" stroke-width="3.2" stroke-linecap="round"/>');
+          } else {
+            push('<path d="M67,62 Q75,58 83,63" fill="none" stroke="' + OL + '" stroke-width="3.6" stroke-linecap="round"/>');
+            push('<path d="M97,63 Q105,58 113,62" fill="none" stroke="' + OL + '" stroke-width="3.6" stroke-linecap="round"/>');
+          }
+        }
+
+        // BOCA CHIBI & BARBAS (antes dos elmos nasais!)
+        if (hair === 'wizard_beard') {
+          // Barba longa ondulada + bigode farto do Arquimago (Row 2 Col 1!)
+          push('<path d="M60,82 C56,98 65,124 90,130 C115,124 124,98 120,82 Z" fill="' + hr + '"' + baseStroke + '/>');
+          push('<path d="M68,96 C74,114 82,122 90,125 C98,122 106,114 112,96" fill="none" stroke="' + hrSh + '" stroke-width="3" stroke-linecap="round" opacity="0.6"/>');
+          push('<path d="M90,85 C80,79 68,84 65,91 C74,94 84,92 90,88 C96,92 106,94 115,91 C112,84 100,79 90,85 Z" fill="' + hrHi + '"' + baseStroke + '/>');
+        } else if (hair === 'dwarf_beard') {
+          // Barba larga de Ferreiro + sorriso alegre aparecendo sob o bigode (Row 3 Col 4!)
+          push('<path d="M58,80 C55,104 68,124 90,126 C112,124 125,104 122,80 Z" fill="' + hr + '"' + baseStroke + '/>');
+          push('<path d="M80,87 C80,96 100,96 100,87 Z" fill="#6E231E"' + thinStroke + '/>');
+          push('<path d="M84,92 Q90,95 96,92" fill="none" stroke="#EE7B74" stroke-width="3" stroke-linecap="round"/>');
+          push('<path d="M90,83 C79,77 66,82 63,89 C73,92 83,89 90,86 C97,89 107,92 117,89 C114,82 101,77 90,83 Z" fill="' + hrHi + '"' + baseStroke + '/>');
+        } else if (face === 'battle_cry') {
+          push('<path d="M74,84 C84,81 96,81 106,84 C108,95 101,98 90,98 C79,98 72,95 74,84 Z" fill="#5A1F1B"' + thinStroke + '/>');
+          push('<path d="M76,84 H104 V88 H76 Z" fill="#FFFFFF"/>');
+          push('<ellipse cx="90" cy="94.5" rx="9" ry="3.2" fill="#EE7B74"/>');
+        } else if (face === 'grit_teeth') {
+          push('<rect x="76" y="84" width="28" height="11" rx="5" fill="#FFFFFF"' + thinStroke + '/>');
+          push('<line x1="78" y1="89.5" x2="102" y2="89.5" stroke="' + OL + '" stroke-width="2.2"/>');
+        } else if (face === 'fanged_imp') {
+          push('<path d="M75,85 H105 C105,96 98,98 90,98 C82,98 75,96 75,85 Z" fill="#5A1F1B"' + thinStroke + '/>');
+          push('<ellipse cx="90" cy="94.5" rx="8" ry="3" fill="#EE7B74"/>');
+          push('<polygon points="78,85 83,85 80.5,91" fill="#FFFFFF"/>');
+          push('<polygon points="97,85 102,85 99.5,91" fill="#FFFFFF"/>');
+        } else if (face === 'side_glance') {
+          push('<ellipse cx="89" cy="90" rx="5.5" ry="3.6" fill="#6E231E"' + thinStroke + '/>');
+        } else if (face === 'arcane_glow' || face === 'sharp_focus') {
+          push('<path d="M85,91 Q90,88 95,91" fill="none" stroke="' + OL + '" stroke-width="3.2" stroke-linecap="round"/>');
+        } else if (face === 'serene_smile') {
+          push('<path d="M83,89 Q90,95 97,89" fill="none" stroke="' + OL + '" stroke-width="3.3" stroke-linecap="round"/>');
+        } else if (face === 'battle_scar') {
+          push('<path d="M82,90 Q91,94 99,87" fill="none" stroke="' + OL + '" stroke-width="3.4" stroke-linecap="round"/>');
+        } else {
+          // confident_grin: sorriso aberto alegre Chibi (Aventureira, Maga, Bardo!)
+          push('<path d="M80,85 H100 C100,95 95,97 90,97 C85,97 80,95 80,85 Z" fill="#5A1F1B"' + thinStroke + '/>');
+          push('<rect x="82" y="85" width="16" height="3.2" fill="#FFFFFF"/>');
+          push('<ellipse cx="90" cy="93.8" rx="6.5" ry="2.8" fill="#EE7B74"/>');
+        }
+
+        // FAIXA DE TESTA (desenhada sob a franja do cabelo, igual à Guerreira Aventureira Row 2 Col 3!)
+        if (head === 'bandana_guild') {
+          push('<path d="M58,56 C76,50 104,50 122,56 L121,64 C104,58 76,58 59,64 Z" fill="' + c2 + '"' + thinStroke + '/>');
+        }
+
+        // FRANJA & CABELO FRONTAL CHIBI (adaptado quando usa chapéu vs cabelo livre!)
+        var hidesTopCrown = (head === 'witch_hat' || head === 'wizard_hat' || head === 'bard_feather_hat' || head === 'dwarf_cap' || head === 'hood_ranger' || head === 'cleric_hood');
+        var hidesAllHair = (head === 'dark_cowl' || head === 'soldier_helm' || head === 'knight_helm' || hair === 'bald_clean');
+
+        if (!hidesAllHair) {
+          if (hair === 'wizard_beard' || hair === 'dwarf_beard') {
+            // Mechas laterais nas têmporas
+            push('<path d="M56,56 C52,66 54,78 60,82 L63,64 Z" fill="' + hr + '"' + thinStroke + '/>');
+            push('<path d="M124,56 C128,66 126,78 120,82 L117,64 Z" fill="' + hr + '"' + thinStroke + '/>');
+            if (!hidesTopCrown) {
+              push('<path d="M56,60 C56,36 72,28 90,28 C108,28 124,36 124,60 C112,48 68,48 56,60 Z" fill="' + hr + '"' + baseStroke + '/>');
+            }
+          } else if (hair === 'cleric_locks') {
+            push('<path d="M58,54 C53,70 55,92 66,100 C65,86 64,70 67,58 Z" fill="' + hr + '"' + thinStroke + '/>');
+            push('<path d="M122,54 C127,70 125,92 114,100 C115,86 116,70 113,58 Z" fill="' + hr + '"' + thinStroke + '/>');
+            push('<path d="M64,54 C74,42 106,42 116,54 C104,58 96,52 90,47 C84,54 74,58 64,54 Z" fill="' + hrHi + '"' + thinStroke + '/>');
+          } else if (hidesTopCrown) {
+            // Franja e mechas laterais saindo debaixo do chapéu/capuz (Maga Piromante, Arqueira Élfica, Bardo!)
+            push('<path d="M57,54 C52,68 54,88 62,96 C62,82 62,68 65,58 Z" fill="' + hr + '"' + thinStroke + '/>');
+            push('<path d="M123,54 C128,68 126,88 118,96 C118,82 118,68 115,58 Z" fill="' + hr + '"' + thinStroke + '/>');
+            push('<path d="M61,52 C74,45 106,45 119,52 L114,62 L103,54 L93,63 L84,53 L72,62 Z" fill="' + hr + '"' + thinStroke + '/>');
+          } else if (hair === 'spiky_jrpg') {
+            push('<path d="M53,64 L46,48 L60,44 L58,28 L76,35 L90,20 L104,35 L122,28 L120,44 L134,48 L127,64 L115,54 L103,61 L90,50 L77,61 L65,54 Z" fill="' + hr + '"' + baseStroke + '/>');
+            push('<path d="M76,37 L90,26 L103,37" fill="none" stroke="' + hrHi + '" stroke-width="4" stroke-linecap="round" opacity="0.7"/>');
+          } else if (hair === 'medium_bob') {
+            // Cabelo castanho repartido da Guerreira Aventureira (Row 2 Col 3 — deixa a faixa aparecer na testa!)
+            push('<path d="M52,68 C48,42 66,27 92,27 C116,27 131,42 128,68 L121,88 C119,73 118,60 113,51 L98,48 L86,58 L79,49 L65,59 C61,68 60,78 59,88 Z" fill="' + hr + '"' + baseStroke + '/>');
+            push('<path d="M68,38 C82,32 102,32 114,40" fill="none" stroke="' + hrHi + '" stroke-width="4.5" stroke-linecap="round" opacity="0.55"/>');
+          } else {
+            // hero_tousled / long_wavy / elf_swept / ponytail_hero (Cavaleiro Loiro Row 1 Col 1!)
+            push('<path d="M52,66 C49,39 67,27 90,27 C114,27 132,38 128,64 L135,54 L125,45 C118,32 104,27 90,27 C70,27 53,38 52,66 Z" fill="' + hr + '"/>');
+            push('<path d="M53,68 C50,40 67,27 90,27 C114,27 130,39 127,66 L120,76 L116,56 L105,63 L97,52 L85,63 L76,53 L64,63 L59,76 Z" fill="' + hr + '"' + baseStroke + '/>');
+            push('<path d="M68,38 C82,32 102,32 114,39" fill="none" stroke="' + hrHi + '" stroke-width="4.5" stroke-linecap="round" opacity="0.62"/>');
+          }
+        }
+
+        // ==================== 4. CHAPÉUS, CAPUZES, ELMOS & CHIFRES CHIBI 2D ====================
+        if (head === 'witch_hat' || head === 'wizard_hat') {
+          var hatMain = head === 'witch_hat' ? '#7D4E38' : '#47658C';
+          var hatBand = head === 'witch_hat' ? '#A0674B' : '#784E32';
+          var hatHi = shadeHex(hatMain, 1.18);
+          // Cone pontudo dobrado + faixa + aba larga curvada!
+          push('<path d="M60,50 C64,30 76,16 96,12 L117,16 L107,27 L119,50 Z" fill="' + hatMain + '"' + baseStroke + '/>');
+          push('<path d="M68,42 C74,28 84,19 96,16" fill="none" stroke="' + hatHi + '" stroke-width="4" stroke-linecap="round" opacity="0.55"/>');
+          push('<path d="M60,44 C80,39 100,39 119,44 L121,52 C100,47 80,47 58,52 Z" fill="' + hatBand + '"' + thinStroke + '/>');
+          push('<path d="M36,57 C56,42 124,42 144,57 C126,64 114,54 90,54 C66,54 54,64 36,57 Z" fill="' + hatMain + '"' + baseStroke + '/>');
+        } else if (head === 'dark_cowl') {
+          // Capuz profundo do Mago Encapuzado (Row 1 Col 3!)
+          push('<path d="M48,76 C45,40 64,22 90,22 C116,22 135,40 132,76 C128,96 116,108 106,110 L118,84 C119,60 108,45 90,42 C72,45 61,60 62,84 L74,110 C64,108 52,96 48,76 Z" fill="#4A4644"' + baseStroke + '/>');
+          push('<path d="M56,36 L48,30 L52,44" fill="#4A4644"' + thinStroke + '/>');
+        } else if (head === 'hood_ranger') {
+          // Capuz Élfico Verde Oliva deixando orelhas pontudas livres (Row 1 Col 4!)
+          push('<path d="M54,62 C54,35 70,25 90,25 C112,25 128,36 126,62 C114,47 102,43 90,43 C78,43 66,47 54,62 Z" fill="#84965B"' + baseStroke + '/>');
+          push('<path d="M114,29 L127,25 L123,38" fill="#84965B"' + thinStroke + '/>');
+        } else if (head === 'cleric_hood') {
+          // Capuz Sagrado Marfim & Ouro da Clériga (Row 3 Col 3!)
+          push('<path d="M49,78 C47,39 65,25 90,25 C115,25 133,39 131,78 C129,96 119,106 109,107 L117,82 C118,58 107,44 90,44 C73,44 62,58 63,82 L71,107 C61,106 51,96 49,78 Z" fill="#EFE6D5"' + baseStroke + '/>');
+          push('<path d="M84,25 H96 L95,44 H85 Z" fill="#EAB308"' + thinStroke + '/>');
+        } else if (head === 'soldier_helm') {
+          // Elmo Redondo de Ferro com costura central e abas laterais (Row 2 Col 2!)
+          push('<path d="M53,65 C53,35 69,26 90,26 C111,26 127,35 127,65 L127,86 L118,86 L118,64 L62,64 L62,86 L53,86 Z" fill="#94A3B8"' + baseStroke + '/>');
+          push('<line x1="90" y1="27" x2="90" y2="64" stroke="' + OL + '" stroke-width="3.2"/>');
+          push('<circle cx="66" cy="57" r="2" fill="' + OL + '"/><circle cx="114" cy="57" r="2" fill="' + OL + '"/>');
+        } else if (head === 'knight_helm') {
+          // Elmo Real Rebitado com Protetor Nasal em T (Row 2 Col 4!)
+          push('<path d="M52,65 C52,34 68,25 90,25 C112,25 128,34 128,65 L128,92 L117,92 L117,63 L63,63 L63,92 L52,92 Z" fill="#9CA3AF"' + baseStroke + '/>');
+          push('<rect x="53" y="53" width="74" height="10" rx="2" fill="#CBD5E1"' + thinStroke + '/>');
+          push('<rect x="86" y="34" width="8" height="44" rx="2.5" fill="#CBD5E1"' + thinStroke + '/>');
+          push('<circle cx="63" cy="58" r="1.9" fill="' + OL + '"/><circle cx="75" cy="58" r="1.9" fill="' + OL + '"/><circle cx="105" cy="58" r="1.9" fill="' + OL + '"/><circle cx="117" cy="58" r="1.9" fill="' + OL + '"/>');
+        } else if (head === 'bard_feather_hat') {
+          // Chapéu de Bardo com Pluma Clara (Row 3 Col 1!)
+          push('<path d="M60,52 C62,30 118,30 120,52 Z" fill="#784E32"' + baseStroke + '/>');
+          push('<path d="M39,57 C58,44 122,44 141,57 C123,63 111,55 90,55 C69,55 57,63 39,57 Z" fill="#8C5B3C"' + baseStroke + '/>');
+          push('<path d="M108,49 C120,30 133,20 142,20 C140,34 128,46 115,52 Z" fill="#F5E6D3"' + thinStroke + '/>');
+          push('<line x1="112" y1="50" x2="136" y2="25" stroke="#A68A6D" stroke-width="2"/>');
+        } else if (head === 'dwarf_cap') {
+          // Casquete Rebitado do Mestre Ferreiro (Row 3 Col 4!)
+          push('<path d="M55,60 C56,34 71,27 90,27 C109,27 124,34 125,60 Z" fill="#6B6661"' + baseStroke + '/>');
+          push('<path d="M54,54 C74,49 106,49 126,54 L125,61 C106,56 74,56 55,61 Z" fill="#857F79"' + thinStroke + '/>');
+          push('<circle cx="67" cy="56" r="1.9" fill="' + OL + '"/><circle cx="90" cy="54" r="1.9" fill="' + OL + '"/><circle cx="113" cy="56" r="1.9" fill="' + OL + '"/>');
+        } else if (head === 'demon_horns') {
+          // Chifres Curvos Segmentados do Diabrete (Row 3 Col 2!)
+          push('<path d="M67,44 C52,36 47,20 57,12 C56,22 63,31 75,36 Z" fill="#4A3B37"' + baseStroke + '/>');
+          push('<path d="M113,44 C128,36 133,20 123,12 C124,22 117,31 105,36 Z" fill="#4A3B37"' + baseStroke + '/>');
+          push('<path d="M56,28 L65,33 M124,28 L115,33" stroke="' + OL + '" stroke-width="2.4" stroke-linecap="round"/>');
+        }
+
+        // Coroa / Halo Flutuante Dourado na Evolução Nv.4 Suprema!
+        if (st === 4) {
+          push('<polygon points="75,18 81,8 90,15 99,8 105,18 102,24 78,24" fill="#FACC15"' + thinStroke + '/>');
+        }
+
+        // ==================== 5. ARMAS ICÔNICAS, ALAÚDE, ESCUDOS, ORBES & MASCOTES CHIBI (CORPO INTEIRO) ====================
+        if (mode !== 'portrait') {
+          if (weapon === 'bard_lute') {
+            // Alaúde Musical abraçado na frente pelas duas mãos do Bardo (Row 3 Col 1!)
+            var bSleeve = outfit === 'bard_vest' ? '#C8A987' : c1;
+            push('<path d="M63,110 C47,118 47,136 62,141 L68,132 Z" fill="' + bSleeve + '"' + baseStroke + '/>');
+            push('<path d="M117,110 C131,116 132,131 120,136 L114,127 Z" fill="' + bSleeve + '"' + baseStroke + '/>');
+            push('<g transform="translate(88,136) rotate(-18)">');
+            push('<ellipse cx="-10" cy="0" rx="22" ry="16" fill="#B67E4E"' + baseStroke + '/>');
+            push('<circle cx="-6" cy="0" r="5.5" fill="#4A2E1B"' + thinStroke + '/>');
+            push('<rect x="-21" y="-5" width="4" height="10" rx="1.5" fill="#5C3A21"/>');
+            push('<rect x="10" y="-4.5" width="32" height="9" rx="2.5" fill="#7C4D31"' + thinStroke + '/>');
+            push('<rect x="40" y="-7" width="10" height="13" rx="3" fill="#5C3A21"' + thinStroke + '/>');
+            push('<line x1="-18" y1="-2" x2="39" y2="-2" stroke="#F5E6D3" stroke-width="1.4"/>');
+            push('<line x1="-18" y1="2" x2="39" y2="2" stroke="#F5E6D3" stroke-width="1.4"/>');
+            push('</g>');
+            push('<circle cx="67" cy="138" r="7.8" fill="' + sk + '"' + baseStroke + '/>');
+            push('<circle cx="118" cy="128" r="7.8" fill="' + sk + '"' + baseStroke + '/>');
+          } else if (weapon === 'lance_shield') {
+            // Lança de Justa Cônica Listrada + Escudo Redondo de Madeira (Row 1 Col 1!)
+            push('<ellipse cx="127" cy="126" rx="16" ry="19" fill="#8B5A36"' + baseStroke + '/>');
+            push('<ellipse cx="127" cy="126" rx="10" ry="12" fill="#6E4427"' + thinStroke + '/>');
+            push('<g transform="translate(34,122) rotate(-6)">');
+            push('<rect x="-4" y="10" width="8" height="22" rx="3" fill="#8B5A36"' + thinStroke + '/>');
+            push('<ellipse cx="0" cy="8" rx="18" ry="8" fill="#B47B52"' + baseStroke + '/>');
+            push('<path d="M-18,6 C-18,-26 -8,-52 0,-60 C8,-52 18,-26 18,6 Z" fill="#8D827A"' + baseStroke + '/>');
+            push('<path d="M-6,5 C-5,-24 -2,-46 0,-56" fill="none" stroke="#BEB5AE" stroke-width="4.5" stroke-linecap="round"/>');
+            push('<path d="M-17,-2 C-6,4 6,4 17,-2" fill="none" stroke="#C27D48" stroke-width="4.5"/>');
+            push('</g>');
+          } else if (weapon === 'iron_sword' || weapon === 'dark_greatsword' || weapon === 'sword_shield') {
+            // Espada Larga Chibi (Aço ou Forja Negra + Escudo opcional!)
+            var bladeFill = weapon === 'dark_greatsword' ? '#52525B' : '#CFD8E3';
+            var bladeHi = weapon === 'dark_greatsword' ? '#71717A' : '#F8FAFC';
+            var guardFill = weapon === 'dark_greatsword' ? '#3F3F46' : '#C68A3E';
+            if (weapon === 'sword_shield') {
+              push('<path d="M35,114 L59,114 L59,136 C59,147 47,154 47,154 C47,154 35,147 35,136 Z" fill="#005EB8"' + baseStroke + '/>');
+              push('<path d="M47,119 V147 M39,131 H55" stroke="#FACC15" stroke-width="3.6" stroke-linecap="round"/>');
+            }
+            push('<g transform="translate(132,134) rotate(14)">');
+            push('<rect x="-4" y="0" width="8" height="16" rx="3" fill="#6E4427"' + thinStroke + '/>');
+            push('<circle cx="0" cy="17" r="4.5" fill="' + guardFill + '"' + thinStroke + '/>');
+            push('<rect x="-13" y="-6" width="26" height="7" rx="3" fill="' + guardFill + '"' + thinStroke + '/>');
+            push('<path d="M-8,-6 L-9,-58 L0,-72 L9,-58 L8,-6 Z" fill="' + bladeFill + '"' + baseStroke + '/>');
+            push('<path d="M-4,-10 L-4,-56 L0,-65" fill="none" stroke="' + bladeHi + '" stroke-width="3" stroke-linecap="round"/>');
+            push('<line x1="0" y1="-10" x2="0" y2="-52" stroke="' + OL + '" stroke-width="2.2" opacity="0.55"/>');
+            push('</g>');
+          } else if (weapon === 'flame_wand') {
+            // Tocha / Varinha Piromante com Chama Dupla em Gota (Row 1 Col 2!)
+            push('<g transform="translate(46,132) rotate(-10)">');
+            push('<rect x="-3.5" y="-18" width="7" height="36" rx="3.5" fill="#7C4D31"' + thinStroke + '/>');
+            push('<path d="M0,-54 C15,-38 16,-18 0,-14 C-16,-18 -15,-38 0,-54 Z" fill="#F97316"' + baseStroke + '/>');
+            push('<path d="M0,-41 C8,-31 8,-20 0,-18 C-8,-20 -8,-31 0,-41 Z" fill="#FEF08A"/>');
+            push('</g>');
+          } else if (weapon === 'emerald_staff') {
+            // Cajado de Madeira com Cristal Folha Esmeralda (Row 1 Col 3!)
+            push('<g transform="translate(133,128) rotate(11)">');
+            push('<rect x="-3.5" y="-44" width="7" height="96" rx="3.5" fill="#8B5A36"' + thinStroke + '/>');
+            push('<path d="M0,-76 C14,-64 15,-46 0,-42 C-15,-46 -14,-64 0,-76 Z" fill="#4ADE80"' + baseStroke + '/>');
+            push('<circle cx="0" cy="-56" r="5" fill="#166534"' + thinStroke + '/>');
+            push('</g>');
+          } else if (weapon === 'ranger_bow') {
+            // Arco Curvo de Madeira & Flecha Pronta (Row 1 Col 4!)
+            push('<g transform="translate(132,128) rotate(12)">');
+            push('<path d="M-4,-38 C18,-22 18,22 -4,38" fill="none" stroke="' + OL + '" stroke-width="8.5" stroke-linecap="round"/>');
+            push('<path d="M-4,-38 C18,-22 18,22 -4,38" fill="none" stroke="#8B5A36" stroke-width="4.2" stroke-linecap="round"/>');
+            push('<line x1="-4" y1="-36" x2="-4" y2="36" stroke="#E2E8F0" stroke-width="2"/>');
+            push('<line x1="-18" y1="0" x2="18" y2="0" stroke="#6E4427" stroke-width="3.2"/>');
+            push('<polygon points="16,-5 25,0 16,5" fill="#CBD5E1"' + thinStroke + '/>');
+            push('</g>');
+          } else if (weapon === 'mana_orb') {
+            // Orbe de Gelo/Mana Levitando sobre a mão (Row 2 Col 1!)
+            push('<circle cx="42" cy="108" r="14" fill="#BAE6FD"' + baseStroke + '/>');
+            push('<circle cx="38" cy="103" r="5" fill="#FFFFFF" opacity="0.88"/>');
+            push('<circle cx="42" cy="108" r="19" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-dasharray="4 5"/>');
+          } else if (weapon === 'halberd_spear') {
+            // Lança / Alabarda Real de Aço (Row 2 Col 4!)
+            push('<g transform="translate(135,128) rotate(7)">');
+            push('<rect x="-3.5" y="-36" width="7" height="92" rx="3.5" fill="#7C4D31"' + thinStroke + '/>');
+            push('<rect x="-6" y="-42" width="12" height="8" rx="2.5" fill="#94A3B8"' + thinStroke + '/>');
+            push('<path d="M-9,-42 L0,-68 L9,-42 Z" fill="#CBD5E1"' + baseStroke + '/>');
+            push('</g>');
+          } else if (weapon === 'sun_scepter') {
+            // Cetro Solar Dourado de 3 Pontas da Clériga (Row 3 Col 3!)
+            push('<g transform="translate(134,128) rotate(10)">');
+            push('<rect x="-3.2" y="-36" width="6.4" height="92" rx="3" fill="#7C4D31"' + thinStroke + '/>');
+            push('<path d="M0,-36 C-15,-38 -17,-56 -8,-66 L-5,-54 L0,-70 L5,-54 L8,-66 C17,-56 15,-38 0,-36 Z" fill="#EAB308"' + baseStroke + '/>');
+            push('<polygon points="0,-68 5,-58 0,-49 -5,-58" fill="#E2E8F0"' + thinStroke + '/>');
+            push('</g>');
+          } else if (weapon === 'forge_hammer') {
+            // Martelo Pesado Chanfrado do Mestre Ferreiro (Row 3 Col 4!)
+            push('<g transform="translate(136,126) rotate(8)">');
+            push('<rect x="-4" y="-36" width="8" height="92" rx="3.5" fill="#6E4427"' + thinStroke + '/>');
+            push('<rect x="-18" y="-60" width="36" height="26" rx="5" fill="#9CA3AF"' + baseStroke + '/>');
+            push('<rect x="-13" y="-55" width="26" height="8" rx="2" fill="#CBD5E1"/>');
+            push('</g>');
+          }
+
+          // Mascote / Pet Chibi 2D acompanhando à esquerda!
           if (pet !== 'none') {
             if (pet === 'baby_dragon') {
-              px(3, 38, 8, 8, OL); px(4, 39, 6, 6, '#16A34A');
-              px(2, 39, 2, 3, '#FACC15'); px(5, 40, 1, 1, '#FFF'); px(8, 40, 1, 1, '#FFF');
-              px(9, 37, 2, 2, '#F97316');
+              push('<g transform="translate(24,164)">');
+              push('<ellipse cx="0" cy="4" rx="13" ry="11" fill="#22C55E"' + thinStroke + '/>');
+              push('<polygon points="-10,-4 -18,-12 -8,-10" fill="#FACC15"' + thinStroke + '/>');
+              push('<circle cx="-4" cy="1" r="2.2" fill="' + OL + '"/><circle cx="4" cy="1" r="2.2" fill="' + OL + '"/>');
+              push('</g>');
             } else if (pet === 'wise_owl') {
-              px(4, 20, 7, 8, OL); px(5, 21, 5, 6, '#92400E');
-              px(5, 22, 2, 2, '#FEF08A'); px(8, 22, 2, 2, '#FEF08A'); px(7, 24, 1, 1, '#F97316');
-            } else if (pet === 'sebrae_drone') {
-              px(4, 19, 8, 7, OL); px(5, 20, 6, 5, '#F8FAFC');
-              px(6, 21, 4, 2, '#0F172A'); px(6, 21, 1, 1, '#38BDF8'); px(9, 21, 1, 1, '#38BDF8');
+              push('<g transform="translate(26,78)">');
+              push('<ellipse cx="0" cy="0" rx="12" ry="14" fill="#8B5A36"' + thinStroke + '/>');
+              push('<circle cx="-4.5" cy="-3" r="4" fill="#FEF08A"' + thinStroke + '/>');
+              push('<circle cx="4.5" cy="-3" r="4" fill="#FEF08A"' + thinStroke + '/>');
+              push('<circle cx="-4.5" cy="-3" r="1.6" fill="' + OL + '"/><circle cx="4.5" cy="-3" r="1.6" fill="' + OL + '"/>');
+              push('<polygon points="-2,1 2,1 0,5" fill="#F97316"/>');
+              push('</g>');
             } else if (pet === 'fire_fox') {
-              px(3, 39, 8, 7, OL); px(4, 40, 6, 5, '#EA580C');
-              px(4, 38, 2, 2, '#EA580C'); px(8, 38, 2, 2, '#EA580C');
-              px(5, 43, 4, 2, '#FEF3C7'); px(2, 41, 2, 3, '#FDE047');
+              push('<g transform="translate(25,165)">');
+              push('<ellipse cx="0" cy="4" rx="13" ry="10" fill="#EA580C"' + thinStroke + '/>');
+              push('<polygon points="-10,-3 -7,-14 -1,-5" fill="#EA580C"' + thinStroke + '/>');
+              push('<polygon points="10,-3 7,-14 1,-5" fill="#EA580C"' + thinStroke + '/>');
+              push('<circle cx="-4" cy="2" r="2" fill="' + OL + '"/><circle cx="4" cy="2" r="2" fill="' + OL + '"/>');
+              push('</g>');
             } else if (pet === 'blue_slime') {
-              px(3, 40, 8, 6, OL); px(4, 41, 6, 4, '#38BDF8');
-              px(5, 42, 1, 1, '#090D16'); px(8, 42, 1, 1, '#090D16'); px(5, 41, 2, 1, '#E0F2FE');
+              push('<g transform="translate(25,168)">');
+              push('<path d="M-14,8 C-14,-6 -7,-12 0,-12 C7,-12 14,-6 14,8 Z" fill="#38BDF8"' + thinStroke + '/>');
+              push('<circle cx="-4.5" cy="0" r="2" fill="' + OL + '"/><circle cx="4.5" cy="0" r="2" fill="' + OL + '"/>');
+              push('</g>');
             } else if (pet === 'mage_cat') {
-              px(4, 39, 7, 7, OL); px(5, 40, 5, 5, '#1E1B4B');
-              px(5, 36, 5, 3, '#9333EA'); px(6, 41, 1, 1, '#FACC15'); px(8, 41, 1, 1, '#FACC15');
+              push('<g transform="translate(25,165)">');
+              push('<ellipse cx="0" cy="4" rx="12" ry="10" fill="#334155"' + thinStroke + '/>');
+              push('<polygon points="-9,-4 0,-18 9,-4" fill="#7C4D36"' + thinStroke + '/>');
+              push('<circle cx="-4" cy="2" r="2" fill="#FACC15"/><circle cx="4" cy="2" r="2" fill="#FACC15"/>');
+              push('</g>');
             } else if (pet === 'solar_phoenix') {
-              px(4, 18, 7, 8, '#EA580C'); px(5, 19, 5, 6, '#FACC15');
-              px(2, 20, 2, 4, '#FDE047'); px(11, 20, 2, 4, '#FDE047');
-              px(6, 20, 1, 1, '#FFF');
+              push('<g transform="translate(26,74)">');
+              push('<path d="M-16,0 L-6,-4 L0,-14 L6,-4 L16,0 L6,5 L0,13 L-6,5 Z" fill="#FACC15"' + thinStroke + '/>');
+              push('<circle cx="-3" cy="-2" r="1.6" fill="' + OL + '"/><circle cx="3" cy="-2" r="1.6" fill="' + OL + '"/>');
+              push('</g>');
+            } else if (pet === 'sebrae_drone') {
+              push('<g transform="translate(26,78)">');
+              push('<circle cx="0" cy="0" r="12" fill="#005EB8"' + thinStroke + '/>');
+              push('<rect x="-6" y="-4" width="12" height="3" rx="1.2" fill="#FFFFFF"/>');
+              push('<rect x="-6" y="1.5" width="12" height="3" rx="1.2" fill="#7DD3FC"/>');
+              push('</g>');
             }
           }
         }
 
-        var vb = mode === 'portrait' ? '10 4 28 28' : '0 0 48 52';
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" shape-rendering="crispEdges">' + out.join('') + '</svg>';
+        var vb = mode === 'portrait' ? '34 10 112 114' : '0 0 180 200';
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + vb + '" shape-rendering="geometricPrecision">' + out.join('') + '</svg>';
       }
 
       function getCustomHeroArtUri(cfg, stage, viewMode) {
@@ -7109,7 +7381,7 @@
         return HERO_ART_CACHE[key];
       }
 
-      // Monta a Ficha Oficial "PIXEL-RPG HERO CARD & SPRITE SHEET" (Estilo Neon Escuro "STUDY LIKE A VIDEO GAME"!)
+      // Monta a Ficha Oficial "CHIBI 2D RPG HERO CARD & CHARACTER SHEET"
       function buildPixarCharacterSheetHtml(rawCfg, activeStage, stageClickAction, deptName, xpTotal) {
         var cfg = Object.assign(createDefaultDraft('HERÓI'), rawCfg || {});
         var st = Math.max(1, Math.min(4, activeStage || 1));
@@ -7127,17 +7399,17 @@
         var evoGridHtml = [1, 2, 3, 4].map(function (n) {
           var isAct = n === st;
           return '<div data-action="' + stageClickAction + '" data-stage="' + n + '" style="cursor:pointer; background:' + (isAct ? 'rgba(56,189,248,0.16)' : 'rgba(10,12,28,0.85)') + '; border:2px solid ' + (isAct ? '#FACC15' : 'rgba(99,102,241,0.35)') + '; border-radius:12px; padding:10px 6px; text-align:center; transition:all 0.16s;">' +
-            '<img src="' + getCustomHeroArtUri(cfg, n, 'full') + '" alt="Forma ' + n + '" style="width:100%; height:112px; object-fit:contain; image-rendering:pixelated; display:block;" />' +
+            '<img src="' + getCustomHeroArtUri(cfg, n, 'full') + '" alt="Forma ' + n + '" style="width:100%; height:112px; object-fit:contain; display:block;" />' +
             '<strong style="font-family:Silkscreen,monospace; font-size:0.62rem; color:' + (isAct ? '#FDE047' : '#CBD5E1') + '; display:block; margin-top:5px;">NV.' + n + (n === 4 ? ' SUPREMA' : '') + '</strong>' +
           '</div>';
         }).join('');
 
         var gearItems = [
-          { k: 'Cabelo', v: getCatalogLabel('hairStyles', cfg.hairStyle) },
-          { k: 'Cabeça', v: getCatalogLabel('headgears', cfg.headgear) },
+          { k: 'Cabelo / Barba', v: getCatalogLabel('hairStyles', cfg.hairStyle) },
+          { k: 'Cabeça / Elmo', v: getCatalogLabel('headgears', cfg.headgear) },
           { k: 'Traje RPG', v: getCatalogLabel('outfits', cfg.outfit) },
           { k: 'Costas', v: getCatalogLabel('backItems', cfg.backItem) },
-          { k: 'Arma Épica', v: getCatalogLabel('weapons', cfg.weapon) },
+          { k: 'Arma / Item', v: getCatalogLabel('weapons', cfg.weapon) },
           { k: 'Mascote Pet', v: getCatalogLabel('pets', cfg.pet) }
         ];
         var gearHtml = gearItems.map(function (g) {
@@ -7149,26 +7421,26 @@
 
         return '<div style="background:linear-gradient(180deg,#082857 0%,#04152E 100%); border:2px solid #38BDF8; border-radius:16px; padding:18px; color:#FFFFFF; box-shadow:inset 0 0 24px rgba(0,94,184,0.28);">' +
           '<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:18px; align-items:start;">' +
-            /* COLUNA ESQUERDA DA FICHA: RETRATO + SPRITE FRONTAL + POSE CIDADELA */
+            /* COLUNA ESQUERDA DA FICHA: RETRATO + ARTE CHIBI FRONTAL + POSE CIDADELA */
             '<div>' +
               '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">' +
                 '<div style="display:flex; align-items:center; gap:10px;">' +
-                  '<img src="' + portUri + '" alt="Portrait" style="width:54px; height:54px; border-radius:10px; border:2px solid #FFFFFF; image-rendering:pixelated;" />' +
+                  '<img src="' + portUri + '" alt="Portrait" style="width:54px; height:54px; border-radius:10px; border:2px solid #FFFFFF;" />' +
                   '<div>' +
                     '<div style="font-family:Silkscreen,Orbitron,sans-serif; font-size:1.22rem; color:#FACC15; line-height:1.1;">' + (cfg.heroName || 'HERÓI') + '</div>' +
                     '<small style="font-size:0.74rem; color:#BAE6FD; font-weight:700;">' + (cfg.heroTitle || 'Aventureiro Sebrae') + '</small>' +
                   '</div>' +
                 '</div>' +
-                '<span style="font-family:Silkscreen,monospace; font-size:0.65rem; background:#005EB8; border:1.5px solid #FFFFFF; color:#FFFFFF; padding:4px 9px; border-radius:8px;">' + (xpTotal !== undefined ? (xpTotal + ' XP') : '16-BIT RPG') + '</span>' +
+                '<span style="font-family:Silkscreen,monospace; font-size:0.65rem; background:#005EB8; border:1.5px solid #FFFFFF; color:#FFFFFF; padding:4px 9px; border-radius:8px;">' + (xpTotal !== undefined ? (xpTotal + ' XP') : 'CHIBI 2D RPG') + '</span>' +
               '</div>' +
 
               '<div style="display:grid; grid-template-columns:1.15fr 0.85fr; gap:10px; margin-bottom:12px;">' +
                 '<div style="background:radial-gradient(circle at 50% 40%,rgba(0,94,184,0.55),#031229 78%); border:1.5px solid rgba(125,211,252,0.55); border-radius:12px; padding:12px 8px; text-align:center;">' +
-                  '<img src="' + frontUri + '" alt="Sprite Frontal" style="width:100%; height:176px; object-fit:contain; image-rendering:pixelated; display:block;" />' +
-                  '<span style="font-family:Silkscreen,monospace; font-size:0.58rem; color:#FFFFFF;">SPRITE FRONTAL</span>' +
+                  '<img src="' + frontUri + '" alt="Herói Frontal" style="width:100%; height:176px; object-fit:contain; display:block;" />' +
+                  '<span style="font-family:Silkscreen,monospace; font-size:0.58rem; color:#FFFFFF;">FRENTE CHIBI RPG</span>' +
                 '</div>' +
                 '<div style="background:radial-gradient(circle at 50% 35%,rgba(56,189,248,0.35),#031229 78%); border:1.5px solid rgba(255,255,255,0.5); border-radius:12px; padding:12px 8px; text-align:center;">' +
-                  '<img src="' + citadelUri + '" alt="Pose Cidadela" style="width:100%; height:176px; object-fit:contain; image-rendering:pixelated; display:block;" />' +
+                  '<img src="' + citadelUri + '" alt="Pose Cidadela" style="width:100%; height:176px; object-fit:contain; display:block;" />' +
                   '<span style="font-family:Silkscreen,monospace; font-size:0.58rem; color:#BAE6FD;">POSE CIDADELA</span>' +
                 '</div>' +
               '</div>' +
@@ -7263,16 +7535,16 @@
               id: 'u1', name: 'Mariana Costa', email: 'mariana.costa@ce.sebrae.com.br', pass: 'Sebrae@123', role: 'estagiario', dept: 'Atendimento ao Cliente', participating: true, redeemedPts: 350, heroChosen: true,
               customHero: {
                 heroName: 'MARIANA',
-                heroTitle: 'Paladina de Experiência & Atendimento MEI',
+                heroTitle: 'Clériga da Luz & Experiência MEI',
                 personality: 'Empática, comunicativa, rápida para conectar pessoas e destravar filas.',
                 likes: 'Fluxos simples por QR Code, café quente, conversar com empreendedores e música.',
                 dislikes: 'Filas lentas, formulários confusos e burocracia no balcão.',
-                lore: 'Paladina Lendária do Atendimento Sebrae Ceará! Percebeu onde os clientes MEI tinham mais dúvidas e forjou a triagem rápida por QR Code que virou rotina diária.',
+                lore: 'Clériga Lendária do Atendimento Sebrae Ceará! Percebeu onde os clientes MEI tinham mais dúvidas e forjou a triagem rápida por QR Code que virou rotina diária.',
                 motto: '"Quem empreende no Ceará merece atendimento simples e acolhedor!"',
-                emblemLetter: 'M', preset: 'paladin',
-                skin: '#E0A375', hairColor: '#4A2E1B', hairStyle: 'long_elven', headgear: 'crown_gold',
-                faceDetail: 'happy_smile', outfit: 'paladin_plate', backItem: 'cape_hero', weapon: 'sword_shield', pet: 'solar_phoenix',
-                c1: '#0284C7', c2: '#CA8A04'
+                emblemLetter: 'M', preset: 'cleric',
+                skin: '#FCE0C8', hairColor: '#EAB308', hairStyle: 'cleric_locks', headgear: 'cleric_hood',
+                faceDetail: 'serene_smile', outfit: 'cleric_vestment', backItem: 'mana_wings', weapon: 'sun_scepter', pet: 'solar_phoenix',
+                c1: '#EFE6D5', c2: '#EAB308'
               }
             },
             {
@@ -7283,92 +7555,92 @@
                 personality: 'Curioso, analítico, prestativo e focado em soluções limpas.',
                 likes: 'Programação criativa, fone de ouvido, protótipos rápidos e trabalho em Squad.',
                 dislikes: 'Planilhas duplicadas, tarefas repetitivas manuais e sistemas lentos.',
-                lore: 'Aventureiro da Cidadela TIC! Com mochila nas costas e Espada de Mana acesa, automatiza emissão de certificados e apoia colegas de todas as unidades.',
+                lore: 'Guerreiro Aventureiro da Cidadela TIC! Com faixa de batalha, mochila nas costas e espada de aço pronta, automatiza emissão de certificados e apoia colegas de todas as unidades.',
                 motto: '"Se repete três vezes na rotina, a gente transforma em 1 clique!"',
                 emblemLetter: 'L', preset: 'adventurer',
-                skin: '#F3BC94', hairColor: '#1E1B2E', hairStyle: 'hero_tousled', headgear: 'none',
-                faceDetail: 'hero_eyes', outfit: 'adventurer_jacket', backItem: 'backpack', weapon: 'mana_sword', pet: 'sebrae_drone',
-                c1: '#1D4ED8', c2: '#0284C7'
+                skin: '#FCE0C8', hairColor: '#7A4B31', hairStyle: 'medium_bob', headgear: 'bandana_guild',
+                faceDetail: 'confident_grin', outfit: 'leather_armor', backItem: 'backpack', weapon: 'iron_sword', pet: 'sebrae_drone',
+                c1: '#7C4D34', c2: '#B91C1C'
               }
             },
             {
               id: 'u3', name: 'Gabriel Rocha', email: 'gabriel.rocha@ce.sebrae.com.br', pass: 'Sebrae@123', role: 'estagiario', dept: 'Comunicação & Marketing', participating: true, redeemedPts: 0, heroChosen: true,
               customHero: {
                 heroName: 'GABRIEL',
-                heroTitle: 'Mago Storyteller & Criador Fora da Caixa',
+                heroTitle: 'Bardo Trovador & Storyteller Fora da Caixa',
                 personality: 'Criativo, bem-humorado, leal ao time e cheio de ideias visuais.',
-                likes: 'Podcasts curtos, caderno de rascunhos, audiovisual e cultura cearense.',
+                likes: 'Podcasts curtos, alaúde, audiovisual e cultura cearense.',
                 dislikes: 'Comunicados gigantes que ninguém lê e reuniões sem pauta.',
-                lore: 'Mago Arcano da Comunicação! Conjurou o formato de áudio relâmpago de 90 segundos para conectar as novidades de todos os Sebratinos.',
+                lore: 'Bardo Trovador da Comunicação! Com chapéu de pluma e alaúde afinado, criou o formato de áudio relâmpago de 90 segundos para conectar as novidades de todos os Sebratinos.',
                 motto: '"Boa comunicação aproxima todas as pontas do Sebrae!"',
-                emblemLetter: 'G', preset: 'mage',
-                skin: '#C48355', hairColor: '#E2E8F0', hairStyle: 'wavy_mage', headgear: 'wizard_hat',
-                faceDetail: 'mana_eyes', outfit: 'mage_robe', backItem: 'floating_tome', weapon: 'crystal_staff', pet: 'wise_owl',
-                c1: '#7E22CE', c2: '#CA8A04'
+                emblemLetter: 'G', preset: 'bard',
+                skin: '#FCE0C8', hairColor: '#B4532A', hairStyle: 'hero_tousled', headgear: 'bard_feather_hat',
+                faceDetail: 'confident_grin', outfit: 'bard_vest', backItem: 'backpack', weapon: 'bard_lute', pet: 'mage_cat',
+                c1: '#784E32', c2: '#D97706'
               }
             },
             {
               id: 'u4', name: 'Camila Sousa', email: 'camila.sousa@ce.sebrae.com.br', pass: 'Sebrae@123', role: 'estagiario', dept: 'Articulação Regional / Escritórios', participating: true, redeemedPts: 0, heroChosen: true,
               customHero: {
                 heroName: 'CAMILA',
-                heroTitle: 'Ranger Conectora dos Escritórios Regionais',
+                heroTitle: 'Arqueira Élfica dos Escritórios Regionais',
                 personality: 'Organizada, acolhedora, determinada e articuladora.',
                 likes: 'Viagens pelo interior do Ceará, eventos locais, fotografia e música.',
                 dislikes: 'Pedidos perdidos no WhatsApp e falta de alinhamento entre equipes.',
-                lore: 'Ranger das Regionais! Unificou solicitações de eventos em um painel único validado em 3 escritórios regionais do Sebrae Ceará.',
+                lore: 'Arqueira Élfica das Regionais! Com capuz verde-oliva e arco certeiro, unificou solicitações de eventos em um painel único validado em 3 escritórios regionais do Sebrae Ceará.',
                 motto: '"Do litoral ao sertão, nossos escritórios jogam juntos!"',
                 emblemLetter: 'C', preset: 'ranger',
-                skin: '#9E6037', hairColor: '#1E1B2E', hairStyle: 'ponytail_hero', headgear: 'hood_ranger',
-                faceDetail: 'blush_freckles', outfit: 'leather_armor', backItem: 'quiver_arrows', weapon: 'star_bow', pet: 'fire_fox',
-                c1: '#15803D', c2: '#B45309'
+                skin: '#A4B472', hairColor: '#4D5D3B', hairStyle: 'elf_swept', headgear: 'hood_ranger',
+                faceDetail: 'sharp_focus', outfit: 'ranger_tunic', backItem: 'quiver_arrows', weapon: 'ranger_bow', pet: 'wise_owl',
+                c1: '#84965B', c2: '#784E32'
               }
             },
             {
               id: 'u5', name: 'Rafael Oliveira', email: 'rafael.oliveira@ce.sebrae.com.br', pass: 'Sebrae@123', role: 'estagiario', dept: 'Administração & Finanças', participating: true, redeemedPts: 0, heroChosen: true,
               customHero: {
                 heroName: 'RAFAEL',
-                heroTitle: 'Forjador de Processos Simples & Ágeis',
-                personality: 'Prático, confiável, tranquilo sob pressão e atento aos detalhes.',
+                heroTitle: 'Mestre Ferreiro de Processos Simples & Ágeis',
+                personality: 'Prático, confiável, bem-humorado sob pressão e atento aos detalhes.',
                 likes: 'Templates visuais claros, organização, esportes e podcasts.',
                 dislikes: 'Retrabalho em prestação de contas e documentos devolvidos.',
-                lore: 'Mestre Forjador da área administrativa! Desenhou o template autoexplicativo que zerou devoluções de comprovantes internos.',
+                lore: 'Mestre Ferreiro da área administrativa! Com barba cheia e martelo de forja, desenhou o template autoexplicativo que zerou devoluções de comprovantes internos.',
                 motto: '"Clareza no processo economiza horas de todo mundo!"',
                 emblemLetter: 'R', preset: 'forger',
-                skin: '#FCD5B5', hairColor: '#7C4D2B', hairStyle: 'spiky_jrpg', headgear: 'goggles_top',
-                faceDetail: 'glasses_pixel', outfit: 'leather_armor', backItem: 'backpack', weapon: 'forge_hammer', pet: 'baby_dragon',
-                c1: '#B45309', c2: '#CA8A04'
+                skin: '#E3A77B', hairColor: '#9A5833', hairStyle: 'dwarf_beard', headgear: 'dwarf_cap',
+                faceDetail: 'hearty_laugh', outfit: 'forge_brigandine', backItem: 'backpack', weapon: 'forge_hammer', pet: 'baby_dragon',
+                c1: '#5C5752', c2: '#B45309'
               }
             },
             {
               id: 'u6', name: 'Pedro Alves', email: 'pedro.alves@ce.sebrae.com.br', pass: 'Sebrae@123', role: 'estagiario', dept: 'Gestão de Pessoas', participating: false, redeemedPts: 0, heroChosen: true,
               customHero: {
                 heroName: 'PEDRO',
-                heroTitle: 'Shinobi Observador de Clima & Talentos',
-                personality: 'Ouvinte atento, amigável e observador.',
+                heroTitle: 'Guardião Real de Clima & Talentos',
+                personality: 'Ouvinte atento, amigável e protetor da equipe.',
                 likes: 'Boas conversas, integração de novos colegas e leitura.',
                 dislikes: 'Onboarding confuso e siglas sem explicação.',
-                lore: 'Montou seu Shinobi Pixel-RPG no 1º acesso e acompanha o ciclo em modo voluntário enquanto prepara sua primeira missão para Gestão de Pessoas.',
+                lore: 'Montou seu Guardião Real Chibi 2D no 1º acesso e acompanha o ciclo em modo voluntário enquanto prepara sua primeira missão para Gestão de Pessoas.',
                 motto: '"Participação livre: observando o mapa antes do primeiro ataque!"',
-                emblemLetter: 'P', preset: 'ninja',
-                skin: '#E0A375', hairColor: '#1E1B2E', hairStyle: 'samurai_bun', headgear: 'bandana_guild',
-                faceDetail: 'hero_eyes', outfit: 'ninja_suit', backItem: 'cape_hero', weapon: 'dual_daggers', pet: 'mage_cat',
-                c1: '#1E293B', c2: '#B91C1C'
+                emblemLetter: 'P', preset: 'paladin',
+                skin: '#F5C59F', hairColor: '#4A2E1B', hairStyle: 'bald_clean', headgear: 'knight_helm',
+                faceDetail: 'grit_teeth', outfit: 'guardian_plate', backItem: 'cape_hero', weapon: 'halberd_spear', pet: 'none',
+                c1: '#7C828D', c2: '#005EB8'
               }
             },
             {
               id: 'u7', name: 'Juliana Martins', email: 'juliana.martins@ce.sebrae.com.br', pass: 'Sebrae@123', role: 'estagiario', dept: 'Administração & Finanças', participating: false, redeemedPts: 0, heroChosen: true,
               customHero: {
                 heroName: 'JULIANA',
-                heroTitle: 'Valquíria de Melhoria Contínua',
-                personality: 'Calma, metódica, gentil e curiosa.',
+                heroTitle: 'Maga Piromante de Melhoria Contínua',
+                personality: 'Criativa, metódica, gentil e curiosa.',
                 likes: 'Design organizado, música instrumental, cadernos pontilhados e chá.',
                 dislikes: 'Pressa desorganizada e arquivos sem padrão.',
-                lore: 'Personalizou sua Valquíria Pixel-RPG no primeiro login e acompanha as entregas dos colegas pelo Ranking antes de estrear sua primeira missão.',
-                motto: '"Observar bem o cenário é metade da vitória!"',
-                emblemLetter: 'J', preset: 'valkyrie',
-                skin: '#6E3F21', hairColor: '#EC4899', hairStyle: 'curly_afro', headgear: 'headset_neon',
-                faceDetail: 'mana_eyes', outfit: 'cyber_coat', backItem: 'mana_wings', weapon: 'star_spear', pet: 'blue_slime',
-                c1: '#BE185D', c2: '#0284C7'
+                lore: 'Personalizou sua Maga Piromante Chibi 2D no primeiro login e acompanha as entregas dos colegas pelo Ranking antes de estrear sua primeira missão.',
+                motto: '"Observar bem o cenário acende a melhor ideia!"',
+                emblemLetter: 'J', preset: 'mage',
+                skin: '#FCE0C8', hairColor: '#D96B43', hairStyle: 'long_wavy', headgear: 'witch_hat',
+                faceDetail: 'confident_grin', outfit: 'mage_robe', backItem: 'floating_tome', weapon: 'flame_wand', pet: 'fire_fox',
+                c1: '#A84B3A', c2: '#D97706'
               }
             },
             { id: 'a1', name: 'Ana Bezerra', email: 'ana.bezerra@ce.sebrae.com.br', pass: 'Analista@123', role: 'analista', dept: 'Inovação & Transformação Digital' },
@@ -7648,16 +7920,20 @@
         window.scrollTo(0, 0);
       }
 
-      // ================= GABINETE ARCADE DO 1º ACESSO: "SELECT YOUR HERO" (< > SETAS DIRETO NO BONECO!) =================
+      // ================= GABINETE ARCADE DO 1º ACESSO: "SELECT YOUR HERO" (12 CLASSES CHIBI 2D + < > SETAS DIRETO NO BONECO!) =================
       var PRESET_SHORT_NAMES = {
-        adventurer: 'AVENTUREIRO',
-        mage: 'MAGO ARCANO',
-        paladin: 'PALADINO',
-        hacker: 'HACKER',
-        ranger: 'RANGER',
-        ninja: 'SHINOBI',
-        smith: 'FORJADOR',
-        valkyrie: 'VALQUÍRIA'
+        adventurer: 'AVENTUREIRA',
+        lancer: 'JUSTA / LANÇA',
+        mage: 'PIROMANTE',
+        warlock: 'BRUXO SOMBRIO',
+        ranger: 'ARQUEIRA ÉLFICA',
+        archmage: 'ARQUIMAGO',
+        footman: 'SOLDADO FERRO',
+        paladin: 'GUARDIÃO REAL',
+        bard: 'BARDO',
+        tiefling: 'DIABRETE',
+        cleric: 'CLÉRIGA LUZ',
+        forger: 'FERREIRO'
       };
 
       function renderPresetChips() {
@@ -7705,7 +7981,7 @@
           var isA = sNum === st;
           var eUri = getCustomHeroArtUri(cfg, sNum, 'full');
           return '<button type="button" data-action="fa-preview-stage" data-stage="' + sNum + '" style="background:' + (isA ? 'rgba(0,94,184,0.65)' : '#041630') + '; border:2px solid ' + (isA ? '#FACC15' : 'rgba(125,211,252,0.35)') + '; border-radius:10px; padding:6px 4px; cursor:pointer; text-align:center; color:#FFF;">' +
-            '<img src="' + eUri + '" alt="Forma ' + sNum + '" style="width:100%; height:64px; object-fit:contain; image-rendering:pixelated; display:block;" />' +
+            '<img src="' + eUri + '" alt="Forma ' + sNum + '" style="width:100%; height:64px; object-fit:contain; display:block;" />' +
             '<span style="font-family:Silkscreen,monospace; font-size:0.56rem; color:' + (isA ? '#FEF08A' : '#BAE6FD') + '; display:block; margin-top:3px;">' + stageTags[sNum] + '</span>' +
           '</button>';
         }).join('');
@@ -7723,7 +7999,7 @@
               '<ellipse cx="270" cy="372" rx="146" ry="25" fill="#0A2E63" stroke="#7DD3FC" stroke-width="2"/>' +
               '<ellipse cx="270" cy="370" rx="108" ry="16" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-dasharray="10 6"/>' +
             '</svg>' +
-            '<img src="' + heroUri + '" alt="Preview Herói Pixel-RPG" style="position:relative; z-index:2; height:228px; width:auto; margin-bottom:32px; image-rendering:pixelated; filter:drop-shadow(0 12px 18px rgba(0,0,0,0.85));" />' +
+            '<img src="' + heroUri + '" alt="Preview Herói Chibi 2D RPG" style="position:relative; z-index:2; height:228px; width:auto; margin-bottom:32px; filter:drop-shadow(0 12px 18px rgba(0,0,0,0.85));" />' +
             '<div class="pose-controls">' +
               '<button type="button" class="pose-btn ' + (mode === 'full' ? 'active' : '') + '" data-action="fa-set-pose" data-pose="full">FRENTE RPG</button>' +
               '<button type="button" class="pose-btn ' + (mode === 'citadel' ? 'active' : '') + '" data-action="fa-set-pose" data-pose="citadel">VISTA CIDADELA</button>' +
@@ -7739,7 +8015,7 @@
         var reqMap = { 1: 0, 2: 300, 3: 800, 4: 1400 };
         var stageNames = { 1: 'LEVEL 1 • APRENDIZ', 2: 'LEVEL 2 • EXPLORADOR', 3: 'LEVEL 3 • MESTRE RAID', 4: 'LEVEL 4 • LENDA SUPREMA' };
 
-        document.getElementById('fa-ai-origin-tag').textContent = '16-BIT PIXEL-RPG';
+        document.getElementById('fa-ai-origin-tag').textContent = 'CHIBI 2D RPG';
         document.getElementById('fa-cand-class').textContent = (cbDraft.heroTitle || 'Aventureiro(a) Sebrae').toUpperCase();
         document.getElementById('fa-cand-name').textContent = (cbDraft.heroName || 'HERÓI').toUpperCase();
         document.getElementById('fa-cand-stage-title').textContent = stageNames[faCandidateStage] + ' (' + reqMap[faCandidateStage] + '+ XP)';
