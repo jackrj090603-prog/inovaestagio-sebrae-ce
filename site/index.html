@@ -4646,9 +4646,10 @@
         <div class="vtx-footer-col">
           <h3>Codex &amp; Guias</h3>
           <ul>
+            <li><a href="../apresentacao/Apresentacao_InovaEstagio_Sebrae_CE.pdf" target="_blank" rel="noopener">Apresentação Oficial (Slides PDF)</a></li>
+            <li><a href="../apresentacao/Slides_Pitch_Diretoria_Sebrae.html">Apresentação Interativa (Web)</a></li>
             <li><a href="../relatorio/Guia_Gamificacao_InovaEstagio_Sebrae.html">Guia Oficial de Gamificação</a></li>
-            <li><a href="../relatorio/Relatorio_Formal_Imprimivel_Sebrae.html">Relatório Executivo (PDF)</a></li>
-            <li><a href="../apresentacao/Slides_Pitch_Diretoria_Sebrae.html">Apresentação Diretoria</a></li>
+            <li><a href="../relatorio/Relatorio_Formal_Imprimivel_Sebrae.html">Relatório Executivo</a></li>
             <li><button type="button" class="vtx-foot-link" data-action="open-fenix">Mentora Virtual Lumi IA</button></li>
           </ul>
         </div>
@@ -6408,6 +6409,10 @@
       var activeUser = null;
       var selectedLoginRole = null;
       var monitorSpying = false;
+      var currentEstTab = 'minhas';
+      var currentAnaTab = 'vitrine';
+      var currentMonTab = 'esteira';
+      var isRestoringHistory = false;
       var previewEvoOverride = 0; // 0 = evolução real baseada nos Pontos Totais
       var currentPose = 'pose-idle';
       var faCandidateStage = 1;
@@ -7697,6 +7702,7 @@
         }
       }
       initScrollReveal();
+      setTimeout(function () { pushNavHistory(true); }, 0);
 
       function showToast(msg) {
         var el = document.getElementById('toast');
@@ -7853,7 +7859,142 @@
           regWrap.classList.add('hidden');
           demoBox.classList.add('hidden');
         }
+        pushNavHistory();
         setTimeout(function () { emailInput.focus(); }, 60);
+      }
+
+      // ================= NAVEGAÇÃO INTELIGENTE & HISTÓRICO DO BOTÃO VOLTAR (SPA BACK STACK) =================
+      function captureNavSnapshot() {
+        var profOpen = !document.getElementById('player-profile-modal').classList.contains('hidden');
+        return {
+          inovaNav: true,
+          uid: activeUser ? activeUser.id : null,
+          spy: !!monitorSpying,
+          loginRole: selectedLoginRole,
+          estTab: currentEstTab,
+          anaTab: currentAnaTab,
+          monTab: currentMonTab,
+          profileUid: profOpen ? profileModalUid : null
+        };
+      }
+
+      function pushNavHistory(replaceCurrent) {
+        if (isRestoringHistory) return;
+        try {
+          if (window.history && typeof window.history.pushState === 'function') {
+            var snap = captureNavSnapshot();
+            if (replaceCurrent && typeof window.history.replaceState === 'function') {
+              window.history.replaceState(snap, '');
+            } else {
+              window.history.pushState(snap, '');
+            }
+          }
+        } catch (err) {}
+      }
+
+      function applyEstTabDom(t) {
+        currentEstTab = t || 'minhas';
+        document.querySelectorAll('.est-section').forEach(function (s) { s.classList.add('hidden'); });
+        document.querySelectorAll('#portal-estagiario .dock-tab').forEach(function (b) { b.classList.remove('active'); });
+        var sec = document.getElementById('est-view-' + currentEstTab);
+        if (sec) sec.classList.remove('hidden');
+        var btn = document.querySelector('#portal-estagiario .dock-tab[data-tab="' + currentEstTab + '"]');
+        if (btn) btn.classList.add('active');
+      }
+
+      function applyAnaTabDom(ta) {
+        currentAnaTab = ta || 'vitrine';
+        document.querySelectorAll('.ana-section').forEach(function (s) { s.classList.add('hidden'); });
+        document.querySelectorAll('#portal-analista .side-link').forEach(function (b) { b.classList.remove('active'); });
+        var secA = document.getElementById('ana-view-' + currentAnaTab);
+        if (secA) secA.classList.remove('hidden');
+        var btnA = document.querySelector('#portal-analista .side-link[data-tab="' + currentAnaTab + '"]');
+        if (btnA) btnA.classList.add('active');
+      }
+
+      function applyMonTabDom(tm) {
+        currentMonTab = tm || 'esteira';
+        document.querySelectorAll('.mon-section').forEach(function (s) { s.classList.add('hidden'); });
+        document.querySelectorAll('#portal-monitor .side-link').forEach(function (b) { b.classList.remove('active', 'active-parent'); });
+        document.querySelectorAll('#portal-monitor .side-sub-link').forEach(function (b) { b.classList.remove('active'); });
+        var secM = document.getElementById('mon-view-' + currentMonTab);
+        if (secM) secM.classList.remove('hidden');
+
+        var isRel = currentMonTab.indexOf('rel-') === 0;
+        var isCleanCanvas = isRel || currentMonTab === 'usuarios';
+        document.getElementById('mon-kpis').classList.toggle('hidden', isCleanCanvas);
+
+        if (isRel) {
+          document.getElementById('mon-rel-parent-btn').classList.add('active-parent');
+          var subBtn = document.querySelector('#portal-monitor .side-sub-link[data-tab="' + currentMonTab + '"]');
+          if (subBtn) subBtn.classList.add('active');
+        } else {
+          var btnM = document.querySelector('#portal-monitor .side-link[data-tab="' + currentMonTab + '"]');
+          if (btnM) btnM.classList.add('active');
+        }
+      }
+
+      function syncLogoutButtonLabelsForSpyMode(isSpy) {
+        document.querySelectorAll('#portal-estagiario [data-action="logout"], #portal-analista [data-action="logout"]').forEach(function (btn) {
+          if (!btn.getAttribute('data-orig-label')) {
+            btn.setAttribute('data-orig-label', btn.textContent);
+          }
+          btn.textContent = isSpy ? '< VOLTAR AO MONITOR' : btn.getAttribute('data-orig-label');
+        });
+      }
+
+      function returnFromSpyToMonitor() {
+        var jack = state.users.find(function (x) { return x.role === 'monitor'; });
+        if (jack) {
+          openPortalForUser(jack, false);
+        }
+      }
+
+      function restoreNavSnapshot(snap) {
+        isRestoringHistory = true;
+        try {
+          document.getElementById('player-profile-modal').classList.add('hidden');
+          if (!snap || !snap.uid) {
+            activeUser = null;
+            monitorSpying = false;
+            syncLogoutButtonLabelsForSpyMode(false);
+            document.getElementById('monitor-spy-bar').classList.add('hidden');
+            document.getElementById('portal-estagiario').classList.add('hidden');
+            document.getElementById('portal-analista').classList.add('hidden');
+            document.getElementById('portal-monitor').classList.add('hidden');
+            document.getElementById('portal-login').classList.remove('hidden');
+            if (snap && snap.loginRole) {
+              chooseLoginRole(snap.loginRole);
+            } else {
+              backToRoles();
+            }
+            return;
+          }
+          var targetU = state.users.find(function (x) { return x.id === snap.uid; });
+          if (!targetU) {
+            backToRoles();
+            return;
+          }
+          if (snap.estTab) currentEstTab = snap.estTab;
+          if (snap.anaTab) currentAnaTab = snap.anaTab;
+          if (snap.monTab) currentMonTab = snap.monTab;
+          openPortalForUser(targetU, !!snap.spy);
+          if (snap.profileUid) {
+            openPlayerProfileModal(snap.profileUid, 0);
+          }
+        } finally {
+          isRestoringHistory = false;
+        }
+      }
+
+      if (typeof window !== 'undefined' && window.addEventListener) {
+        window.addEventListener('popstate', function (ev) {
+          if (ev && ev.state && ev.state.inovaNav) {
+            restoreNavSnapshot(ev.state);
+          } else if (activeUser || selectedLoginRole) {
+            restoreNavSnapshot({ inovaNav: true, uid: null, loginRole: null });
+          }
+        });
       }
 
       function backToRoles() {
@@ -7861,6 +8002,7 @@
         document.getElementById('step-credentials').classList.add('hidden');
         document.getElementById('step-choose-role').classList.remove('hidden');
         document.getElementById('login-error').classList.add('hidden');
+        pushNavHistory();
       }
 
       function openPortalForUser(user, fromMonitorSpy) {
@@ -7868,10 +8010,13 @@
         monitorSpying = !!fromMonitorSpy;
         previewEvoOverride = 0;
 
+        document.getElementById('player-profile-modal').classList.add('hidden');
         document.getElementById('portal-login').classList.add('hidden');
         document.getElementById('portal-estagiario').classList.add('hidden');
         document.getElementById('portal-analista').classList.add('hidden');
         document.getElementById('portal-monitor').classList.add('hidden');
+
+        syncLogoutButtonLabelsForSpyMode(monitorSpying);
 
         var spyBar = document.getElementById('monitor-spy-bar');
         if (monitorSpying) {
@@ -7885,9 +8030,11 @@
         if (user.role === 'monitor') {
           document.getElementById('portal-monitor').classList.remove('hidden');
           document.getElementById('mon-cycle-select').value = state.cycle || '6m';
+          applyMonTabDom(currentMonTab || 'esteira');
           renderMonitorPortal();
         } else if (user.role === 'analista') {
           document.getElementById('portal-analista').classList.remove('hidden');
+          applyAnaTabDom(currentAnaTab || 'vitrine');
           renderAnalystPortal();
         } else {
           document.getElementById('portal-estagiario').classList.remove('hidden');
@@ -7914,9 +8061,11 @@
             document.getElementById('rpg-top-hud').classList.remove('hidden');
             document.getElementById('rpg-main-body').classList.remove('hidden');
             document.getElementById('rpg-bottom-dock').classList.remove('hidden');
+            applyEstTabDom(currentEstTab || 'minhas');
             renderInternPortal();
           }
         }
+        pushNavHistory();
         window.scrollTo(0, 0);
       }
 
@@ -8117,12 +8266,20 @@
               '</div>';
             }).join('');
 
+        var wasModalHidden = document.getElementById('player-profile-modal').classList.contains('hidden');
         document.getElementById('player-profile-modal').classList.remove('hidden');
+        if (wasModalHidden && !stageOverride) pushNavHistory();
       }
 
       function logout() {
+        if (monitorSpying) {
+          returnFromSpyToMonitor();
+          return;
+        }
         activeUser = null;
         monitorSpying = false;
+        syncLogoutButtonLabelsForSpyMode(false);
+        document.getElementById('player-profile-modal').classList.add('hidden');
         document.getElementById('monitor-spy-bar').classList.add('hidden');
         document.getElementById('portal-estagiario').classList.add('hidden');
         document.getElementById('portal-analista').classList.add('hidden');
@@ -10223,9 +10380,11 @@
           }
         } else if (act === 'close-player-profile') {
           document.getElementById('player-profile-modal').classList.add('hidden');
+          pushNavHistory();
         } else if (act === 'close-profile-backdrop') {
           if (e.target === el) {
             document.getElementById('player-profile-modal').classList.add('hidden');
+            pushNavHistory();
           }
         } else if (act === 'toggle-rpg-sfx') {
           rpgSfxEnabled = !rpgSfxEnabled;
@@ -10257,39 +10416,18 @@
         } else if (act === 'est-tab') {
           var t = el.getAttribute('data-tab');
           playRpgSfx('tab');
-          document.querySelectorAll('.est-section').forEach(function (s) { s.classList.add('hidden'); });
-          document.querySelectorAll('#portal-estagiario .dock-tab').forEach(function (b) { b.classList.remove('active'); });
-          document.getElementById('est-view-' + t).classList.remove('hidden');
-          var btn = document.querySelector('#portal-estagiario .dock-tab[data-tab="' + t + '"]');
-          if (btn) btn.classList.add('active');
+          applyEstTabDom(t);
+          pushNavHistory();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else if (act === 'ana-tab') {
           var ta = el.getAttribute('data-tab');
-          document.querySelectorAll('.ana-section').forEach(function (s) { s.classList.add('hidden'); });
-          document.querySelectorAll('#portal-analista .side-link').forEach(function (b) { b.classList.remove('active'); });
-          document.getElementById('ana-view-' + ta).classList.remove('hidden');
-          var btnA = document.querySelector('#portal-analista .side-link[data-tab="' + ta + '"]');
-          if (btnA) btnA.classList.add('active');
+          applyAnaTabDom(ta);
+          pushNavHistory();
         } else if (act === 'mon-tab') {
           var tm = el.getAttribute('data-tab');
-          document.querySelectorAll('.mon-section').forEach(function (s) { s.classList.add('hidden'); });
-          document.querySelectorAll('#portal-monitor .side-link').forEach(function (b) { b.classList.remove('active', 'active-parent'); });
-          document.querySelectorAll('#portal-monitor .side-sub-link').forEach(function (b) { b.classList.remove('active'); });
-          document.getElementById('mon-view-' + tm).classList.remove('hidden');
-
-          var isRel = tm.indexOf('rel-') === 0;
-          var isCleanCanvas = isRel || tm === 'usuarios';
-          document.getElementById('mon-kpis').classList.toggle('hidden', isCleanCanvas);
-
-          if (isRel) {
-            document.getElementById('mon-rel-parent-btn').classList.add('active-parent');
-            var subBtn = document.querySelector('#portal-monitor .side-sub-link[data-tab="' + tm + '"]');
-            if (subBtn) subBtn.classList.add('active');
-          } else {
-            var btnM = document.querySelector('#portal-monitor .side-link[data-tab="' + tm + '"]');
-            if (btnM) btnM.classList.add('active');
-          }
+          applyMonTabDom(tm);
           renderMonitorPortal();
+          pushNavHistory();
           window.scrollTo({ top: 0, behavior: 'smooth' });
         } else if (act === 'rep1-mode') {
           biState.rep1.mode = el.getAttribute('data-val');
